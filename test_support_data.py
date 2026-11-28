@@ -3,12 +3,38 @@ import json
 from pathlib import Path
 import unittest
 
-from support_data import engagement, sponsorships
+from support_data import engagement, sponsorships, scholarship_summary
 
 ROOT = Path(__file__).resolve().parent
 
 
 class SupportDataTests(unittest.TestCase):
+    def test_leadership_scholarship_summary_preserves_basis_and_periods(self):
+        rows = scholarship_summary()
+        self.assertEqual([r['amount'] for r in rows], [25000, 5000, 85000])
+        self.assertEqual([r['beneficiary_count'] for r in rows], [10, 20, 15])
+        self.assertTrue(all(r['amount_approximate'] for r in rows))
+        self.assertEqual([r['beneficiary_count_approximate'] for r in rows], [False, False, True])
+        self.assertEqual(rows[0]['reporting_period'], 'Academic year 2026\u201327')
+        self.assertEqual([r['reporting_period'] for r in rows[1:]], ['Per fiscal year'] * 2)
+        self.assertIn('Committed', rows[0]['support_status'])
+        self.assertTrue(all(r['disbursed_amount'] is None for r in rows))
+        self.assertTrue(all(r['verification_notes'] for r in rows))
+        self.assertNotIn('total', rows[0])
+        raw = json.loads((ROOT/'data/scholarships/leadership_summary.json').read_text())
+        self.assertTrue(all(r['source'] == 'Candi' for r in raw['records']))
+        self.assertTrue(all(r['source'] == 'OSCP leadership-provided summary' for r in rows))
+
+    def test_scholarships_are_separate_from_workbook_and_engagement(self):
+        packet = json.loads((ROOT/'dist/support-data.json').read_text(encoding='utf-8'))
+        self.assertEqual(packet['scholarships'], scholarship_summary())
+        self.assertEqual(packet['sponsorships']['summary']['requested_amount'], 130220)
+        self.assertIsNone(packet['sponsorships']['summary']['approved_amount'])
+        self.assertEqual(packet['engagement']['summary']['participation_instances'], 16860)
+        self.assertEqual(len(packet['engagement']['rows']), 23)
+        self.assertEqual(len(packet['sponsorships']['rows']), 26)
+        self.assertNotIn('combined_funding', packet)
+
     def test_engagement_populations_and_ranges(self):
         data = engagement()
         summary, rows = data['summary'], data['rows']

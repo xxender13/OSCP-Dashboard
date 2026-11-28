@@ -1,0 +1,52 @@
+{
+  "records": [
+    {
+      "id": "tuition-scholarships",
+      "title": "SLU School of Education Scholarships",
+      "funding_type": "Tuition scholarships",
+      "amount": 25000,
+      "amount_approximate": true,
+      "beneficiary_count": 10,
+      "beneficiary_count_approximate": false,
+      "beneficiary_type": "undergraduate and graduate students",
+      "reporting_period": "Academic year 2026\u201327",
+      "support_status": "Committed partial/full tuition scholarship support",
+      "verification_notes": "Directly supplied summary. Commitment, not confirmation of disbursement. No recipient list, award dates or payment transactions supplied.",
+      "source": "Candi",
+      "public_source": "OSCP leadership-provided summary",
+      "disbursed_amount": null
+    },
+    {
+      "id": "iscore-support",
+      "title": "iSCORE Educational Program",
+      "funding_type": "iSCORE educational support",
+      "amount": 5000,
+      "amount_approximate": true,
+      "beneficiary_count": 20,
+      "beneficiary_count_approximate": false,
+      "beneficiary_type": "sponsored charter school students",
+      "reporting_period": "Per fiscal year",
+      "support_status": "Reported student support and annual program costs",
+      "verification_notes": "Directly supplied annual program-cost summary; no named fiscal year, payment transactions or disbursement confirmation supplied.",
+      "source": "Candi",
+      "public_source": "OSCP leadership-provided summary",
+      "disbursed_amount": null
+    },
+    {
+      "id": "community-sponsorship-summary",
+      "title": "Community Sponsorships",
+      "funding_type": "Community sponsorships",
+      "amount": 85000,
+      "amount_approximate": true,
+      "beneficiary_count": 15,
+      "beneficiary_count_approximate": true,
+      "beneficiary_type": "community organizations",
+      "reporting_period": "Per fiscal year",
+      "support_status": "Reported sponsorships/donations and organizations supported",
+      "verification_notes": "Directly supplied organization-level summary; no named fiscal year or payment transactions supplied. Not reconciled to individual workbook requests.",
+      "source": "Candi",
+      "public_source": "OSCP leadership-provided summary",
+      "disbursed_amount": null
+    }
+  ]
+}

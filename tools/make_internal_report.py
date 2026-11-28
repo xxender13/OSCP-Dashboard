@@ -79,7 +79,7 @@ def readiness(dashboard,proof,public):
     topics=dashboard['data_topics']
     if 'support' in topics:
         support=read('support-data.json')
-        return ('Partly ready',f"{support['sponsorships']['summary']['unique_entries']} distinct workbook entries; decisions and fiscal years absent. {support['engagement']['summary']['activities']} provisional engagement activities; unique students and independent attendance not available.")
+        return ('Partly ready',f"{support['sponsorships']['summary']['unique_entries']} distinct workbook entries; decisions and fiscal years absent. {len(support['scholarships'])} separate leadership scholarship/support summaries; disbursements unconfirmed. {support['engagement']['summary']['activities']} provisional engagement activities; unique students and independent attendance not available.")
     if 'programs' in topics:
         count=sum(len(rows) for rows in public['programs'].values())
         return ('Ready' if count else 'Not ready',f'{count} confirmed items; '+KEY['input'])

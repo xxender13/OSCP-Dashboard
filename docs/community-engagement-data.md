@@ -19,9 +19,9 @@ Categories are editorial classifications derived from activity names/notes: coll
 
 ## Views and limitations
 
-The existing OSCP Sponsorships tab contains a dedicated Community Engagement & Student Participation section. It includes a chronological timeline with undated activities last, a vertically scrollable horizontal chart retaining ranges and readable labels, activity-category counts and a searchable source-labelled table. Count type, category, activity status and size filters apply to engagement only; search applies to both sections. Smaller-activity mode shows numeric maxima up to 1,000 without rescaling or altering values. Tables and CSV retain the original ranges and explanations.
+The Scholarships & Sponsorships tab contains a dedicated Community Engagement & Student Participation section. It includes a chronological timeline with undated activities last, a vertically scrollable horizontal chart retaining ranges and readable labels, activity-category counts and a searchable source-labelled table. Count type, category, activity status and size filters apply to engagement only; search applies to both sections. Smaller-activity mode shows numeric maxima up to 1,000 without rescaling or altering values. Tables and CSV retain the original ranges and explanations.
 
-The support dashboard prints two summary pages (sponsorships, then engagement); the print timeline summarizes activities by month, with full names/notes available through CSV. Other dashboards keep their existing print behavior. Presentation retains this dashboard as one scrollable slide with section links.
+The support dashboard prints three summary pages (leadership scholarship/support summary, workbook requests, then engagement); the print timeline summarizes activities by month, with full names/notes available through CSV. Other dashboards keep their existing print behavior. Presentation retains this dashboard as one scrollable slide with section links.
 
 ## Information still needed
 

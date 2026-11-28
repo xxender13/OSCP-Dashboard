@@ -14,6 +14,24 @@ SOURCE = ROOT / 'data/community_engagement/2026_engagement.csv'
 TYPES = {'student_event', 'estimated_event', 'general_attendees', 'program_enrollment', 'planned'}
 
 
+def scholarship_summary(path=ROOT/'data/scholarships/leadership_summary.json'):
+    """Keep supplied commitments/support separate from requests and payments."""
+    raw = json.loads(Path(path).read_text(encoding='utf-8'))['records']
+    fields = ('id', 'title', 'funding_type', 'amount', 'amount_approximate',
+              'beneficiary_count', 'beneficiary_count_approximate', 'beneficiary_type',
+              'reporting_period', 'support_status', 'verification_notes', 'disbursed_amount')
+    assert len({r['id'] for r in raw}) == len(raw)
+    for row in raw:
+        assert row['source'] and row['public_source']
+        assert isinstance(row['amount'], (int, float)) and row['amount'] > 0
+        assert isinstance(row['amount_approximate'], bool)
+        assert isinstance(row['beneficiary_count'], int) and row['beneficiary_count'] > 0
+        assert isinstance(row['beneficiary_count_approximate'], bool)
+        assert row['reporting_period'] and row['support_status'] and row['verification_notes']
+        assert row['disbursed_amount'] is None, 'Disbursement evidence requires separate review'
+    return [{**{k: row[k] for k in fields}, 'source': row['public_source']} for row in raw]
+
+
 def engagement(path=SOURCE):
     with Path(path).open(encoding='utf-8', newline='') as stream:
         rows = list(csv.DictReader(stream))
@@ -88,7 +106,8 @@ def sponsorships(events):
 
 
 def package_support(events, root=ROOT):
-    packet = {'sponsorships': sponsorships(events), 'engagement': engagement()}
+    packet = {'sponsorships': sponsorships(events), 'engagement': engagement(),
+              'scholarships': scholarship_summary()}
     from public_package import PRIVATE
     encoded = json.dumps(packet, ensure_ascii=False, separators=(',', ':'))
     assert not PRIVATE.search(encoded), 'Private text in support packet'

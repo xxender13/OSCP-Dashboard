@@ -183,12 +183,20 @@ def run():
                     screenshot('community-engagement-1440')
                     js('scrollTo(0,0)')
             route_to('sponsorships')
+            assert js("document.querySelector('#tab-sponsorships').textContent")=='Scholarships & Sponsorships'
+            assert js("document.querySelectorAll('.scholarship-card').length")==3
+            scholarship_text=js("document.querySelector('#scholarships-summary').innerText")
+            for text in ['~$25,000','~$5,000','~$85,000','10 undergraduate and graduate students','20 sponsored charter school students','Approximately 15 community organizations','Academic year 2026\u201327','Per fiscal year','not confirmed disbursements','have not been reconciled']:
+                assert text in scholarship_text,text
+            assert '$115,000' not in scholarship_text
+            assert js("document.querySelector('#funding-overview tbody').rows.length")==3
             assert js("Support.packet.sponsorships.summary.unique_entries")==26
             assert js("Support.packet.engagement.summary.activities")==23
             assert '16,860' in js("document.getElementById('engagement-instances').innerText")
             assert js("document.querySelector('[name=fiscal_year]').disabled")
             change('#canvas-sponsorships [name=engagement_status]','Planned')
             assert len(js('Support.filtered().engagement'))==3
+            assert js("document.querySelector('#scholarships-summary').innerText")==scholarship_text
             assert 'Not available' in js("document.getElementById('engagement-instances').innerText")
             assert all(r['status']=='Planned' for r in js('Support.filtered().engagement'))
             click('#canvas-sponsorships button[type=reset]')
@@ -336,7 +344,7 @@ def run():
             for topic in destinations:
                 js('document.body.dataset.printCanvas='+json.dumps(topic))
                 output=base64.b64decode(cdp('Page.printToPDF',{'landscape':True,'printBackground':True,'preferCSSPageSize':True})['data'])
-                (shots/(topic+'-print.pdf')).write_bytes(output);document=PdfReader(io.BytesIO(output));assert len(document.pages)==(2 if topic=='sponsorships' else 1),(topic,len(document.pages))
+                (shots/(topic+'-print.pdf')).write_bytes(output);document=PdfReader(io.BytesIO(output));assert len(document.pages)==(3 if topic=='sponsorships' else 1),(topic,len(document.pages))
                 printed=' '.join(p.extract_text() for p in document.pages)
                 assert len(printed)>100,(topic,'blank or incomplete PDF')
                 if topic=='home':
@@ -345,6 +353,8 @@ def run():
                 if topic=='sponsorships':
                     assert 'Community Engagement & Student Participation' in printed
                     assert '16,860' in printed and 'Undated' in printed
+                    assert '~$25,000' in printed and '~$85,000' in printed
+                    assert 'Per fiscal year' in printed
                 if topic=='schools':
                     assert '3,247' in printed and '706' in printed,(topic,'city totals clipped')
                 if topic!='home':assert js('(Dashboard.definition('+json.dumps(topic)+').title??Dashboard.definition('+json.dumps(topic)+').nav_label)') in printed,(topic,printed[:150])
@@ -358,7 +368,7 @@ def run():
             assert not js('!!window.Chart');assert js("document.getElementById('reading-table').open")
             navigate('explorer.html#explore/map');assert js('active')=='explore'
             assert not errors,errors
-            result={'passed':True,'widths':[320,375,390,768,1024,1440,1920],'presentation':[1920,1080],'checks':['configured eight dashboards','sponsorship provenance and filters','engagement ranges, plans and CSV','Home content and links','config filter/panel parity','MAP coverage labels','student group and course choices','source suppression','shared URL filters','school search and legacy routes','geometry and chart containment','dropdowns and anchors','CSV/PNG exports','one-dashboard presentation','landscape PDFs; two support sections','embed height','self-hosted fallback']}
+            result={'passed':True,'widths':[320,375,390,768,1024,1440,1920],'presentation':[1920,1080],'checks':['configured eight dashboards','sponsorship provenance and filters','engagement ranges, plans and CSV','Home content and links','config filter/panel parity','MAP coverage labels','student group and course choices','source suppression','shared URL filters','school search and legacy routes','geometry and chart containment','dropdowns and anchors','CSV/PNG exports','one-dashboard presentation','landscape PDFs; separate scholarship and support sections','embed height','self-hosted fallback']}
             (shots/'results.json').write_text(json.dumps(result,indent=2));print(json.dumps(result,indent=2))
         finally:
             if connection:connection.close()

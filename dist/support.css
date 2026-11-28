@@ -298,6 +298,134 @@
   }
 }
 
-.support-plot { overflow:auto; }
-.support-chart-surface { position:relative; min-width:0; }
-@media print { .support-plot { overflow:hidden; } .support-chart-surface { height:100%!important; } }
+.support-plot {
+  overflow: auto;
+}
+.support-chart-surface {
+  position: relative;
+  min-width: 0;
+}
+@media print {
+  .support-plot {
+    overflow: hidden;
+  }
+  .support-chart-surface {
+    height: 100% !important;
+  }
+}
+
+.scholarship-section {
+  padding: 16px;
+  margin: 0;
+}
+.scholarship-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 16px 0;
+}
+.scholarship-card {
+  min-width: 0;
+  border: 1px solid #dce1e7;
+  border-radius: 12px;
+  background: white;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.scholarship-card h4 {
+  font-size: 20px;
+  margin: 0;
+}
+.scholarship-card > strong {
+  color: #003da5;
+  font-size: clamp(24px, 3vw, 36px);
+}
+.scholarship-card p {
+  margin: 0;
+  font-size: 16px;
+}
+.scholarship-card .scholarship-beneficiaries {
+  font-weight: 650;
+}
+.scholarship-card .support-meta {
+  margin-top: auto;
+}
+.scholarship-card details {
+  margin: 0;
+}
+.funding-overview {
+  border: 1px solid #dce1e7;
+  border-radius: 12px;
+  background: white;
+  padding: 16px;
+  min-width: 0;
+}
+.funding-overview h4 {
+  font-size: 20px;
+}
+.funding-overview .scroll {
+  overflow: auto;
+  max-width: 100%;
+}
+.funding-overview table {
+  min-width: 700px;
+}
+.funding-overview td,
+.funding-overview th {
+  padding: 8px;
+  text-align: left;
+  vertical-align: top;
+}
+#scholarships-heading {
+  scroll-margin-top: calc(var(--nav-h) + 16px);
+}
+@media (max-width: 899px) {
+  .scholarship-cards {
+    grid-template-columns: 1fr;
+  }
+}
+@media print {
+  .support-frame .scholarship-section {
+    break-after: page !important;
+    padding: 8px;
+  }
+  .scholarship-cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin: 8px 0;
+  }
+  .scholarship-card {
+    padding: 8px;
+  }
+  .scholarship-card h4,
+  .funding-overview h4 {
+    font-size: 13px;
+  }
+  .scholarship-card > strong {
+    font-size: 22px;
+  }
+  .scholarship-card p,
+  .funding-overview p {
+    font-size: 10px;
+  }
+  .scholarship-card details {
+    display: none !important;
+  }
+  .funding-overview {
+    padding: 8px;
+  }
+  .funding-overview table {
+    min-width: 0;
+    width: 100%;
+    font-size: 10px;
+  }
+  .funding-overview td,
+  .funding-overview th {
+    padding: 4px;
+  }
+  .funding-overview .scroll {
+    overflow: visible;
+  }
+}

@@ -21,3 +21,7 @@ The fiscal-year filter is visibly disabled because the fiscal-year field is blan
 OSCP program staff/leadership and the workbook stewards should establish fiscal years, distinguish independent repeated annual requests, populate decisions and approved amounts, confirm payments separately, clarify dates and event names, and approve the organization-level public disclosure. Confirmed scholarships, attendance, partnership reach and support hours remain distinct and cannot be inferred from requests.
 
 The named upstream contacts are retained in the ignored original request; public documentation uses roles. See [community engagement definitions](community-engagement-data.md) for the separate staff-reported activity source. Regression tests check 65/26/39 source counts, $130,220 requested, blank decisions/years, safe allowlisting and unchanged workbook byte hashes.
+
+## Leadership-provided scholarship and sponsorship summary
+
+The Scholarships & Sponsorships tab now also shows a separate [leadership-provided summary](scholarships-sponsorships.md). These tuition commitments, program costs and annual community-support figures are not workbook requests or verified payments. In particular, the approximate annual community sponsorship amount is not reconciled to, or added to, requested workbook dollars. Existing workbook normalization and totals remain unchanged.

@@ -377,9 +377,9 @@
     },
     {
       "id": "sponsorships",
-      "nav_label": "OSCP Sponsorships",
-      "question": "What sponsorship requests and community participation have been reported?",
-      "goal": "Describe sponsorship requests and reported community participation without implying approvals or unique students.",
+      "nav_label": "Scholarships & Sponsorships",
+      "question": "What scholarship support, sponsorship summaries and community participation have been reported?",
+      "goal": "Describe reported scholarship commitments and support, separate workbook requests, and community participation.",
       "levels": [
         "oscp",
         "schools"
@@ -395,6 +395,11 @@
         "engagement-programs"
       ],
       "panels": [
+        "scholarships-summary",
+        "tuition-scholarships",
+        "iscore-support",
+        "community-sponsorship-summary",
+        "funding-overview",
         "support-organizations",
         "support-status",
         "support-details",
@@ -479,9 +484,10 @@
       ],
       "data_topics": [
         "support",
-        "engagement"
+        "engagement",
+        "scholarships"
       ],
-      "title": "Sponsorships & Community Support"
+      "title": "Scholarships & Sponsorships"
     },
     {
       "id": "explore",

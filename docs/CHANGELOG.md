@@ -1,3 +1,13 @@
+# Leadership scholarship and sponsorship summary
+
+November 28, 2026 - existing main navigation item renamed Scholarships & Sponsorships; hashes and all eight destinations remain supported.
+
+- Added three source-driven cards and a funding overview for tuition scholarships (~$25,000; 10 undergraduate/graduate students; academic year 2026-27), iSCORE (~$5,000; 20 sponsored charter students; per fiscal year), and community sponsorships (~$85,000; approximately 15 organizations; per fiscal year).
+- Preserved supplied approximate indicators and beneficiary units. Tuition is committed partial/full tuition support; annual program costs and community support are reported summaries. All disbursed amounts remain null. No combined dollar/student/organization total or specific fiscal year is invented.
+- The structured input retains the direct supplied attribution and verification notes; public output uses a role-based citation. Workbook requests remain a separate source, with no reconciliation to the approximate annual community summary. Enrollment, academic calculations and the existing engagement integration are unchanged.
+- Kept current styling, added no technical filters/charts, and made the cards stack responsively with a scrollable funding table. The leadership summary is fixed when workbook/engagement filters change. Print now gives each of the three support sections its own summary page; existing dashboard print behavior is preserved elsewhere.
+- Added value/period/provenance and null-disbursement regressions, UI card/table/navigation checks, filter-independence checks, updated documentation and review captures.
+
 # Sponsorship requests and 2026 community participation
 
 November 14, 2026 - integrated into the existing eight-tab design.

@@ -75,7 +75,7 @@ window.Support = (() => {
       })
       .join(
         "",
-      )}<button type="reset">Reset filters</button></form><p class="support-filter-note">Fiscal year, organization and request status filter sponsorship entries. Activity status, category, count type and size filter engagement. Search applies to both.</p><div class="active-filters">${Object.entries(
+      )}<button type="reset">Reset filters</button></form><p class="support-filter-note">Fiscal year, organization and request status filter sponsorship entries. Activity status, category, count type and size filter engagement. Search applies to workbook entries and engagement. The leadership summary is separate and is not filtered.</p><div class="active-filters">${Object.entries(
       selected,
     )
       .filter(([k, v]) => v !== defaults[k])
@@ -140,6 +140,29 @@ window.Support = (() => {
     );
   }
   const sum = (rows) => rows.reduce((n, r) => n + (r.requested_amount ?? 0), 0);
+  function scholarshipsSection() {
+    const rows = packet.scholarships;
+    const amount = (r) =>
+      `${r.amount_approximate ? "~" : ""}${money(r.amount)}`;
+    const beneficiaries = (r) =>
+      `${r.beneficiary_count_approximate ? "Approximately " : ""}${number(r.beneficiary_count)} ${r.beneficiary_type}`;
+    return `<section id="scholarships-summary" class="support-section scholarship-section" aria-labelledby="scholarships-heading"><h3 id="scholarships-heading" tabindex="-1">Scholarships &amp; Sponsorships</h3><p>Leadership-provided figures describe commitments and reported support, not confirmed disbursements. The reporting periods differ; these amounts are not combined.</p><div class="scholarship-cards">${rows.map((r) => `<article class="scholarship-card" id="${esc(r.id)}"><h4>${esc(r.title)}</h4><strong aria-label="${esc((r.amount_approximate ? "Approximately " : "") + money(r.amount))}">${esc(amount(r))}</strong><p class="scholarship-beneficiaries">${esc(beneficiaries(r))}</p><p>${esc(r.support_status)}</p>${meta(r.reporting_period)}<details><summary>Source and reporting notes</summary><p>${esc(r.source)}. ${esc(r.verification_notes)}</p></details></article>`).join("")}</div><article class="funding-overview" id="funding-overview"><h4>Funding overview</h4><p>Approximate amounts with their own reporting periods; no combined annual or paid total.</p>${table(
+      [
+        "Funding type",
+        "Approximate amount",
+        "Beneficiaries",
+        "Reporting period",
+        "Basis",
+      ],
+      rows.map((r) => [
+        r.funding_type,
+        amount(r),
+        beneficiaries(r),
+        r.reporting_period,
+        r.support_status,
+      ]),
+    )}<p class="scroll-hint">Scroll sideways on small screens to read periods and support types.</p><p>Source: ${esc(rows[0].source)}. Individual workbook requests below are a separate source and have not been reconciled to the annual community sponsorship summary. Amounts and beneficiary counts are not added across sources.</p></article></section>`;
+  }
   function render(params = new URLSearchParams()) {
     if (!packet) return;
     for (const c of charts.values()) c.destroy();
@@ -262,7 +285,7 @@ window.Support = (() => {
     )}</details>`;
     const d = Dashboard.definition("sponsorships");
     document.getElementById("panel-sponsorships").innerHTML =
-      `<div class="analytic-canvas dashboard-frame support-frame" id="canvas-sponsorships" data-canvas="sponsorships">${Dashboard.titleBar("sponsorships")}${Dashboard.levelKey()}<nav class="support-jumps" aria-label="Support sections"><a href="#sponsorships/support-heading">Sponsorship entries</a><a href="#sponsorships/engagement-heading">Community engagement</a></nav>${filters()}<div class="support-body"><section class="support-section" aria-labelledby="support-heading"><h3 id="support-heading" tabindex="-1">Sponsorships &amp; Community Support</h3><p>Recorded requests and entries, not verified sponsorships or payments. Repeated worksheet entries count once. Blank decisions remain Unknown.</p><div class="kpi-strip">${tile("support-entries", "Distinct sponsorship entries", number(s.length), "Includes entries without a named event or amount.", "Fiscal year not available")}${tile("support-requested", "Requested dollars", s.some((r) => r.requested_amount != null) ? money(sum(s)) : "Not available", `${s.filter((r) => r.requested_amount != null).length} entries have amounts; never actual payments.`, "Fiscal year not available")}${tile("support-approvals", "Verified approvals / paid funding", "Not available", "No usable approval or payment fields in this source.", "Fiscal year not available")}</div><div class="support-grid">${graph(
+      `<div class="analytic-canvas dashboard-frame support-frame" id="canvas-sponsorships" data-canvas="sponsorships">${Dashboard.titleBar("sponsorships")}${Dashboard.levelKey()}<nav class="support-jumps" aria-label="Support sections"><a href="#sponsorships/scholarships-heading">Scholarships &amp; Sponsorships</a><a href="#sponsorships/support-heading">Sponsorship entries</a><a href="#sponsorships/engagement-heading">Community engagement</a></nav>${scholarshipsSection()}${filters()}<div class="support-body"><section class="support-section" aria-labelledby="support-heading"><h3 id="support-heading" tabindex="-1">Sponsorships &amp; Community Support</h3><p>Recorded requests and entries, not verified sponsorships or payments. Repeated worksheet entries count once. Blank decisions remain Unknown.</p><div class="kpi-strip">${tile("support-entries", "Distinct sponsorship entries", number(s.length), "Includes entries without a named event or amount.", "Fiscal year not available")}${tile("support-requested", "Requested dollars", s.some((r) => r.requested_amount != null) ? money(sum(s)) : "Not available", `${s.filter((r) => r.requested_amount != null).length} entries have amounts; never actual payments.`, "Fiscal year not available")}${tile("support-approvals", "Verified approvals / paid funding", "Not available", "No usable approval or payment fields in this source.", "Fiscal year not available")}</div><div class="support-grid">${graph(
         "support-organizations",
         "Requested dollars by organization",
         orgs.filter((o) =>
