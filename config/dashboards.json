@@ -216,6 +216,42 @@
       ]
     },
     {
+      "id": "enrollment-updates",
+      "nav_label": "2026–27 Enrollment",
+      "title": "2026–27 Enrollment Updates",
+      "question": "Which schools have submitted updated enrollment, and what do their reports show?",
+      "goal": "Show reviewed rolling enrollment submissions, their populations and incomplete coverage without replacing the baseline.",
+      "levels": [
+        "schools"
+      ],
+      "kpis": [
+        "partial-k12",
+        "reporting-schools",
+        "enrollment-baseline"
+      ],
+      "panels": [
+        "enrollment-submissions",
+        "enrollment-grades",
+        "enrollment-demographics",
+        "enrollment-sources",
+        "enrollment-history"
+      ],
+      "filters": [
+        {
+          "id": "school",
+          "label": "School",
+          "help": "Choose a submitted or not-yet-submitted school.",
+          "options_source": "schools.names",
+          "level_applicability": [
+            "schools"
+          ]
+        }
+      ],
+      "data_topics": [
+        "enrollment_updates"
+      ]
+    },
+    {
       "id": "learning",
       "nav_label": "Learning",
       "question": "How are students doing in reading and math?",

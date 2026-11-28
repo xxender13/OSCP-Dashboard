@@ -77,6 +77,9 @@ def option_labels(source,public,full,templates):
 
 def readiness(dashboard,proof,public):
     topics=dashboard['data_topics']
+    if 'enrollment_updates' in topics:
+        updates=read('enrollment-updates.json')
+        return ('Partly ready',f"{updates['reporting_schools']} of {updates['total_schools']} schools submitted reviewed reports; dates and definitions differ. No year-over-year comparison.")
     if 'support' in topics:
         support=read('support-data.json')
         return ('Partly ready',f"{support['sponsorships']['summary']['unique_entries']} distinct workbook entries; decisions and fiscal years absent. {len(support['scholarships'])} separate leadership scholarship/support summaries; disbursements unconfirmed. {support['engagement']['summary']['activities']} provisional engagement activities; unique students and independent attendance not available.")

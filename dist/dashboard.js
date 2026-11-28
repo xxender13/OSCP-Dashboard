@@ -310,6 +310,7 @@ window.Dashboard = (() => {
     );
   }
   function simple(topic, params) {
+    if (topic === "enrollment-updates") return EnrollmentUpdates.render(params);
     if (topic === "sponsorships") return Support.render(params);
     if (topic === "home") return;
     const host = $("panel-" + topic),

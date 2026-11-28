@@ -7,7 +7,7 @@ ROOT=Path(__file__).resolve().parent
 class DashboardConfigurationTests(unittest.TestCase):
     def test_navigation_and_public_configuration(self):
         config=json.loads((ROOT/'config/dashboards.json').read_text(encoding='utf8'))
-        self.assertEqual([d['id'] for d in config['dashboards']],['home','schools','students','learning','growth','sponsorships','explore','about'])
+        self.assertEqual([d['id'] for d in config['dashboards']],['home','schools','students','enrollment-updates','learning','growth','sponsorships','explore','about'])
         for dashboard in config['dashboards']:
             self.assertLessEqual(len(dashboard['question'].split()),20)
             self.assertEqual(len({f['id'] for f in dashboard['filters']}),len(dashboard['filters']))

@@ -1,3 +1,14 @@
+# Reviewed rolling 2026-27 enrollment updates
+
+November 28, 2026.
+
+- Added a ninth main-navigation dashboard, 2026-27 Enrollment Updates, plus a Home directory link. Existing scholarship/support sub-tabs, community participation, enrollment baseline, academic calculations and downloads are preserved.
+- Independently extracted Genesis September membership (176 K-12; 14 grade-level PK; 10 separate state-aid PK) and Lafayette November 5 active enrollments (1,453 K-12; 13 PK4; total 1,466). The new partial total is 1,629 across 2 of 6 schools. Different periods/definitions are explicitly disclosed; no year-over-year differences are calculated.
+- Missing schools display Awaiting updated enrollment with no zero substitution. The public-content rule now permits only that exact phrase; unrelated internal work-status text remains prohibited. School-wide public labels retain the existing Schools vocabulary.
+- Added strict Excel/PDF adapters, immutable local originals, explicit draft/approval commands, reviewed source fingerprints and grade/demographic provenance. The Lafayette school identifier is supplied attribution because the PDF prints none. Unknown exact dates remain unknown. Repeated worksheets are cross-checked, not summed.
+- Staging does not publish. Exact and semantic duplicates fail, changed same-period reports require explicit revision references, earlier periods are retained, and build re-extraction must match the approved snapshot. New unsupported layouts fail closed. No shared-folder connector or automatic synchronization is assumed.
+- Added source/grade/date/PK/duplicate/history/review regressions and new browser checks for school filtering, missing submissions, CSV, responsive layouts, presentation and print. Original workbook hashes and the verified 3,953 baseline remain unchanged.
+
 # Clearer dashboard layout and support sub-tabs
 
 November 28, 2026.

@@ -4,7 +4,7 @@ Saint Louis University - Office of School and Community Partnerships
 
 Explore six sponsored charter schools, their 14 school buildings at 12 street addresses, and reported student results. Missouri is a separate comparison. These descriptive figures do not establish an effect of SLU sponsorship.
 
-Eight dashboards share one configuration: Home, Schools, Students, Learning, Growth, Scholarships & Sponsorships, Explore Data and About. Home contains the introduction, six headline tiles, school scorecard and dashboard directory. Students, Learning and Growth use four-panel analytical views. Every dashboard uses level and year labels, shared filters and export controls. `explorer.html` opens the detailed reporting workspace directly.
+Nine dashboards share one configuration: Home, Schools, Students, 2026-27 Enrollment, Learning, Growth, Scholarships & Sponsorships, Explore Data and About. Home contains the introduction, six headline tiles, school scorecard and dashboard directory. Students, Learning and Growth use four-panel analytical views. Every dashboard uses level and year labels, shared filters and export controls. `explorer.html` opens the detailed reporting workspace directly.
 
 `config/dashboards.json` supplies navigation, titles, questions, panels, filter definitions and directory cards. Filter selections remain in the URL hash. Search accepts accented and unaccented names; `/` focuses it. Old Overview and Programs links redirect to Home and Scholarships & Sponsorships.
 
@@ -12,7 +12,7 @@ Learning offers published student groups and grade/course choices. Unpublished c
 
 The **Scholarships & Sponsorships** tab has three sub-tabs: **Scholarships & Support**, **Sponsorship Requests** and **Community Engagement**. Only the selected view and its relevant filters are shown; `#sponsorships?view=requests` and `#sponsorships?view=engagement` open the corresponding views directly. The default view includes three leadership-provided scholarship/program/sponsorship cards and a funding overview, followed by Sponsorships & Community Support and Community Engagement & Student Participation. Workbook requests remain separate from approvals/payments; 2026 activity counts are provisional participation instances, not unique students or enrollment. See [scholarship summary definitions](docs/scholarships-sponsorships.md), [sponsorship definitions](docs/sponsorship-integration.md) and [engagement definitions](docs/community-engagement-data.md). Source rows, ranges, planned activities and program enrollment retain their distinctions.
 
-Each panel menu offers PNG, CSV and a table view. **Export this view** captures the dashboard with self-hosted html2canvas. **Presentation view** starts with Home and gives each dashboard one slide; arrows navigate and Escape exits. **Print / PDF** prints a dashboard in landscape (the expanded support dashboard has three summary pages). The footer print control prepares all eight dashboards. See [embedding instructions](EMBED.md).
+Each panel menu offers PNG, CSV and a table view. **Export this view** captures the dashboard with self-hosted html2canvas. **Presentation view** starts with Home and gives each dashboard one slide; arrows navigate and Escape exits. **Print / PDF** prints a dashboard in landscape (the expanded support dashboard has three summary pages). The footer print control prepares all nine dashboards. See [embedding instructions](EMBED.md).
 
 Build and check locally:
 
@@ -35,3 +35,5 @@ Host only `dist/`. It contains the public application, initial summary, data sli
 [Change history](docs/CHANGELOG.md) - [Dashboard screenshots](docs/dashboard-screenshots/)
 
 Charts use consistent larger panels, with extra space for longer school-building comparisons. KPI cards wrap into readable rows. Secondary support filters and Learning grade/group filters are expandable. All underlying data and downloads are retained.
+
+**2026-27 Enrollment Updates** is a separate rolling-submission view. It currently covers two schools and keeps its partial K-12 total separate from the 2025-26 baseline. See [source validation and update workflow](docs/enrollment-updates.md) before adding reports; local staging does not automatically publish.

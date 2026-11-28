@@ -123,7 +123,7 @@ def run():
             assert js("document.querySelectorAll('#canvas-home .home-kpi').length")==6
             assert js("document.querySelectorAll('#home-scorecard tbody tr').length")==7
             assert js("document.querySelector('#home-scorecard tbody tr:last-child').className")=='state-row'
-            assert js("document.querySelectorAll('#dashboard-directory article').length")==7
+            assert js("document.querySelectorAll('#dashboard-directory article').length")==8
             for value in ['3,953','61.06%','32.07%','46.95%','49.69%','7 of 13','5 of 13']:
                 assert value in js("document.getElementById('canvas-home').innerText"),value
             assert not any('explorer-' in r or 'canvas-' in r for r in requested if r.endswith('.json'))
@@ -171,7 +171,7 @@ def run():
                 visible=js("document.getElementById('panel-'+active).innerText")
                 # Preserve the official organization name; this is not an education-level label.
                 visible=visible.replace("Caring for Kids Network","Caring for Kids")
-                assert not re.search(r'\b(network|LEA|district|record|owner|awaiting|pending|best|worst|leading|success)\b|campus count|Withheld by DESE|Not applicable',visible,re.I),(topic,[(m.group(),visible[max(0,m.start()-40):m.end()+40]) for m in re.finditer(r'\b(network|LEA|district|record|owner|awaiting|pending|best|worst|leading|success)\b|campus count|Withheld by DESE|Not applicable',visible,re.I)])
+                assert not re.search(r'\b(network|LEA|district|record|owner|awaiting(?! updated enrollment)|pending|best|worst|leading|success)\b|campus count|Withheld by DESE|Not applicable',visible,re.I),(topic,[(m.group(),visible[max(0,m.start()-40):m.end()+40]) for m in re.finditer(r'\b(network|LEA|district|record|owner|awaiting(?! updated enrollment)|pending|best|worst|leading|success)\b|campus count|Withheld by DESE|Not applicable',visible,re.I)])
                 if topic in ['students','learning','growth']:
                     assert js("document.querySelectorAll('#canvas-'+active+' [data-panel]').length")==4
                     assert js('Analytics.renderMs')<200
@@ -237,6 +237,25 @@ def run():
             assert all(r['organization']=='Cardinal Ritter' for r in js('Support.filtered().sponsorships'))
             assert js("document.querySelector('#support-approvals strong').textContent")=='Not available'
             click('#canvas-sponsorships button[type=reset]')
+            route_to('enrollment-updates')
+            assert js('EnrollmentUpdates.packet.partial_k12')==1629
+            assert js('EnrollmentUpdates.packet.reporting_schools')==2
+            assert js('EnrollmentUpdates.packet.baseline.k12')==3953
+            assert js("document.querySelectorAll('#enrollment-submissions tbody tr').length")==6
+            assert js("document.querySelector('#enrollment-submissions').textContent.match(/Awaiting updated enrollment/g).length")>=4
+            change('#canvas-enrollment-updates [name=school]','048905')
+            assert js("document.querySelector('#enrollment-submissions tbody').textContent.includes('176')")
+            assert '14' in js("document.querySelector('#enrollment-submissions tbody').textContent")
+            assert 'state aid' in js("document.querySelector('#enrollment-sources').textContent")
+            change('#canvas-enrollment-updates [name=school]','048925')
+            assert 'Awaiting updated enrollment' in js("document.querySelector('#enrollment-submissions tbody').textContent")
+            assert js('EnrollmentUpdates.packet.schools.find(r=>r.school_id===\"048925\").submission') is None
+            click('#canvas-enrollment-updates button[type=reset]')
+            js("window.enrollmentDownload=null;window.enrollmentOriginalDownload=window.download;window.download=async(blob,name)=>{window.enrollmentDownload={name,text:await blob.text()}}")
+            click('[data-enrollment-csv]');until('!!window.enrollmentDownload')
+            assert 'Genesis' in js('window.enrollmentDownload.text') and '1,453' in js('window.enrollmentDownload.text')
+            assert 'Awaiting updated enrollment' in js('window.enrollmentDownload.text')
+            js('window.download=window.enrollmentOriginalDownload')
             # Every Home tile and directory link reaches the specified dashboard.
             for tile,topic,measure in [('enrollment','students',None),('schools','schools',None),('lunch','students','frl'),('black','students','black'),('map','learning',None),('growth','growth',None)]:
                 route_to('home');click('[data-home-tile='+tile+']');assert js('active')==topic
@@ -379,6 +398,9 @@ def run():
                     assert '16,860' in printed and 'Undated' in printed
                     assert '~$25,000' in printed and '~$85,000' in printed
                     assert 'Per fiscal year' in printed
+                if topic=='enrollment-updates':
+                    assert '1,629' in printed and '3,953' in printed
+                    assert 'Awaiting updated enrollment' in printed
                 if topic=='schools':
                     assert '3,247' in printed and '706' in printed,(topic,'city totals clipped')
                 if topic!='home':assert js('(Dashboard.definition('+json.dumps(topic)+').title??Dashboard.definition('+json.dumps(topic)+').nav_label)') in printed,(topic,printed[:150])
@@ -392,7 +414,7 @@ def run():
             assert not js('!!window.Chart');assert js("document.getElementById('reading-table').open")
             navigate('explorer.html#explore/map');assert js('active')=='explore'
             assert not errors,errors
-            result={'passed':True,'widths':[320,375,390,768,1024,1440,1920],'presentation':[1920,1080],'checks':['configured eight dashboards','support sub-tabs and keyboard/history','readable KPI rows and larger charts','sponsorship provenance and filters','engagement ranges, plans and CSV','Home content and links','config filter/panel parity','MAP coverage labels','student group and course choices','source suppression','shared URL filters','school search and legacy routes','geometry and chart containment','dropdowns and anchors','CSV/PNG exports','one-dashboard presentation','landscape PDFs; separate scholarship and support sections','embed height','self-hosted fallback']}
+            result={'passed':True,'widths':[320,375,390,768,1024,1440,1920],'presentation':[1920,1080],'checks':['configured dashboards including enrollment updates','support sub-tabs and keyboard/history','readable KPI rows and larger charts','reviewed partial enrollment, missing submissions and CSV','sponsorship provenance and filters','engagement ranges, plans and CSV','Home content and links','config filter/panel parity','MAP coverage labels','student group and course choices','source suppression','shared URL filters','school search and legacy routes','geometry and chart containment','dropdowns and anchors','CSV/PNG exports','one-dashboard presentation','landscape PDFs; separate scholarship and support sections','embed height','self-hosted fallback']}
             (shots/'results.json').write_text(json.dumps(result,indent=2));print(json.dumps(result,indent=2))
         finally:
             if connection:connection.close()

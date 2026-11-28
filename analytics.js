@@ -2028,6 +2028,7 @@ window.Analytics = (() => {
           );
         } else if (topic !== "home") {
           if (topic === "sponsorships") await Support.load();
+          if (topic === "enrollment-updates") await EnrollmentUpdates.load();
           if (topic === "explore") {
             await loadExplorer();
             renderReport();

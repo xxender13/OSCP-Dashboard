@@ -3,7 +3,7 @@ import json
 import re
 from pathlib import Path
 
-PRIVATE = re.compile(r'candi|ryan|harshil|abigail|owner|todo|awaiting|pending|confirmed_by|gala|tracker|audit|qa|supplied source|missing-data|open item|needs clarification|4,081', re.I)
+PRIVATE = re.compile(r'candi|ryan|harshil|abigail|owner|todo|awaiting(?! updated enrollment)|pending|confirmed_by|gala|tracker|audit|qa|supplied source|missing-data|open item|needs clarification|4,081', re.I)
 DROP = {'sources','data_inventory','definitions','public_source_verification','state_enrollment_audit','missingness','verification_notes','opening_verification','original_directory','network_opening','opening_year_scope','verified_program_or_facility_history','slides','coverage','tracker','tracker_summary','public_sources','explorer_files','status_vocabulary','missing_data_note','Data notes'}
 DROP.update({'formula','limitations','limitation','scope_note','grade_scope','method','reason','detail','definition','refresh','source_columns','source_row','aggregate_source_row','state_source_row','grade_source_files','count_column','denominator_column','raw_preliminary_status'})
 

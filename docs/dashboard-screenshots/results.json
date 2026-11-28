@@ -14,9 +14,10 @@
     1080
   ],
   "checks": [
-    "configured eight dashboards",
+    "configured dashboards including enrollment updates",
     "support sub-tabs and keyboard/history",
     "readable KPI rows and larger charts",
+    "reviewed partial enrollment, missing submissions and CSV",
     "sponsorship provenance and filters",
     "engagement ranges, plans and CSV",
     "Home content and links",

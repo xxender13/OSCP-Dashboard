@@ -681,16 +681,9 @@ function explore() {
   );
 }
 function renderAll() {
-  const f = [
-    Dashboard.home,
-    schools,
-    students,
-    learning,
-    growth,
-    programs,
-    explore,
-    about,
-  ];
+  const renderers = {home:Dashboard.home,schools,students,learning,growth,sponsorships:programs,explore,about,
+    'enrollment-updates':()=>shell('enrollment-updates','rolling school enrollment submissions.',[], '<p>Loading enrollment updates...</p>')};
+  const f = topics.map(([id])=>renderers[id]);
   $("dashboard").innerHTML = f
     .map((f, i) => {
       active = topics[i][0];
@@ -985,6 +978,7 @@ async function route() {
     return;
   }
   if (topic === "sponsorships") await Support.load();
+  if (topic === "enrollment-updates") await EnrollmentUpdates.load();
   Dashboard.simple(topic, filterParams);
   redraw();
   const panel = $("panel-" + topic);
