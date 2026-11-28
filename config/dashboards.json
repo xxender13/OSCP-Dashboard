@@ -231,6 +231,7 @@
       ],
       "panels": [
         "enrollment-submissions",
+        "enrollment-coverage",
         "enrollment-grades",
         "enrollment-demographics",
         "enrollment-sources",

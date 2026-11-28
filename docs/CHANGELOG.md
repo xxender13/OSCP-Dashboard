@@ -1,3 +1,11 @@
+# Chart-first enrollment dashboard
+
+November 28, 2026.
+
+- Replaced every table in the 2026-27 enrollment view with four charts and school-status cards: K-12 school bars, a reporting-coverage donut, grouped grade bars and available K-12 demographic bars. The donut counts submitted/missing reports, not a share of students. No missing school is drawn as a zero-value bar.
+- Preschool remains separate in status cards and source notes. Grade-chart gaps stay null; demographic totals use complete K-12 grade counts only, excluding PK4. Original submissions, approved snapshots, latest counts, the partial total and 2025-26 baseline are unchanged.
+- Kept source definitions, extraction provenance and submission history as expandable notes/lists. Chart value lists provide an accessible/fallback alternative without tables. CSV export now reads source data directly. Added chart-model, no-table, partial-coverage and demographic-aggregation assertions; responsive, fallback, PNG and print behaviors remain checked.
+
 # Reviewed rolling 2026-27 enrollment updates
 
 November 28, 2026.

@@ -9,3 +9,5 @@ Community engagement section captures are also included at 1440px and 390px. The
 The layout refresh adds separate Sponsorship Requests captures and a three-sub-tab support workspace. Screen charts use larger, consistent panels with extra height for longer building comparisons. Print retains the complete three-section support report.
 
 The ninth dashboard, 2026-27 Enrollment Updates, includes desktop, phone, presentation and landscape-print captures. Its counts cover reviewed submissions only and remain separate from the preliminary baseline.
+
+The enrollment update now uses four charts and school-status cards without tables. `enrollment-charts-1440.png` shows the chart grid; coverage refers to report submissions, while all student bars exclude preschool.

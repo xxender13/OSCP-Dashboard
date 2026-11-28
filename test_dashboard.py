@@ -239,16 +239,23 @@ def run():
             click('#canvas-sponsorships button[type=reset]')
             route_to('enrollment-updates')
             assert js('EnrollmentUpdates.packet.partial_k12')==1629
+            assert js("document.querySelectorAll('#canvas-enrollment-updates table').length")==0
+            assert js("document.querySelectorAll('#canvas-enrollment-updates canvas').length")==4
+            assert js("EnrollmentUpdates.models.get('enrollment-coverage').datasets[0].data")==[2,4]
+            assert js("EnrollmentUpdates.models.get('enrollment-submissions').datasets[0].data")==[1453,176]
+            assert all(not str(g).startswith('PK') for g in js("EnrollmentUpdates.models.get('enrollment-grades').labels"))
+
             assert js('EnrollmentUpdates.packet.reporting_schools')==2
             assert js('EnrollmentUpdates.packet.baseline.k12')==3953
-            assert js("document.querySelectorAll('#enrollment-submissions tbody tr').length")==6
-            assert js("document.querySelector('#enrollment-submissions').textContent.match(/Awaiting updated enrollment/g).length")>=4
+            assert js("document.querySelectorAll('[data-enrollment-school]').length")==6
+            assert js("document.querySelector('.enrollment-status').textContent.match(/Awaiting updated enrollment/g).length")>=4
             change('#canvas-enrollment-updates [name=school]','048905')
-            assert js("document.querySelector('#enrollment-submissions tbody').textContent.includes('176')")
-            assert '14' in js("document.querySelector('#enrollment-submissions tbody').textContent")
+            assert js("document.querySelector('.enrollment-status').textContent.includes('176')")
+            assert '14' in js("document.querySelector('.enrollment-status').textContent")
             assert 'state aid' in js("document.querySelector('#enrollment-sources').textContent")
             change('#canvas-enrollment-updates [name=school]','048925')
-            assert 'Awaiting updated enrollment' in js("document.querySelector('#enrollment-submissions tbody').textContent")
+            assert 'Awaiting updated enrollment' in js("document.querySelector('.enrollment-status').textContent")
+            assert not js("EnrollmentUpdates.models.get('enrollment-submissions').datasets.length")
             assert js('EnrollmentUpdates.packet.schools.find(r=>r.school_id===\"048925\").submission') is None
             click('#canvas-enrollment-updates button[type=reset]')
             js("window.enrollmentDownload=null;window.enrollmentOriginalDownload=window.download;window.download=async(blob,name)=>{window.enrollmentDownload={name,text:await blob.text()}}")
@@ -401,6 +408,7 @@ def run():
                 if topic=='enrollment-updates':
                     assert '1,629' in printed and '3,953' in printed
                     assert 'Awaiting updated enrollment' in printed
+                    assert '176' in printed and '14 grade-level' in printed
                 if topic=='schools':
                     assert '3,247' in printed and '706' in printed,(topic,'city totals clipped')
                 if topic!='home':assert js('(Dashboard.definition('+json.dumps(topic)+').title??Dashboard.definition('+json.dumps(topic)+').nav_label)') in printed,(topic,printed[:150])
@@ -412,6 +420,10 @@ def run():
             cdp('Network.setBlockedURLs',{'urls':['*cdn.jsdelivr.net*','*unpkg.com*']});navigate('?fallback=cdn#learning');assert js('!!window.Chart')
             cdp('Network.setBlockedURLs',{'urls':['*vendor/chart.umd.min.js*']});cdp('Network.setCacheDisabled',{'cacheDisabled':True});navigate('?fallback=chart#learning')
             assert not js('!!window.Chart');assert js("document.getElementById('reading-table').open")
+            navigate('?fallback=chart#enrollment-updates')
+            assert not js('!!window.Chart')
+            assert js("[...document.querySelectorAll('#canvas-enrollment-updates .chart-values')].every(n=>n.open)")
+            assert js("document.querySelectorAll('#canvas-enrollment-updates table').length")==0
             navigate('explorer.html#explore/map');assert js('active')=='explore'
             assert not errors,errors
             result={'passed':True,'widths':[320,375,390,768,1024,1440,1920],'presentation':[1920,1080],'checks':['configured dashboards including enrollment updates','support sub-tabs and keyboard/history','readable KPI rows and larger charts','reviewed partial enrollment, missing submissions and CSV','sponsorship provenance and filters','engagement ranges, plans and CSV','Home content and links','config filter/panel parity','MAP coverage labels','student group and course choices','source suppression','shared URL filters','school search and legacy routes','geometry and chart containment','dropdowns and anchors','CSV/PNG exports','one-dashboard presentation','landscape PDFs; separate scholarship and support sections','embed height','self-hosted fallback']}

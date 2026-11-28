@@ -37,3 +37,5 @@ Host only `dist/`. It contains the public application, initial summary, data sli
 Charts use consistent larger panels, with extra space for longer school-building comparisons. KPI cards wrap into readable rows. Secondary support filters and Learning grade/group filters are expandable. All underlying data and downloads are retained.
 
 **2026-27 Enrollment Updates** is a separate rolling-submission view. It currently covers two schools and keeps its partial K-12 total separate from the 2025-26 baseline. See [source validation and update workflow](docs/enrollment-updates.md) before adding reports; local staging does not automatically publish.
+
+The 2026-27 enrollment dashboard uses charts and status cards instead of tables: school and grade bars, a report-coverage donut and available K-12 demographic bars. Chart value lists and source-based CSV downloads retain access to the figures.

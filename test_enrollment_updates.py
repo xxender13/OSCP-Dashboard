@@ -34,6 +34,10 @@ class EnrollmentUpdatesTests(unittest.TestCase):
         self.assertEqual((packet['partial_k12'], packet['reporting_schools'], packet['total_schools']), (1629, 2, 6))
         self.assertEqual(packet['baseline']['k12'], 3953)
         self.assertFalse(packet['comparison_available'])
+        lafayette=next(r for r in packet['schools'] if r['school_id']=='048914')
+        self.assertEqual(list(lafayette['demographics_k12'].values()),[16,321,7,0,805,152,152,0])
+        self.assertEqual(sum(lafayette['demographics_k12'].values()),1453)
+        self.assertIsNone(next(r for r in packet['schools'] if r['school_id']=='048905')['demographics_k12'])
         missing = [r for r in packet['schools'] if r['submission'] is None]
         self.assertEqual({r['school'] for r in missing}, {'The Biome School', 'City Garden Montessori', 'Frontier Schools', 'Hope Leadership Academy'})
         self.assertTrue(all(r['status'] == 'Awaiting updated enrollment' for r in missing))

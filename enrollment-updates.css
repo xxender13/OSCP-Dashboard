@@ -1,6 +1,3 @@
-.enrollment-frame .kpi-strip {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
 .enrollment-notice {
   background: #edf3fc;
   border-left: 4px solid #003da5;
@@ -10,63 +7,172 @@
 .enrollment-notice p {
   margin: 8px 0 0;
 }
-.enrollment-content {
-  padding: 16px;
+.enrollment-filters {
+  align-items: end;
+}
+.enrollment-chart-grid {
   display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  padding: 16px;
+}
+.enrollment-chart {
+  min-width: 0;
+  height: 520px;
+  display: flex;
+  flex-direction: column;
+  background: white;
+  border: 1px solid #dce1e7;
+  border-radius: 12px;
+  padding: 16px;
+}
+.enrollment-chart h3 {
+  font-size: 20px;
+  margin: 0;
+}
+.enrollment-chart .section-heading {
+  gap: 8px;
+}
+.enrollment-chart .section-heading > span {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.enrollment-chart .chart-summary {
+  margin: 12px 0;
+  font-size: 16px;
+}
+.enrollment-plot {
+  min-height: 0;
+  position: relative;
+  flex: 1;
+}
+.enrollment-plot canvas {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+}
+.chart-values {
+  margin: 8px 0 0;
+  overflow: auto;
+  max-height: 70%;
+}
+.chart-values[open] {
+  flex: 1;
+}
+.enrollment-chart:has(.chart-values[open]) .enrollment-plot {
+  display: none;
+}
+.enrollment-values {
+  padding: 0;
+  margin: 8px 0;
+  list-style: none;
+}
+.enrollment-values li {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  border-bottom: 1px solid #edf0f4;
+  padding: 6px 0;
+}
+.enrollment-values li > span {
+  min-width: 0;
+}
+.enrollment-status {
+  padding: 16px;
+}
+.enrollment-status > h3 {
+  font-size: 24px;
+}
+.enrollment-status-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
 }
-.enrollment-card,
-.enrollment-detail {
+.enrollment-school {
   min-width: 0;
+  background: white;
+  border: 1px solid #dce1e7;
+  border-top: 4px solid var(--school-color);
+  border-radius: 12px;
+  padding: 16px;
+}
+.enrollment-school h3 {
+  font-size: 18px;
+  margin: 0 0 8px;
+}
+.enrollment-school p {
+  font-size: 16px;
+  margin: 8px 0;
+}
+.enrollment-school > strong {
+  font-size: 28px;
+  color: #003da5;
+}
+.enrollment-school strong small {
+  font-size: 16px;
+}
+.submission-label {
+  font-weight: 600;
+}
+.is-missing {
+  border-top-color: #8a96a4;
+  background: #f8f9fb;
+}
+.enrollment-notes {
+  margin: 8px 16px;
+  padding: 8px 16px;
   border: 1px solid #dce1e7;
   border-radius: 12px;
   background: white;
-  padding: 16px;
-  margin: 0;
 }
-.enrollment-card h3 {
-  font-size: 22px;
-}
-.enrollment-card table,
-.enrollment-detail table {
-  min-width: 760px;
-  width: 100%;
-  font-size: 16px;
-}
-.enrollment-card td,
-.enrollment-card th,
-.enrollment-detail td,
-.enrollment-detail th {
-  padding: 12px;
-  vertical-align: top;
-  text-align: left;
-}
-.enrollment-frame .scroll {
-  max-width: 100%;
-  overflow: auto;
+.enrollment-notes li {
+  margin: 8px 0;
 }
 .enrollment-source {
   margin: 0 0 12px;
 }
-.enrollment-source code {
+.enrollment-source code,
+.enrollment-source li {
   overflow-wrap: anywhere;
 }
-.enrollment-detail > summary {
-  font-size: 18px;
-  font-weight: 600;
+.enrollment-empty {
+  padding: 24px 0;
+  color: #52657d;
 }
-.enrollment-detail > .level {
-  margin-bottom: 8px;
-}
-.enrollment-filters {
-  align-items: end;
+.enrollment-frame .mini-kpi strong {
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 .present .enrollment-frame.deck-active {
   overflow: auto !important;
 }
+@media screen {
+  body:not(.present) #dashboard .enrollment-frame .kpi-strip {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
 @media (max-width: 899px) {
-  .enrollment-card h3 {
-    font-size: 20px;
+  .enrollment-chart-grid {
+    grid-template-columns: 1fr;
+  }
+  .enrollment-chart {
+    height: 480px;
+  }
+  .enrollment-status-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 599px) {
+  .enrollment-chart {
+    height: 460px;
+    padding: 12px;
+  }
+  .enrollment-status-grid {
+    grid-template-columns: 1fr;
+  }
+  body:not(.present) #dashboard .enrollment-frame .kpi-strip {
+    grid-template-columns: 1fr;
   }
 }
 @media print {
@@ -75,42 +181,78 @@
     max-height: 190mm;
     overflow: hidden !important;
   }
-  .enrollment-filters {
+  .enrollment-filters,
+  .enrollment-notes,
+  .chart-values {
     display: none !important;
   }
   .enrollment-notice {
     margin: 4px;
     padding: 4px;
-    font-size: 10px;
+    font-size: 8px;
   }
-  .enrollment-content {
+  .enrollment-frame .kpi-strip {
     padding: 4px;
     gap: 4px;
   }
-  .enrollment-card {
+  .enrollment-frame .mini-kpi {
     padding: 4px;
-  }
-  .enrollment-card h3 {
-    font-size: 14px;
-  }
-  .enrollment-card p {
-    font-size: 9px;
-    margin: 4px 0;
-  }
-  .enrollment-card table {
-    min-width: 0;
-    font-size: 9px;
-  }
-  .enrollment-card td,
-  .enrollment-card th {
-    padding: 4px;
-  }
-  .enrollment-frame .enrollment-detail,
-  #enrollment-sources {
-    display: none !important;
   }
   .enrollment-frame .mini-kpi strong {
-    font-size: 20px;
+    font-size: 18px;
+  }
+  .enrollment-chart-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    padding: 4px;
+  }
+  .enrollment-chart {
+    height: 35mm;
+    padding: 4px 8px;
+  }
+  .enrollment-chart h3 {
+    font-size: 11px;
+  }
+  .enrollment-chart .level,
+  .enrollment-chart .year-chip {
+    font-size: 7px;
+  }
+  .enrollment-chart .chart-summary {
+    font-size: 8px;
+    margin: 4px 0;
+  }
+  .enrollment-plot canvas {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain;
+  }
+  .enrollment-status {
+    padding: 4px;
+  }
+  .enrollment-status > h3 {
+    font-size: 12px;
+    margin: 0 0 4px;
+  }
+  .enrollment-status-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px;
+  }
+  .enrollment-school {
+    padding: 4px;
+    border-top-width: 2px;
+  }
+  .enrollment-school h3,
+  .enrollment-school p,
+  .enrollment-school strong small {
+    font-size: 8px;
+    margin: 2px 0;
+  }
+  .enrollment-school > strong {
+    font-size: 12px;
+  }
+  .enrollment-frame .definitions-band {
+    font-size: 8px;
+    padding: 4px;
   }
   body[data-print-canvas="enrollment-updates"]
     #dashboard
@@ -119,20 +261,30 @@
   }
 }
 
-@media screen {
-  body:not(.present) #dashboard .enrollment-frame .kpi-strip {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-  @media (max-width: 899px) {
-    body:not(.present) #dashboard .enrollment-frame .kpi-strip {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-  @media (max-width: 599px) {
-    body:not(.present) #dashboard .enrollment-frame .kpi-strip {
-      grid-template-columns: 1fr;
-    }
+@media print {
+  .enrollment-chart .enrollment-plot {
+    display: block !important;
   }
 }
 
-.enrollment-frame .mini-kpi strong { white-space:normal; overflow-wrap:anywhere; }
+@media print {
+  .enrollment-frame .kpi-strip {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media screen and (min-width: 900px) {
+  #enrollment-grades,
+  #enrollment-demographics {
+    height: 620px;
+  }
+}
+
+@media print {
+  .enrollment-school p,
+  .enrollment-school h3 {
+    line-height: 1.15;
+  }
+  .enrollment-school {
+    padding: 3px;
+  }
+}

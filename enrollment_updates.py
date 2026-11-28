@@ -313,8 +313,11 @@ def public_packet(schools, baseline, entries):
     rows = []
     for school in schools:
         school_id = school['DESE LEA']; entry = latest.get(school_id)
+        grades = entry['extraction']['grades'] if entry else []
+        k12_grades = [r for r in grades if not r['grade'].startswith('PK')]
+        demographics = {c: sum(r['demographics'][c] for r in k12_grades) for c in CATEGORIES} if k12_grades and all(r['demographics'] is not None for r in k12_grades) else None
         rows.append({'school_id': school_id, 'school': school['School'], 'status': 'Submitted' if entry else 'Awaiting updated enrollment',
-                     'submission': entry['extraction'] if entry else None})
+                     'submission': entry['extraction'] if entry else None, 'demographics_k12': demographics})
     return {'academic_year': YEAR, 'baseline': {'academic_year': '2025-26 preliminary', 'k12': baseline},
             'reporting_schools': len(latest), 'total_schools': len(schools),
             'partial_k12': sum(e['extraction']['k12'] for e in latest.values()) if latest else None,

@@ -59,3 +59,9 @@ The supported adapters are the supplied SAR080R September membership workbook (o
 ## Publication checks
 
 Builds re-extract each approved local original, compare byte and extraction hashes with its review snapshot, validate grade/control totals and package only approved entries. Public-only CI can validate the committed reviewed snapshots without distributing raw reports. Tests cover both actual sources locally, PK/state-aid separation, review tampering, unapproved exclusion, duplicate/re-export rejection, grade totals, year/date consistency, revisions, retained history, partial coverage, missing values and the unchanged baseline. Browser checks cover the ninth navigation item, source-aware school filter, missing-school states, CSV, mobile/presentation/print and all existing dashboards.
+
+## Chart-first presentation
+
+The enrollment dashboard contains no tables, including its accessible value alternatives. It uses school-level K-12 horizontal bars, a donut for school submission coverage (reports, not students), grouped K-12 grade bars and K-12 race/ethnicity bars for complete submitted data only. School status cards retain preschool counts and reporting periods. Missing schools have status cards and no fabricated zero bars. The 2025-26 baseline is a separate KPI rather than a comparison bar or inferred change.
+
+Demographic chart totals sum the complete K-12 grade rows only, excluding PK4. These derived totals are included in the public packet for traceability. Genesis has no demographic dataset in its report and is omitted from that chart, not represented by zero. Chart values and blocked-chart fallbacks are readable lists; source provenance and history use expandable notes/lists. The source-based CSV remains available without reading an HTML table.
