@@ -6,6 +6,7 @@ November 28, 2026 - existing main navigation item renamed Scholarships & Sponsor
 - Preserved supplied approximate indicators and beneficiary units. Tuition is committed partial/full tuition support; annual program costs and community support are reported summaries. All disbursed amounts remain null. No combined dollar/student/organization total or specific fiscal year is invented.
 - The structured input retains the direct supplied attribution and verification notes; public output uses a role-based citation. Workbook requests remain a separate source, with no reconciliation to the approximate annual community summary. Enrollment, academic calculations and the existing engagement integration are unchanged.
 - Kept current styling, added no technical filters/charts, and made the cards stack responsively with a scrollable funding table. The leadership summary is fixed when workbook/engagement filters change. Print now gives each of the three support sections its own summary page; existing dashboard print behavior is preserved elsewhere.
+- Deployment follow-up: split Pages packaging and deployment into dependent jobs, with a unique per-run/attempt artifact name passed between them. This addresses immediate-upload discovery failures and duplicate artifacts on retries; site contents and hosting settings are unchanged.
 - Added value/period/provenance and null-disbursement regressions, UI card/table/navigation checks, filter-independence checks, updated documentation and review captures.
 
 # Sponsorship requests and 2026 community participation
