@@ -1594,6 +1594,8 @@ window.Analytics = (() => {
         });
       }),
     );
+    const largest = Math.max(...panels.filter(m=>m.type!=='line').map(m=>m.labels?.length??0));
+    if (largest>8) host.querySelector('.analytic-grid').style.setProperty('--panel-h',Math.max(440,largest*30+180)+'px');
     panels.forEach((model) => draw(model, s));
     Dashboard.observeFrame(host.querySelector("[data-canvas]"));
     lastRenderMs = window.performance.now() - start;
@@ -1811,12 +1813,11 @@ window.Analytics = (() => {
                 grid: { display: false },
                 ticks: {
                   font: { size: 12 },
-                  autoSkip: true,
+                  autoSkip: document.body.classList.contains("present") || matchMedia("print").matches,
                   maxTicksLimit: Math.max(2,Math.min(m.labels.length,Math.floor(canvas.parentElement.clientHeight/24))),
                   callback: function (v) {
                     const text = this.getLabelForValue(v);
-                    return m.labels.length > 8 ||
-                      document.body.classList.contains("present") ||
+                    return document.body.classList.contains("present") ||
                       innerWidth < 600 ||
                       matchMedia("print").matches
                       ? text.slice(0, 22) + (text.length > 22 ? "…" : "")
@@ -2023,7 +2024,7 @@ window.Analytics = (() => {
         if (["students", "learning", "growth"].includes(topic)) {
           await mount(
             topic,
-            new URLSearchParams(query(state[topic] ?? defaultState(topic))),
+            new URLSearchParams(topic === "sponsorships" ? Object.entries(state[topic] ?? {}) : query(state[topic] ?? defaultState(topic))),
           );
         } else if (topic !== "home") {
           if (topic === "sponsorships") await Support.load();
@@ -2033,7 +2034,7 @@ window.Analytics = (() => {
           }
           Dashboard.simple(
             topic,
-            new URLSearchParams(query(state[topic] ?? defaultState(topic))),
+            new URLSearchParams(topic === "sponsorships" ? Object.entries(state[topic] ?? {}) : query(state[topic] ?? defaultState(topic))),
           );
         }
       }

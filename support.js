@@ -1,6 +1,6 @@
 "use strict";
 window.Support = (() => {
-  let packet, loading;
+  let packet, loading, focusAfterRender;
   const charts = new Map(),
     observers = [];
   const types = {
@@ -11,6 +11,7 @@ window.Support = (() => {
     planned: "Planned students",
   };
   const defaults = {
+    view: "scholarships",
     fiscal_year: "all",
     organization: "all",
     status: "all",
@@ -50,6 +51,7 @@ window.Support = (() => {
       e = packet.engagement.rows;
     return (
       {
+        view: ["scholarships", "requests", "engagement"],
         fiscal_year: unique(s, "fiscal_year"),
         organization: unique(s, "organization"),
         status: unique(s, "status"),
@@ -78,7 +80,7 @@ window.Support = (() => {
       )}<button type="reset">Reset filters</button></form><p class="support-filter-note">Fiscal year, organization and request status filter sponsorship entries. Activity status, category, count type and size filter engagement. Search applies to workbook entries and engagement. The leadership summary is separate and is not filtered.</p><div class="active-filters">${Object.entries(
       selected,
     )
-      .filter(([k, v]) => v !== defaults[k])
+      .filter(([k, v]) => k !== "view" && v !== defaults[k])
       .map(
         ([k, v]) =>
           `<button data-support-clear="${k}">${esc(Dashboard.definition("sponsorships").filters.find((f) => f.id === k).label)}: ${esc(types[v] ?? v)} &#215;</button>`,
@@ -146,7 +148,7 @@ window.Support = (() => {
       `${r.amount_approximate ? "~" : ""}${money(r.amount)}`;
     const beneficiaries = (r) =>
       `${r.beneficiary_count_approximate ? "Approximately " : ""}${number(r.beneficiary_count)} ${r.beneficiary_type}`;
-    return `<section id="scholarships-summary" class="support-section scholarship-section" aria-labelledby="scholarships-heading"><h3 id="scholarships-heading" tabindex="-1">Scholarships &amp; Sponsorships</h3><p>Leadership-provided figures describe commitments and reported support, not confirmed disbursements. The reporting periods differ; these amounts are not combined.</p><div class="scholarship-cards">${rows.map((r) => `<article class="scholarship-card" id="${esc(r.id)}"><h4>${esc(r.title)}</h4><strong aria-label="${esc((r.amount_approximate ? "Approximately " : "") + money(r.amount))}">${esc(amount(r))}</strong><p class="scholarship-beneficiaries">${esc(beneficiaries(r))}</p><p>${esc(r.support_status)}</p>${meta(r.reporting_period)}<details><summary>Source and reporting notes</summary><p>${esc(r.source)}. ${esc(r.verification_notes)}</p></details></article>`).join("")}</div><article class="funding-overview" id="funding-overview"><h4>Funding overview</h4><p>Approximate amounts with their own reporting periods; no combined annual or paid total.</p>${table(
+    return `<section id="scholarships-summary" class="support-section scholarship-section" aria-labelledby="scholarships-heading"><h3 id="scholarships-heading" tabindex="-1">Scholarships &amp; Support</h3><p>Leadership-provided figures describe commitments and reported support, not confirmed disbursements. The reporting periods differ; these amounts are not combined.</p><div class="scholarship-cards">${rows.map((r) => `<article class="scholarship-card" id="${esc(r.id)}"><h4>${esc(r.title)}</h4><strong aria-label="${esc((r.amount_approximate ? "Approximately " : "") + money(r.amount))}">${esc(amount(r))}</strong><p class="scholarship-beneficiaries">${esc(beneficiaries(r))}</p><p>${esc(r.support_status)}</p>${meta(r.reporting_period)}<details><summary>Source and reporting notes</summary><p>${esc(r.source)}. ${esc(r.verification_notes)}</p></details></article>`).join("")}</div><article class="funding-overview" id="funding-overview"><h4>Funding overview</h4><p>Approximate amounts with their own reporting periods; no combined annual or paid total.</p>${table(
       [
         "Funding type",
         "Approximate amount",
@@ -165,6 +167,8 @@ window.Support = (() => {
   }
   function render(params = new URLSearchParams()) {
     if (!packet) return;
+    const previousFrame = document.getElementById("canvas-sponsorships");
+    const wasSlide = previousFrame?.classList.contains("deck-active");
     for (const c of charts.values()) c.destroy();
     charts.clear();
     for (const o of observers) o.disconnect();
@@ -173,9 +177,14 @@ window.Support = (() => {
     for (const [k, v] of params)
       if (
         k in defaults &&
-        (k === "search" || v === "all" || filterOptions(k).includes(v))
+        (k === "view" ? filterOptions(k).includes(v) : (k === "search" || v === "all" || filterOptions(k).includes(v)))
       )
         selected[k] = v;
+    const section = location.hash.split("?")[0].split("/")[1] ?? "";
+    if (!params.has("view")) {
+      if (section.startsWith("engagement")) selected.view = "engagement";
+      else if (section.startsWith("support-")) selected.view = "requests";
+    }
     const rows = filtered(),
       s = rows.sponsorships,
       e = rows.engagement;
@@ -324,6 +333,109 @@ window.Support = (() => {
         "Counts of activities, not students. Categories are derived from activity names and notes.",
         "2026",
       )}${panel("engagement-details", "Activity details", `<p class="scroll-hint">Scroll sideways for notes, sources and missing information.</p><details open class="support-data-table"><summary>Searchable activity details (${e.length})</summary>${eTable}</details>`, "Filters apply to these rows and CSV exports. Estimated counts stay ranges; future plans stay planned.", "2026", "support-detail-panel")}</div></section></div><div class="definitions-band"><p>Enrollment counts students in sponsored schools. Participation instances count eligible reported activity participation, with possible repeats. Unique students served are not available.</p><details><summary>How totals are defined</summary><p>The event-instance total uses only reported student events with a single numeric count. Estimated ranges, general attendees, ongoing programs, planned activities and unknown counts are excluded. No payment total is inferred from requests. The spelling-bee finalist subset is not counted twice. Source worksheet years are not confirmed fiscal years.</p></details></div>${Dashboard.actions("sponsorships")}</div>`;
+    const frame = document.getElementById("canvas-sponsorships");
+    if (typeof presenting !== "undefined" && presenting) {
+      const slideIndex = deck.findIndex((n) => n.id === "canvas-sponsorships");
+      if (slideIndex >= 0) {
+        deck[slideIndex] = frame;
+        frame.classList.add("deck-panel");
+        if (wasSlide) frame.classList.add("deck-active");
+      }
+    }
+
+    const views = [
+      [
+        "scholarships",
+        "Scholarships & Support",
+        frame.querySelector(".scholarship-section"),
+      ],
+      [
+        "requests",
+        "Sponsorship Requests",
+        frame.querySelector('[aria-labelledby="support-heading"]'),
+      ],
+      [
+        "engagement",
+        "Community Engagement",
+        frame.querySelector('[aria-labelledby="engagement-heading"]'),
+      ],
+    ];
+    const tabs = document.createElement("div");
+    tabs.className = "support-view-tabs";
+    tabs.setAttribute("role", "tablist");
+    tabs.setAttribute("aria-label", "Scholarships and support dashboards");
+    tabs.innerHTML = views
+      .map(
+        ([id, label]) =>
+          `<button type="button" role="tab" id="support-tab-${id}" aria-controls="support-view-${id}" aria-selected="${selected.view === id}" tabindex="${selected.view === id ? 0 : -1}" data-support-view-tab="${id}">${label}</button>`,
+      )
+      .join("");
+    frame.querySelector(".support-jumps").replaceWith(tabs);
+    views.forEach(([id, label, el]) => {
+      const wrapper = document.createElement("div");
+      wrapper.dataset.supportView = id;
+      wrapper.id = `support-view-${id}`;
+      wrapper.setAttribute("role", "tabpanel");
+      wrapper.setAttribute("aria-labelledby", `support-tab-${id}`);
+      wrapper.hidden = selected.view !== id;
+      el.before(wrapper);
+      wrapper.append(el);
+    });
+    const summary = frame.querySelector(".scholarship-section");
+    const formScope = frame.querySelector("[data-support-filters]");
+    formScope.hidden = selected.view === "scholarships";
+    frame.querySelector(".support-filter-note").hidden =
+      selected.view === "scholarships";
+    frame.querySelector(".active-filters").hidden =
+      selected.view === "scholarships";
+    if (selected.view !== "scholarships")
+      tabs.after(
+        formScope,
+        frame.querySelector(".support-filter-note"),
+        frame.querySelector(".active-filters"),
+      );
+    const allowed =
+      selected.view === "requests"
+        ? ["organization", "status", "fiscal_year", "search"]
+        : [
+            "engagement_status",
+            "category",
+            "participation_type",
+            "size",
+            "search",
+          ];
+    frame.querySelectorAll('[data-support-clear]').forEach(chip => {
+      chip.hidden = !allowed.includes(chip.dataset.supportClear);
+    });
+    const extra =
+      selected.view === "requests"
+        ? ["fiscal_year", "status"]
+        : ["category", "participation_type"];
+    const advanced = document.createElement("details");
+    advanced.className = "advanced-filters";
+    advanced.innerHTML =
+      '<summary>More filters</summary><div class="advanced-filter-grid"></div>';
+    formScope.querySelectorAll("[data-config-filter]").forEach((field) => {
+      field.hidden = !allowed.includes(field.dataset.configFilter);
+      if (extra.includes(field.dataset.configFilter))
+        advanced.lastElementChild.append(field);
+    });
+    if (extra.some((k) => selected[k] !== defaults[k])) advanced.open = true;
+    formScope.append(advanced);
+    // Tables remain downloadable while their detailed views start collapsed.
+    frame
+      .querySelectorAll(".support-detail-panel .support-data-table")
+      .forEach((el) => (el.open = false));
+    frame.querySelector(".support-filter-note").textContent =
+      selected.view === "requests"
+        ? "Filter individual workbook requests. The leadership summary is a separate source."
+        : "Filter reported activities. Estimated, planned and program counts remain separate.";
+    if (focusAfterRender) {
+      document
+        .getElementById("support-tab-" + focusAfterRender)
+        ?.focus({ preventScroll: true });
+      focusAfterRender = null;
+    }
     Analytics.state.sponsorships = { ...selected };
     const form = document.querySelector("[data-support-filters]");
     form.onsubmit = (ev) => ev.preventDefault();
@@ -331,7 +443,7 @@ window.Support = (() => {
       navigate({ ...selected, [ev.target.name]: ev.target.value });
     form.onreset = (ev) => {
       ev.preventDefault();
-      navigate(defaults);
+      navigate({ ...defaults, view: selected.view });
     };
     const chartValues = {
       "support-organizations": [
@@ -498,6 +610,14 @@ window.Support = (() => {
     );
   }
   document.addEventListener("click", async (ev) => {
+    const viewTab = ev.target.closest("[data-support-view-tab]");
+    if (viewTab) {
+      if (selected.view === viewTab.dataset.supportViewTab) return;
+      focusAfterRender = viewTab.dataset.supportViewTab;
+      navigate({ ...selected, view: viewTab.dataset.supportViewTab });
+      return;
+    }
+
     const csv = ev.target.closest("[data-support-csv]"),
       table = ev.target.closest("[data-support-table]"),
       png = ev.target.closest("[data-support-png]"),
@@ -530,6 +650,23 @@ window.Support = (() => {
       );
       canvas.toBlob((b) => download(b, png.dataset.supportPng + ".png"));
     }
+  });
+  document.addEventListener("keydown", (ev) => {
+    const tab = ev.target.closest("[data-support-view-tab]");
+    if (!tab || !["ArrowLeft", "ArrowRight", "Home", "End"].includes(ev.key))
+      return;
+    ev.preventDefault();
+    const ids = ["scholarships", "requests", "engagement"];
+    const index = ids.indexOf(tab.dataset.supportViewTab);
+    const next =
+      ev.key === "Home"
+        ? 0
+        : ev.key === "End"
+          ? 2
+          : (index + (ev.key === "ArrowRight" ? 1 : 2)) % 3;
+    if (ids[next] === selected.view) return;
+    focusAfterRender = ids[next];
+    navigate({ ...selected, view: ids[next] });
   });
   return {
     load: () =>

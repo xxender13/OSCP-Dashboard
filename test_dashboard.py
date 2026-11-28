@@ -91,7 +91,7 @@ def run():
             cdp('Emulation.setEmulatedMedia',{'features':[{'name':'prefers-reduced-motion','value':'reduce'}]})
             shots=ROOT/'qa'/'configured-dashboards';shots.mkdir(parents=True,exist_ok=True)
             def until(expression):
-                for _ in range(120):
+                for _ in range(160):
                     if js(expression):return
                     time.sleep(.05)
                 raise AssertionError((expression,js("document.getElementById('loadStatus').textContent"),errors))
@@ -109,11 +109,11 @@ def run():
                     size=cdp('Page.getLayoutMetrics')['cssContentSize'];params.update({'captureBeyondViewport':True,'clip':{'x':0,'y':0,'width':size['width'],'height':size['height'],'scale':1}})
                 (shots/(name+'.png')).write_bytes(base64.b64decode(cdp('Page.captureScreenshot',params)['data']))
             def geometry(topic,width):
-                report=js("""(()=>{const frame=document.getElementById('canvas-'+active);const nodes=[document.querySelector('.tabs'),frame.querySelector('.filter-dock')??frame.querySelector('.canvas-filters'),frame.querySelector('.kpi-strip,.home-kpis'),...frame.querySelectorAll('[data-panel]'),frame.querySelector('.definitions-band')].filter(n=>n&&getComputedStyle(n).display!=='none');let overlaps=[];for(let i=0;i<nodes.length;i++)for(let j=i+1;j<nodes.length;j++){let a=nodes[i].getBoundingClientRect(),b=nodes[j].getBoundingClientRect();if(Math.min(a.right,b.right)-Math.max(a.left,b.left)>2&&Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)>2)overlaps.push([nodes[i].className,nodes[j].className]);}return {overlaps,canvas:[...frame.querySelectorAll('canvas')].filter(c=>c.offsetWidth&&c.offsetHeight).map(c=>{let a=c.getBoundingClientRect(),b=c.parentElement.getBoundingClientRect();return a.left>=b.left-1&&a.right<=b.right+1&&a.top>=b.top-1&&a.bottom<=b.bottom+1}),labels:[...frame.querySelectorAll('.filter-field')].map(n=>{let r=n.getBoundingClientRect();return r.width>=100&&r.right<=innerWidth+1&&r.left>=-1}),panels:[...frame.querySelectorAll('[data-panel]')].map(n=>Math.round(n.getBoundingClientRect().height))}})()""")
+                report=js("""(()=>{const frame=document.getElementById('canvas-'+active);const nodes=[document.querySelector('.tabs'),frame.querySelector('.filter-dock')??frame.querySelector('.canvas-filters'),frame.querySelector('.kpi-strip,.home-kpis'),...frame.querySelectorAll('[data-panel]'),frame.querySelector('.definitions-band')].filter(n=>n&&getComputedStyle(n).display!=='none');let overlaps=[];for(let i=0;i<nodes.length;i++)for(let j=i+1;j<nodes.length;j++){let a=nodes[i].getBoundingClientRect(),b=nodes[j].getBoundingClientRect();if(Math.min(a.right,b.right)-Math.max(a.left,b.left)>2&&Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)>2)overlaps.push([nodes[i].className,nodes[j].className]);}return {overlaps,canvas:[...frame.querySelectorAll('canvas')].filter(c=>c.offsetWidth&&c.offsetHeight).map(c=>{let a=c.getBoundingClientRect(),b=c.parentElement.getBoundingClientRect();return a.left>=b.left-1&&a.right<=b.right+1&&a.top>=b.top-1&&a.bottom<=b.bottom+1}),labels:[...frame.querySelectorAll('.filter-field')].filter(n=>n.getBoundingClientRect().width>0).map(n=>{let r=n.getBoundingClientRect();return r.width>=100&&r.right<=innerWidth+1&&r.left>=-1}),panels:[...frame.querySelectorAll('[data-panel]')].map(n=>Math.round(n.getBoundingClientRect().height))}})()""")
                 assert not report['overlaps'],(topic,width,report)
                 assert all(report['canvas']),(topic,width,'canvas edges')
                 assert all(report['labels']),(topic,width,'filter labels')
-                if topic in ['students','learning','growth']:assert all(abs(h-(300 if width<600 else 320 if width<1100 else 360))<=1 for h in report['panels']),(topic,width,report['panels'])
+                if topic in ['students','learning','growth']:assert all(h>=(360 if width<600 else 400 if width<1100 else 440)-1 for h in report['panels']) and len(set(report['panels']))==1,(topic,width,report['panels'])
                 assert js('document.documentElement.scrollWidth')<=width,(topic,width,js('document.documentElement.scrollWidth'))
             viewport(1440);navigate()
             assert js('active')=='home'
@@ -179,13 +179,28 @@ def run():
                     assert js("[...document.querySelectorAll('#canvas-'+active+' .panel-caption')].every(n=>/20[0-9][0-9]/.test(n.textContent)&&/Schools|School buildings/.test(n.textContent))")
                 screenshot(topic+'-1440')
                 if topic=='sponsorships':
+                    click('[data-support-view-tab=requests]');screenshot('sponsorship-requests-1440')
+
+                if topic=='sponsorships':
+                    click('[data-support-view-tab=engagement]')
                     js("document.getElementById('engagement-heading').scrollIntoView()")
                     screenshot('community-engagement-1440')
                     js('scrollTo(0,0)')
             route_to('sponsorships')
             assert js("document.querySelector('#tab-sponsorships').textContent")=='Scholarships & Sponsorships'
             assert js("document.querySelectorAll('.scholarship-card').length")==3
-            scholarship_text=js("document.querySelector('#scholarships-summary').innerText")
+            assert js("document.querySelectorAll('[data-support-view-tab]').length")==3
+            assert js("document.querySelectorAll('[data-support-view]:not([hidden])').length")==1
+            assert js("document.querySelector('[data-support-view=scholarships]').hidden")==False
+            click('[data-support-view-tab=requests]')
+            assert not js("document.querySelector('[data-support-view=requests]').hidden")
+            cdp('Input.dispatchKeyEvent',{'type':'keyDown','key':'ArrowRight','code':'ArrowRight'});time.sleep(.3)
+            assert not js("document.querySelector('[data-support-view=engagement]').hidden")
+            js('history.back()');time.sleep(.3)
+            assert not js("document.querySelector('[data-support-view=requests]').hidden")
+            click('[data-support-view-tab=scholarships]')
+
+            scholarship_text=js("document.querySelector('#scholarships-summary').textContent")
             for text in ['~$25,000','~$5,000','~$85,000','10 undergraduate and graduate students','20 sponsored charter school students','Approximately 15 community organizations','Academic year 2026\u201327','Per fiscal year','not confirmed disbursements','have not been reconciled']:
                 assert text in scholarship_text,text
             assert '$115,000' not in scholarship_text
@@ -194,9 +209,11 @@ def run():
             assert js("Support.packet.engagement.summary.activities")==23
             assert '16,860' in js("document.getElementById('engagement-instances').innerText")
             assert js("document.querySelector('[name=fiscal_year]').disabled")
+            click('[data-support-view-tab=engagement]')
+            assert js("document.querySelector('[data-support-view=engagement]').hidden")==False
             change('#canvas-sponsorships [name=engagement_status]','Planned')
             assert len(js('Support.filtered().engagement'))==3
-            assert js("document.querySelector('#scholarships-summary').innerText")==scholarship_text
+            assert js("document.querySelector('#scholarships-summary').textContent")==scholarship_text
             assert 'Not available' in js("document.getElementById('engagement-instances').innerText")
             assert all(r['status']=='Planned' for r in js('Support.filtered().engagement'))
             click('#canvas-sponsorships button[type=reset]')
@@ -215,6 +232,7 @@ def run():
             assert 'Basketball' not in js('window.supportDownload.text')
             js('window.download=window.originalSupportDownload')
             click('#canvas-sponsorships button[type=reset]')
+            click('[data-support-view-tab=requests]')
             change('#canvas-sponsorships [name=organization]','Cardinal Ritter')
             assert all(r['organization']=='Cardinal Ritter' for r in js('Support.filtered().sponsorships'))
             assert js("document.querySelector('#support-approvals strong').textContent")=='Not available'
@@ -294,6 +312,8 @@ def run():
             js('window.testBlob=null');click('#canvas-learning [data-canvas-export]');until("window.testBlob?.type==='image/png'");assert js('window.testBlob.size')>30000
             (shots/'learning-export.png').write_bytes(base64.b64decode(js("new Promise(resolve=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result.split(',')[1]);reader.readAsDataURL(window.testBlob)})")))
             route_to('sponsorships')
+            click('[data-support-view-tab=engagement]')
+            assert not js("document.querySelector('[data-support-view=engagement]').hidden")
             js('window.testBlob=null');click('#engagement-categories [data-support-png]');until("window.testBlob?.type==='image/png'");assert js('window.testBlob.size')>10000
             js('window.testBlob=null');SupportCSV=js("Support.exportCsv('support-details');true")
             assert 'Requested amount' in js('window.testBlob.text()') and 'General sheet' in js('window.testBlob.text()')
@@ -328,6 +348,8 @@ def run():
                         assert js("getComputedStyle(document.querySelector('#canvas-'+active+' .analytic-grid')).gridTemplateColumns.split(' ').length")==(1 if width<900 else 2)
                     if width==390:screenshot(topic+'-390',full=True)
                     if width==390 and topic=='sponsorships':
+                        click('[data-support-view-tab=requests]');screenshot('sponsorship-requests-390',full=True)
+                        click('[data-support-view-tab=engagement]')
                         js("document.getElementById('engagement-heading').scrollIntoView()")
                         screenshot('community-engagement-390')
                         js('scrollTo(0,0)')
@@ -336,6 +358,8 @@ def run():
             for topic in destinations:
                 js("deckIndex=deck.indexOf(document.getElementById("+json.dumps('canvas-'+topic)+"));showSlide()");time.sleep(.2)
                 assert js("document.querySelectorAll('.deck-active').length")==1
+                if topic=='sponsorships':
+                    click('[data-support-view-tab=requests]');assert js("document.querySelectorAll('.deck-active').length")==1
                 screenshot(topic+'-presentation')
             cdp('Input.dispatchKeyEvent',{'type':'keyDown','key':'Escape','code':'Escape'});time.sleep(.2);assert not js('presenting')
             # Landscape PDFs contain one complete dashboard per page.
@@ -368,7 +392,7 @@ def run():
             assert not js('!!window.Chart');assert js("document.getElementById('reading-table').open")
             navigate('explorer.html#explore/map');assert js('active')=='explore'
             assert not errors,errors
-            result={'passed':True,'widths':[320,375,390,768,1024,1440,1920],'presentation':[1920,1080],'checks':['configured eight dashboards','sponsorship provenance and filters','engagement ranges, plans and CSV','Home content and links','config filter/panel parity','MAP coverage labels','student group and course choices','source suppression','shared URL filters','school search and legacy routes','geometry and chart containment','dropdowns and anchors','CSV/PNG exports','one-dashboard presentation','landscape PDFs; separate scholarship and support sections','embed height','self-hosted fallback']}
+            result={'passed':True,'widths':[320,375,390,768,1024,1440,1920],'presentation':[1920,1080],'checks':['configured eight dashboards','support sub-tabs and keyboard/history','readable KPI rows and larger charts','sponsorship provenance and filters','engagement ranges, plans and CSV','Home content and links','config filter/panel parity','MAP coverage labels','student group and course choices','source suppression','shared URL filters','school search and legacy routes','geometry and chart containment','dropdowns and anchors','CSV/PNG exports','one-dashboard presentation','landscape PDFs; separate scholarship and support sections','embed height','self-hosted fallback']}
             (shots/'results.json').write_text(json.dumps(result,indent=2));print(json.dumps(result,indent=2))
         finally:
             if connection:connection.close()

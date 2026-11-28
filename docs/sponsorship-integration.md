@@ -25,3 +25,5 @@ The named upstream contacts are retained in the ignored original request; public
 ## Leadership-provided scholarship and sponsorship summary
 
 The Scholarships & Sponsorships tab now also shows a separate [leadership-provided summary](scholarships-sponsorships.md). These tuition commitments, program costs and annual community-support figures are not workbook requests or verified payments. In particular, the approximate annual community sponsorship amount is not reconciled to, or added to, requested workbook dollars. Existing workbook normalization and totals remain unchanged.
+
+UI update: individual entries now have their own Sponsorship Requests sub-tab (`#sponsorships?view=requests`). Organization/search are primary controls; secondary controls remain under More filters. The source totals, status handling and provenance remain unchanged.

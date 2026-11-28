@@ -1,3 +1,13 @@
+# Clearer dashboard layout and support sub-tabs
+
+November 28, 2026.
+
+- Preserved all source data, scholarship summaries, requests, engagement activities, calculations, downloads and eight main destinations. Scholarships & Sponsorships now has three accessible sub-tabs: Scholarships & Support (default), Sponsorship Requests and Community Engagement. Only the chosen dashboard is shown. Selected sub-tabs and filters are shareable in the hash; back/forward, keyboard arrows/Home/End and legacy section links are retained.
+- Filters are scoped to the selected support dashboard. Secondary filters are expandable; the scholarship summary has no technical filters. Learning grade/course and student-group options move into a clearly labelled disclosure, which opens automatically for non-default selections. Removable filter chips and Reset remain available.
+- Standardized spacing, rounded cards, title treatment and chart headings. Analytical panels use 440/400/360px desktop/tablet/phone heights, with equal larger panels when more than eight comparison labels need room. Desktop school names wrap where possible instead of dropping labels. School colors and separate Missouri comparisons are unchanged.
+- Widened KPI cards to four desktop columns, two tablet columns and one phone column. Tables and source notes remain accessible through disclosures and exports. Detailed support tables start collapsed; long activity charts retain their internal scroll and full table alternatives.
+- Presentation preserves the selected support sub-tab, including switching within the slide. Print still expands all three support sections onto separate summary pages. Responsive geometry, keyboard/sub-tab history, URL state, CSV/PNG, print and original data regressions are checked.
+
 # Leadership scholarship and sponsorship summary
 
 November 28, 2026 - existing main navigation item renamed Scholarships & Sponsorships; hashes and all eight destinations remain supported.

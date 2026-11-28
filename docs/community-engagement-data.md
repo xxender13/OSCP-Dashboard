@@ -28,3 +28,5 @@ The support dashboard prints three summary pages (leadership scholarship/support
 Program staff and the originating notes providers should confirm actual attendance for all three planned activities; reconcile independently verified attendance versus reported reach; confirm whether Wyman's count is student-only; provide City Garden's count and missing visit/program dates; clarify Linwood's reporting period; identify organizing organizations and explicit locations where absent; and supply an overlap rule or unduplicated identifiers before any unique-student measure is possible. No such values are inferred.
 
 Tests cover all 23 rows, the 15 eligible activities, 16,860 instances, range endpoints, missing values, finalist/facilitator exclusions, persistent plans and the unchanged enrollment baseline.
+
+UI update: open the Community Engagement sub-tab, or `#sponsorships?view=engagement`, for the activity dashboard. Status, activity size and search are visible; category and count type are under More filters. Detail tables are expandable and remain downloadable.

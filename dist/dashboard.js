@@ -628,6 +628,16 @@ window.Dashboard = (() => {
     );
   }
   function observeFrame(frame) {
+    if (frame.id==='canvas-learning') {
+      const form=frame.querySelector('[data-canvas-filters]');
+      const extra=document.createElement('details');extra.className='advanced-filters';
+      extra.innerHTML='<summary>Grade and student group</summary><div class="advanced-filter-grid"></div>';
+      ['grade','group'].forEach(name=>{const input=form.querySelector('[name="'+name+'"]');if(input)extra.lastElementChild.append(input.closest('.filter-field'));});
+      const state=Analytics.state.learning;
+      extra.open=state?.group!=='Total'||String(state?.grade)!=='3';
+      form.append(extra);
+    }
+
     if (!frame) return;
     frame.querySelectorAll(".school-filter").forEach((input) => {
       const match = data.schools.find((s) => s.School === input.value);
