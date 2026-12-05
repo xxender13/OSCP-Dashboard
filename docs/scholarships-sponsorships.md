@@ -14,6 +14,8 @@ The Scholarships & Sponsorships navigation item opens the existing support dashb
 
 Tuition and community sponsorship amounts remain approximate; iSCORE is reported as $5,000 per fiscal year without an approximation marker. The community organization count is approximate. Student counts are retained as supplied. The annual summaries do not name a specific fiscal year. A commitment or reported support amount does not establish a payment. Every record therefore retains a null disbursed amount; no recipients, organizations, award dates or payment transactions are invented.
 
+The portal places the two student programs in **Community Impact > Scholarships & Educational Support** and the organization-level estimate in **Community Impact > Community Sponsorships**. Individual workbook requests remain a separate detail view. Legacy sponsorship bookmarks remain available.
+
 ## Separation and calculation rules
 
 - No combined amount or beneficiary total is calculated across the three records: academic-year and per-fiscal-year periods differ, and beneficiary units/populations can overlap.

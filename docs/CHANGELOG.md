@@ -1,3 +1,12 @@
+# SLU school and community impact portal
+
+December 5, 2026.
+
+- Added a dedicated homepage with the requested SLU/OSCP identity, hero, neutral introduction, dated scope indicators, four dashboard cards, work areas and methodology link.
+- Grouped existing reporting into Enrollment & Schools, Student Demographics, Academic Outcomes and Community Impact. Preserved the baseline scorecard, advanced exploration, legacy bookmarks, filters and exports.
+- Organized Community Impact into Student Engagement, Scholarships & Educational Support and Community Sponsorships; retained individual sponsorship requests as a separate detail view.
+- Applied consistent SLU Blue branding, responsive cards and accessible navigation without introducing an unofficial logo. All source figures, source workbooks and verified calculations remain unchanged.
+
 # Updated leadership sponsorship estimate
 
 December 5, 2026.

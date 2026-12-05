@@ -8,34 +8,39 @@
       content="Students, schools and reported results at Saint Louis University’s six sponsored charter schools."
       name="description"
     />
-    <title>
-      Charter School Partnerships Dashboard | Saint Louis University
-    </title>
+    <title>School &amp; Community Impact Portal | Saint Louis University</title>
     <link href="styles.css" rel="stylesheet" />
     <link href="canvas.css" rel="stylesheet" />
     <script defer="" src="vendor/chart.umd.min.js"></script>
+    <script defer="" src="portal.js"></script>
     <script defer="" src="analytics.js"></script>
     <script defer="True" src="dashboard.js"></script>
     <script defer="" src="support.js"></script>
     <script defer="" src="enrollment-updates.js"></script>
     <script defer="" src="app.js"></script>
     <link href="dashboard.css" rel="stylesheet" />
-      <link rel="stylesheet" href="support.css" />
+    <link rel="stylesheet" href="support.css" />
     <link rel="stylesheet" href="enrollment-updates.css" />
+    <link rel="stylesheet" href="portal.css" />
   </head>
   <body data-entry="explore">
     <a class="skip" href="#main">Skip to content</a>
     <header>
       <div class="header-inner">
-        <a class="brand" href="#overview"
-          ><span class="brand-mark">SLU</span
+        <a class="brand portal-brand" href="#home"
           ><span
             >Saint Louis University<small
-              >Office of School and Community Partnerships</small
+              >Office of Sponsored Charter Partnerships</small
             ></span
           ></a
         >
-        <h1>Charter School Partnerships Dashboard</h1>
+        <nav class="portal-primary-nav" aria-label="Main navigation">
+          <a href="#home" data-primary-nav="home">Home</a
+          ><a href="#dashboards" data-primary-nav="dashboards">Dashboards</a
+          ><a href="#schools" data-primary-nav="schools">Schools</a
+          ><a href="#about" data-primary-nav="about">About</a>
+        </nav>
+        <h1>School &amp; Community Impact Portal</h1>
         <div class="search-wrap">
           <label class="sr-only" for="search">Find a school or building</label
           ><input
@@ -54,7 +59,14 @@
     </header>
     <main id="main">
       <nav aria-label="Dashboard topics" class="tabs">
-        <div aria-label="Dashboard topics" id="tablist" role="tablist"></div>
+        <div id="portal-groupbar" aria-label="Four dashboards"></div>
+        <div id="portal-viewbar" aria-label="Dashboard views"></div>
+        <div
+          aria-label="Detailed report routes"
+          id="tablist"
+          role="tablist"
+          hidden
+        ></div>
       </nav>
       <section aria-label="At a glance" hidden="" id="start">
         <div aria-busy="true" class="kpi-grid" id="objectiveKpis">
@@ -78,14 +90,14 @@
       <div hidden="" id="dashboard"></div>
     </main>
     <footer>
-      Saint Louis University · Office of School and Community Partnerships
+      Saint Louis University · Office of Sponsored Charter Partnerships
       <button id="printReport">Print / Save as PDF</button>
       <button id="presentationButton">Presentation view</button
       ><button data-canvas-export="explore" id="exportCurrent">
         Export this view
       </button>
     </footer>
-    <a class="back-top" href="#start">↑ Back to top / tabs</a>
+    <a class="back-top" href="#start">↑ Back to top</a>
     <div hidden="" id="slideControls">
       <button id="previousSlide">Previous</button
       ><span aria-live="polite" id="slideCounter"></span

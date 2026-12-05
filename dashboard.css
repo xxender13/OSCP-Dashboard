@@ -71,7 +71,7 @@ header {
 }
 .home-guide h2,
 .home-scorecard h2,
-#dashboard-directory h2 {
+#baseline-directory h2 {
   font-size: 24px;
   line-height: 1.25;
 }
@@ -771,7 +771,7 @@ header {
   padding: 4px;
 }
 .present .home-page .home-scorecard h2,
-.present .home-page #dashboard-directory h2 {
+.present .home-page #baseline-directory h2 {
   font-size: 20px;
   margin: 4px 0;
 }
@@ -945,7 +945,7 @@ header {
   }
   .home-guide h2,
   .home-scorecard h2,
-  #dashboard-directory h2 {
+  #baseline-directory h2 {
     font-size: 14px;
     margin: 4px 0;
   }

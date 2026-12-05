@@ -247,7 +247,7 @@ def build():
     (qa_dir / 'QA-report.md').write_text('\n'.join(report) + '\n', encoding='utf-8')
     dist = ROOT / 'dist'
     dist.mkdir(exist_ok=True)
-    for name in ('index.html', 'styles.css', 'canvas.css', 'dashboard.css', 'app.js', 'analytics.js', 'dashboard.js', 'support.js', 'support.css', 'enrollment-updates.js', 'enrollment-updates.css'):
+    for name in ('index.html', 'styles.css', 'canvas.css', 'dashboard.css', 'app.js', 'analytics.js', 'dashboard.js', 'support.js', 'support.css', 'enrollment-updates.js', 'enrollment-updates.css', 'portal.js', 'portal.css'):
         shutil.copy2(ROOT / name, dist / name)
     package(payload,ROOT)
     from support_data import package_support

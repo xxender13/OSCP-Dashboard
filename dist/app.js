@@ -668,7 +668,7 @@ function about() {
       card(
         "cite",
         "How to cite",
-        "<p>Saint Louis University, Office of School and Community Partnerships. Charter School Partnerships Dashboard. Missouri DESE data; include the measure, reporting level, source year and access date.</p>",
+        "<p>Saint Louis University, Office of Sponsored Charter Partnerships. School & Community Impact Portal. Missouri DESE data; include the measure, reporting level, source year and access date.</p>",
       ),
   );
 }
@@ -681,9 +681,26 @@ function explore() {
   );
 }
 function renderAll() {
-  const renderers = {home:Dashboard.home,schools,students,learning,growth,sponsorships:programs,explore,about,
-    'enrollment-updates':()=>shell('enrollment-updates','rolling school enrollment submissions.',[], '<p>Loading enrollment updates...</p>')};
-  const f = topics.map(([id])=>renderers[id]);
+  const renderers = {
+    home: Dashboard.home,
+    dashboards: Portal.hub,
+    "baseline-overview": Dashboard.baseline,
+    schools,
+    students,
+    learning,
+    growth,
+    sponsorships: programs,
+    explore,
+    about,
+    "enrollment-updates": () =>
+      shell(
+        "enrollment-updates",
+        "rolling school enrollment submissions.",
+        [],
+        "<p>Loading enrollment updates...</p>",
+      ),
+  };
+  const f = topics.map(([id]) => renderers[id]);
   $("dashboard").innerHTML = f
     .map((f, i) => {
       active = topics[i][0];
@@ -922,10 +939,11 @@ async function route() {
     );
   }
   const filterParams = new URLSearchParams(queryString);
-  let [topic, section] = hash.split("/");
+  let { topic, section } = Portal.resolve(hash, filterParams);
   if (!topics.some((t) => t[0] === topic))
     topic = document.body.dataset.entry === "explore" ? "explore" : "home";
   active = topic;
+  Portal.sync(topic, section);
   if ($("exportCurrent")) $("exportCurrent").dataset.canvasExport = topic;
   document.body.classList.toggle("analytic-active", Analytics.has(topic));
   $("start").hidden = true;
@@ -1494,7 +1512,7 @@ function exitPresentation() {
 function setup() {
   document.querySelector(".back-top").addEventListener("click", (event) => {
     event.preventDefault();
-    document.querySelector(".tabs").scrollIntoView({ block: "start" });
+    window.scrollTo({ top: 0, behavior: "smooth" });
   });
   $("tablist").innerHTML = topics
     .map(
@@ -1636,7 +1654,10 @@ async function boot() {
     ]);
     if (!r.ok) throw Error("Could not load dashboard");
     data = await r.json();
-    if(window.Chart){Chart.defaults.font.family=getComputedStyle(document.body).fontFamily;Chart.defaults.font.size=12;}
+    if (window.Chart) {
+      Chart.defaults.font.family = getComputedStyle(document.body).fontFamily;
+      Chart.defaults.font.size = 12;
+    }
     dashboardConfig = await c.json();
     assessmentMetrics = dashboardConfig.assessment_measures;
     topics = dashboardConfig.dashboards.map((d) => [d.id, d.nav_label]);

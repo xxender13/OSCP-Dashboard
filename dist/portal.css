@@ -1,0 +1,674 @@
+:root {
+  --blue: #003da5;
+  --portal-navy: #112d53;
+}
+body {
+  color: #20344e;
+}
+.header-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 12px 32px;
+  padding: 22px 24px;
+}
+.portal-brand {
+  font-size: 23px;
+  font-weight: 750;
+  color: var(--blue);
+}
+.portal-brand small {
+  font-size: 13px;
+  font-weight: 500;
+  margin-top: 3px;
+}
+.header-inner h1 {
+  color: var(--portal-navy);
+  max-width: none;
+  font-size: 18px;
+}
+.portal-primary-nav {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.portal-primary-nav a {
+  padding: 10px 14px;
+  text-decoration: none;
+  border-bottom: 3px solid transparent;
+  font-weight: 650;
+}
+.portal-primary-nav [aria-current] {
+  border-color: var(--blue);
+  background: #edf4ff;
+}
+.search-wrap {
+  width: 280px;
+  margin: 0;
+}
+#search {
+  width: 100%;
+}
+#portal-groupbar,
+#portal-viewbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  align-items: center;
+}
+#portal-groupbar {
+  background: white;
+  border: 1px solid #d8e2ef;
+  border-radius: 10px 10px 0 0;
+  padding: 8px;
+}
+#portal-groupbar a {
+  flex: 1 1 170px;
+  padding: 10px 12px;
+  text-align: center;
+  text-decoration: none;
+  border-radius: 6px;
+  font-weight: 650;
+}
+#portal-groupbar [aria-current] {
+  background: var(--blue);
+  color: white;
+}
+#portal-viewbar {
+  background: #eaf1fb;
+  padding: 8px 12px;
+  border-radius: 0 0 10px 10px;
+  font-size: 14px;
+}
+#portal-viewbar a {
+  padding: 6px 10px;
+  text-decoration: none;
+  min-height: 36px;
+  display: inline-flex;
+  align-items: center;
+}
+#portal-viewbar [aria-current] {
+  background: white;
+  border-radius: 5px;
+  font-weight: 700;
+}
+.portal-view-label {
+  font-weight: 650;
+  margin-right: 12px;
+}
+.portal-home-page,
+.portal-hub {
+  min-width: 0;
+}
+.portal-home-page h2,
+.portal-hub h2,
+.standard-frame h2,
+.support-section h3,
+.school-card h3 {
+  color: var(--blue);
+}
+.portal-hero {
+  padding: 64px 56px;
+  background: linear-gradient(115deg, #003da5, #112d53);
+  border-radius: 16px;
+  color: white;
+}
+.portal-hero h2 {
+  color: white;
+  font-size: clamp(32px, 4vw, 52px);
+  line-height: 1.12;
+  max-width: 850px;
+  letter-spacing: -1.2px;
+  margin: 16px 0 24px;
+}
+.portal-hero #home-intro {
+  font-size: 19px;
+  max-width: 770px;
+  line-height: 1.65;
+  margin-bottom: 28px;
+}
+.portal-eyebrow {
+  font-size: 12px;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  font-weight: 750;
+  margin-bottom: 12px;
+}
+.portal-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 20px;
+  padding: 14px 22px;
+  border-radius: 7px;
+  font-weight: 700;
+  color: var(--blue);
+  background: white;
+  text-decoration: none;
+}
+.portal-hero-note {
+  display: block;
+  font-size: 12px;
+  margin-top: 22px;
+  color: #d6e7ff;
+}
+.portal-section {
+  padding: 52px 0;
+  border-bottom: 1px solid #d8e2ef;
+}
+.portal-section h2,
+.portal-page-heading h2 {
+  font-size: 30px;
+  line-height: 1.2;
+  margin-bottom: 24px;
+}
+.portal-about {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr 1fr;
+  gap: 28px;
+  align-items: start;
+}
+.portal-about p {
+  line-height: 1.7;
+}
+.portal-glance {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+.portal-glance article {
+  border-top: 4px solid var(--blue);
+  background: white;
+  padding: 24px;
+  border-radius: 0 0 10px 10px;
+}
+.portal-glance strong {
+  display: block;
+  color: var(--blue);
+  font-size: 42px;
+  line-height: 1.2;
+  margin-bottom: 14px;
+}
+.portal-glance h3 {
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+.portal-glance p {
+  font-size: 13px;
+  margin: 0;
+  line-height: 1.65;
+}
+.portal-dashboard-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+.portal-dashboard-card {
+  display: block;
+  border: 1px solid #d4deec;
+  background: white;
+  padding: 28px;
+  text-decoration: none;
+  border-radius: 12px;
+  transition:
+    border-color 150ms,
+    box-shadow 150ms,
+    transform 150ms;
+}
+.portal-dashboard-card:hover {
+  border-color: var(--blue);
+  box-shadow: 0 7px 20px #112d5312;
+  transform: translateY(-2px);
+  background: white;
+}
+.portal-card-icon {
+  display: inline-flex;
+  padding: 12px;
+  background: #eaf2ff;
+  border-radius: 9px;
+  margin-bottom: 20px;
+}
+.portal-card-icon svg {
+  width: 30px;
+  height: 30px;
+}
+.portal-dashboard-card h3 {
+  font-size: 22px;
+  margin-bottom: 12px;
+}
+.portal-dashboard-card p {
+  color: #334b67;
+  font-size: 15px;
+  line-height: 1.65;
+  max-width: 460px;
+}
+.portal-card-open {
+  display: inline-flex;
+  gap: 16px;
+  align-items: center;
+  font-size: 14px;
+  font-weight: 700;
+  margin-top: 10px;
+}
+.portal-initiatives {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+.portal-initiatives article {
+  padding: 24px;
+  border-radius: 10px;
+  background: #eaf1fb;
+}
+.portal-initiatives h3 {
+  font-size: 18px;
+  color: var(--blue);
+}
+.portal-initiatives p {
+  font-size: 14px;
+  margin: 0;
+  line-height: 1.7;
+}
+.portal-data-note {
+  margin-top: 40px;
+  background: white;
+  padding: 30px;
+  border-radius: 12px;
+}
+.portal-data-note p {
+  max-width: 900px;
+}
+.portal-data-note a {
+  font-weight: 650;
+}
+.portal-page-heading {
+  padding: 16px 0 24px;
+}
+.portal-page-heading p {
+  max-width: 760px;
+}
+.portal-detail-directory {
+  margin: 28px 0;
+  padding: 20px;
+  background: white;
+  border: 1px solid #d8e2ef;
+  border-radius: 10px;
+}
+.portal-detail-directory summary {
+  cursor: pointer;
+  font-weight: 650;
+  color: var(--blue);
+}
+.portal-detail-directory > div {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 20px;
+}
+.portal-detail-directory a {
+  display: flex;
+  flex-direction: column;
+  padding: 12px;
+  text-decoration: none;
+}
+.portal-detail-directory span {
+  color: #334b67;
+  font-size: 13px;
+  margin-top: 4px;
+}
+#panel-dashboards > h2,
+#panel-dashboards > .intro,
+#panel-dashboards > .jump-chips,
+#panel-dashboards > .breadcrumb {
+  display: none;
+}
+.portal-request-link {
+  padding: 12px 16px;
+  margin: 0;
+  background: #f0f5fc;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.portal-request-link button {
+  color: var(--blue);
+  font-size: 13px;
+}
+.portal-request-link span {
+  font-size: 12px;
+}
+.scholarship-section .scholarship-cards {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.community-summary-section .scholarship-cards {
+  grid-template-columns: 1fr;
+}
+.community-summary-section .scholarship-card {
+  max-width: 640px;
+}
+.present .portal-home-page,
+.present .portal-hub {
+  height: calc(100vh - 64px);
+  overflow: auto;
+  padding: 20px;
+}
+.present .portal-home-page h2,
+.present .portal-hub h2 {
+  display: block !important;
+}
+@media (max-width: 899px) {
+  .header-inner {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .portal-primary-nav {
+    grid-row: 3;
+  }
+  .search-wrap {
+    width: 100%;
+    max-width: 400px;
+  }
+  .portal-hero {
+    padding: 40px 30px;
+  }
+  .portal-about {
+    grid-template-columns: 1fr 1fr;
+  }
+  .portal-about > div {
+    grid-column: 1/-1;
+  }
+  .portal-initiatives {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .portal-glance {
+    gap: 12px;
+  }
+  .portal-glance article {
+    padding: 18px;
+  }
+}
+@media (max-width: 599px) {
+  .header-inner {
+    padding: 20px 16px;
+  }
+  .portal-brand {
+    font-size: 21px;
+  }
+  .portal-brand small {
+    font-size: 12px;
+  }
+  .portal-primary-nav {
+    justify-content: space-between;
+    gap: 0;
+  }
+  .portal-primary-nav a {
+    padding: 10px;
+    font-size: 14px;
+  }
+  main,
+  .analytic-active main {
+    padding: 16px;
+  }
+  .portal-hero {
+    padding: 32px 24px;
+  }
+  .portal-hero h2 {
+    letter-spacing: -0.6px;
+  }
+  .portal-hero #home-intro {
+    font-size: 16px;
+  }
+  .portal-section {
+    padding: 32px 0;
+  }
+  .portal-section h2,
+  .portal-page-heading h2 {
+    font-size: 25px;
+  }
+  .portal-about,
+  .portal-glance,
+  .portal-dashboard-cards,
+  .portal-initiatives,
+  .portal-detail-directory > div,
+  .scholarship-section .scholarship-cards {
+    grid-template-columns: 1fr;
+  }
+  .portal-about {
+    gap: 10px;
+  }
+  .portal-glance article {
+    padding: 22px;
+  }
+  .portal-dashboard-cards {
+    gap: 16px;
+  }
+  .portal-dashboard-card {
+    padding: 24px;
+  }
+  .portal-card-icon {
+    margin-bottom: 16px;
+  }
+  #portal-groupbar a {
+    flex-basis: 130px;
+    font-size: 13px;
+    padding: 8px;
+  }
+  #portal-viewbar {
+    font-size: 12px;
+    gap: 0;
+  }
+  .portal-view-label {
+    width: 100%;
+    padding: 4px 10px;
+  }
+  .portal-data-note {
+    padding: 24px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .portal-dashboard-card {
+    transition: none;
+  }
+  .portal-dashboard-card:hover {
+    transform: none;
+  }
+}
+@media print {
+  body[data-print-canvas="dashboards"] #dashboard > #panel-dashboards,
+  body[data-print-canvas="baseline-overview"]
+    #dashboard
+    > #panel-baseline-overview {
+    display: block !important;
+  }
+
+  .portal-primary-nav,
+  .portal-request-link {
+    display: none !important;
+  }
+  .portal-home-page,
+  .portal-hub {
+    font-size: 8px;
+  }
+  .portal-home-page .portal-hero {
+    padding: 12px 18px;
+  }
+  .portal-home-page .portal-hero h2 {
+    font-size: 24px;
+    margin: 6px 0;
+  }
+  .portal-home-page .portal-hero #home-intro {
+    font-size: 10px;
+    margin: 6px 0;
+  }
+  .portal-button {
+    padding: 5px 8px;
+    font-size: 9px;
+  }
+  .portal-hero-note {
+    margin: 4px 0 0;
+    font-size: 8px;
+  }
+  .portal-section {
+    padding: 10px 0;
+  }
+  .portal-section h2,
+  .portal-page-heading h2 {
+    font-size: 15px;
+    margin-bottom: 8px;
+  }
+  .portal-eyebrow {
+    font-size: 7px;
+    margin-bottom: 3px;
+  }
+  .portal-about {
+    gap: 12px;
+  }
+  .portal-about p {
+    margin: 0;
+  }
+  .portal-glance {
+    gap: 10px;
+  }
+  .portal-glance article {
+    padding: 7px;
+  }
+  .portal-glance strong {
+    font-size: 22px;
+    margin-bottom: 3px;
+  }
+  .portal-glance h3 {
+    font-size: 10px;
+    margin-bottom: 3px;
+  }
+  .portal-glance p {
+    font-size: 8px;
+  }
+  .portal-dashboard-cards {
+    gap: 8px;
+  }
+  .portal-dashboard-card {
+    padding: 9px;
+  }
+  .portal-card-icon {
+    padding: 4px;
+    margin-bottom: 4px;
+  }
+  .portal-card-icon svg {
+    width: 15px;
+    height: 15px;
+  }
+  .portal-dashboard-card h3 {
+    font-size: 12px;
+    margin-bottom: 4px;
+  }
+  .portal-dashboard-card p {
+    font-size: 8px;
+    margin-bottom: 4px;
+  }
+  .portal-card-open {
+    font-size: 8px;
+    margin: 0;
+  }
+  .portal-initiatives {
+    gap: 8px;
+  }
+  .portal-initiatives article {
+    padding: 8px;
+  }
+  .portal-initiatives h3 {
+    font-size: 10px;
+    margin-bottom: 4px;
+  }
+  .portal-initiatives p {
+    font-size: 8px;
+  }
+  .portal-data-note {
+    padding: 8px;
+    margin: 8px 0;
+  }
+  .portal-data-note p {
+    margin: 4px 0;
+  }
+  .scholarship-section {
+    break-after: auto !important;
+  }
+  .community-summary-section {
+    break-after: page;
+    padding: 8px;
+  }
+  .community-summary-section .scholarship-cards {
+    margin-bottom: 8px;
+  }
+}
+
+@media print {
+  .portal-home-page .portal-section:has(#initiatives-title) {
+    break-before: page;
+  }
+  .portal-initiatives article {
+    break-inside: avoid;
+  }
+  .portal-home-page .portal-section:has(#initiatives-title) h2,
+  .portal-home-page .portal-data-note h2 {
+    font-size: 20px;
+  }
+  .portal-home-page .portal-initiatives h3 {
+    font-size: 14px;
+  }
+  .portal-home-page .portal-initiatives p,
+  .portal-home-page .portal-data-note p,
+  .portal-home-page .portal-home-caption {
+    font-size: 11px;
+  }
+  .portal-home-page .portal-initiatives article {
+    padding: 14px;
+  }
+}
+
+.baseline-print-title {
+  display: none;
+}
+@media print {
+  .portal-detail-directory {
+    display: none;
+  }
+  #panel-baseline-overview > h2 {
+    display: none;
+  }
+  .baseline-print-title {
+    display: block;
+    font-size: 14px;
+    margin: 0 0 4px;
+  }
+  .support-frame .scholarship-section {
+    break-after: page !important;
+  }
+  .support-frame .community-summary-section {
+    break-after: page !important;
+  }
+  .support-frame [aria-labelledby="support-heading"] {
+    break-after: page !important;
+  }
+  .support-frame [aria-labelledby="engagement-heading"] {
+    break-after: auto !important;
+  }
+}
+
+@media print {
+  .support-frame [aria-labelledby="engagement-heading"] .support-panel {
+    height: 54mm;
+  }
+  .support-frame .definitions-band {
+    margin: 0;
+    padding: 4px 8px;
+  }
+}
+@media print {
+  .support-frame {
+    display: block !important;
+  }
+}
+@media print {
+  .support-frame [aria-labelledby="engagement-heading"] .kpi-strip {
+    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+  }
+}

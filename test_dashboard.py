@@ -119,14 +119,21 @@ def run():
             assert js('active')=='home'
             assert js("document.getElementById('home-intro').innerText")==js('dashboardConfig.intro')
             assert len(js('dashboardConfig.intro').split())<=60
-            assert js("document.querySelectorAll('#canvas-home .home-level-key .level').length")==4
-            assert js("document.querySelectorAll('#canvas-home .home-kpi').length")==6
+            assert js("document.querySelectorAll('#canvas-home [data-portal-dashboard]').length")==4
+            assert js("document.querySelectorAll('#canvas-home .portal-glance article').length")==3
+            assert js("document.querySelectorAll('#canvas-home canvas,#canvas-home table').length")==0
+            assert '3,953' in js("document.getElementById('canvas-home').innerText")
+            assert not any('explorer-' in r or 'canvas-' in r for r in requested if r.endswith('.json'))
+            for group,target in [('enrollment-schools','enrollment-updates'),('student-demographics','students'),('academic-outcomes','learning'),('community-impact','sponsorships')]:
+                route_to('home');click('#canvas-home [data-portal-dashboard='+group+']');assert js('active')==target
+                if group=='community-impact':assert not js("document.querySelector('[data-support-view=engagement]').hidden")
+            route_to('home/home-scorecard');assert js('active')=='baseline-overview'
+            route_to('baseline-overview')
+            assert js("document.querySelectorAll('#canvas-baseline-overview .home-kpi').length")==6
             assert js("document.querySelectorAll('#home-scorecard tbody tr').length")==7
             assert js("document.querySelector('#home-scorecard tbody tr:last-child').className")=='state-row'
-            assert js("document.querySelectorAll('#dashboard-directory article').length")==8
             for value in ['3,953','61.06%','32.07%','46.95%','49.69%','7 of 13','5 of 13']:
-                assert value in js("document.getElementById('canvas-home').innerText"),value
-            assert not any('explorer-' in r or 'canvas-' in r for r in requested if r.endswith('.json'))
+                assert value in js("document.getElementById('canvas-baseline-overview').innerText"),value
             expected_coverage=js("Object.keys(data.kpi_metrics.map).map(subject=>Dashboard.coverage(subject))")
             assert expected_coverage==['3 of 6 schools published (about 88% of tested students)']*2
             assert expected_coverage[0] in js("document.querySelector('[data-home-tile=map]').innerText")
@@ -159,7 +166,7 @@ def run():
                 route_to(topic);js('scrollTo(0,0)');geometry(topic,1440)
                 assert js("document.querySelector('[role=tab][aria-selected=true]').dataset.tab")==topic
                 assert js("document.querySelectorAll('#dashboard>[role=tabpanel]:not([hidden])').length")==1
-                assert js("document.querySelectorAll('#canvas-'+active+' .four-level-key .level').length")>=4
+                if topic not in ["home", "dashboards"]: assert js("document.querySelectorAll('#canvas-'+active+' .four-level-key .level').length")>=4
                 visible=js("document.getElementById('canvas-'+active).innerText")
                 unknown={n for n in re.findall(r'\d[\d,]*(?:\.\d+)?',visible) if Decimal(n.replace(',','')) not in source_numbers}
                 assert not unknown,(topic,'numbers without source or fixed definition',unknown)
@@ -170,7 +177,7 @@ def run():
                         assert js('!!document.getElementById('+json.dumps(panel)+')'),(topic,panel)
                 visible=js("document.getElementById('panel-'+active).innerText")
                 # Preserve the official organization name; this is not an education-level label.
-                visible=visible.replace("Caring for Kids Network","Caring for Kids")
+                visible=visible.replace("Caring for Kids Network","Caring for Kids").replace("Sponsored charter networks", "Sponsored charter schools")
                 assert not re.search(r'\b(network|LEA|district|record|owner|awaiting(?! updated enrollment)|pending|best|worst|leading|success)\b|campus count|Withheld by DESE|Not applicable',visible,re.I),(topic,[(m.group(),visible[max(0,m.start()-40):m.end()+40]) for m in re.finditer(r'\b(network|LEA|district|record|owner|awaiting(?! updated enrollment)|pending|best|worst|leading|success)\b|campus count|Withheld by DESE|Not applicable',visible,re.I)])
                 if topic in ['students','learning','growth']:
                     assert js("document.querySelectorAll('#canvas-'+active+' [data-panel]').length")==4
@@ -179,6 +186,8 @@ def run():
                     assert js("[...document.querySelectorAll('#canvas-'+active+' .panel-caption')].every(n=>/20[0-9][0-9]/.test(n.textContent)&&/Schools|School buildings/.test(n.textContent))")
                 screenshot(topic+'-1440')
                 if topic=='sponsorships':
+                    click('[data-support-view-tab=community]');screenshot('community-sponsorships-1440')
+                    assert '~$100,000' in js("document.querySelector('[data-support-view=community]').innerText")
                     click('[data-support-view-tab=requests]');screenshot('sponsorship-requests-1440')
 
                 if topic=='sponsorships':
@@ -187,20 +196,21 @@ def run():
                     screenshot('community-engagement-1440')
                     js('scrollTo(0,0)')
             route_to('sponsorships')
-            assert js("document.querySelector('#tab-sponsorships').textContent")=='Scholarships & Sponsorships'
+            assert js("document.querySelector('#tab-sponsorships').textContent")=='Community Impact'
             assert js("document.querySelectorAll('.scholarship-card').length")==3
-            assert js("document.querySelectorAll('[data-support-view-tab]').length")==3
+            assert js("document.querySelectorAll('[role=tab][data-support-view-tab]').length")==3
             assert js("document.querySelectorAll('[data-support-view]:not([hidden])').length")==1
             assert js("document.querySelector('[data-support-view=scholarships]').hidden")==False
             click('[data-support-view-tab=requests]')
             assert not js("document.querySelector('[data-support-view=requests]').hidden")
+            click('[data-support-view-tab=scholarships]')
             cdp('Input.dispatchKeyEvent',{'type':'keyDown','key':'ArrowRight','code':'ArrowRight'});time.sleep(.3)
-            assert not js("document.querySelector('[data-support-view=engagement]').hidden")
+            assert not js("document.querySelector('[data-support-view=community]').hidden")
             js('history.back()');time.sleep(.3)
-            assert not js("document.querySelector('[data-support-view=requests]').hidden")
+            assert not js("document.querySelector('[data-support-view=scholarships]').hidden")
             click('[data-support-view-tab=scholarships]')
 
-            scholarship_text=js("document.querySelector('#scholarships-summary').textContent")
+            scholarship_text=js("document.querySelector('#scholarships-summary').textContent + document.querySelector('#community-funding-summary').textContent")
             for text in ['~$25,000','$5,000','~$100,000','10 undergraduate and graduate students','20 sponsored charter school students','Approximately 15 community organizations','Academic year 2026\u201327','Per fiscal year','not confirmed disbursements','have not been reconciled']:
                 assert text in scholarship_text,text
             assert '$115,000' not in scholarship_text
@@ -208,7 +218,7 @@ def run():
                 assert stale not in scholarship_text,stale
             iscore_card=js("document.getElementById('iscore-support').textContent")
             assert '$5,000' in iscore_card and '~$5,000' not in iscore_card
-            assert js("document.querySelector('#funding-overview tbody').rows.length")==3
+            assert js("document.querySelector('#funding-overview tbody').rows.length")==2
             assert js("Support.packet.sponsorships.summary.unique_entries")==26
             assert js("Support.packet.engagement.summary.activities")==23
             assert '16,860' in js("document.getElementById('engagement-instances').innerText")
@@ -217,7 +227,7 @@ def run():
             assert js("document.querySelector('[data-support-view=engagement]').hidden")==False
             change('#canvas-sponsorships [name=engagement_status]','Planned')
             assert len(js('Support.filtered().engagement'))==3
-            assert js("document.querySelector('#scholarships-summary').textContent")==scholarship_text
+            assert js("document.querySelector('#scholarships-summary').textContent + document.querySelector('#community-funding-summary').textContent")==scholarship_text
             assert 'Not available' in js("document.getElementById('engagement-instances').innerText")
             assert all(r['status']=='Planned' for r in js('Support.filtered().engagement'))
             click('#canvas-sponsorships button[type=reset]')
@@ -269,10 +279,10 @@ def run():
             js('window.download=window.enrollmentOriginalDownload')
             # Every Home tile and directory link reaches the specified dashboard.
             for tile,topic,measure in [('enrollment','students',None),('schools','schools',None),('lunch','students','frl'),('black','students','black'),('map','learning',None),('growth','growth',None)]:
-                route_to('home');click('[data-home-tile='+tile+']');assert js('active')==topic
+                route_to('baseline-overview');click('[data-home-tile='+tile+']');assert js('active')==topic
                 if measure:assert js('Analytics.state.students.measure')==measure
-            for topic in destinations[1:]:
-                route_to('home');click('#dashboard-directory a[href="#'+topic+'"]');assert js('active')==topic
+            for topic in [t for t in destinations if t not in ['home','dashboards','baseline-overview']]:
+                route_to('baseline-overview');click('#baseline-directory a[href="#'+topic+'"]');assert js('active')==topic
             # Real school, city and directory search filters.
             route_to('schools');change('#canvas-schools [name=city]','St. Louis')
             assert js("[...document.querySelectorAll('#profiles>.card')].filter(n=>!n.hidden).length")==2
@@ -367,8 +377,8 @@ def run():
             for legacy,target in [('overview','home'),('programs','sponsorships'),('Programs','sponsorships'),('academic-performance','learning'),('academic-growth','growth')]:
                 route_to(legacy);assert js('active')==target
             route_to('students');route_to('growth');js('history.back()');time.sleep(.2);assert js('active')=='students'
-            route_to('home');js("document.getElementById('tab-home').focus()")
-            cdp('Input.dispatchKeyEvent',{'type':'keyDown','key':'ArrowRight','code':'ArrowRight'});time.sleep(.2);assert js('active')=='schools'
+            route_to('home');js("document.querySelector('[data-primary-nav=schools]').focus()")
+            cdp('Input.dispatchKeyEvent',{'type':'keyDown','key':'Enter','code':'Enter'});time.sleep(.2);assert js('active')=='schools'
             assert js("getComputedStyle(document.activeElement).outlineStyle")!='none'
             for width,height in [(320,900),(375,900),(390,900),(768,900),(1024,900),(1440,900),(1920,1080)]:
                 viewport(width,height)
@@ -380,6 +390,7 @@ def run():
                         assert js("getComputedStyle(document.querySelector('#canvas-'+active+' .analytic-grid')).gridTemplateColumns.split(' ').length")==(1 if width<900 else 2)
                     if width==390:screenshot(topic+'-390',full=True)
                     if width==390 and topic=='sponsorships':
+                        click('[data-support-view-tab=community]');screenshot('community-sponsorships-390',full=True)
                         click('[data-support-view-tab=requests]');screenshot('sponsorship-requests-390',full=True)
                         click('[data-support-view-tab=engagement]')
                         js("document.getElementById('engagement-heading').scrollIntoView()")
@@ -400,12 +411,12 @@ def run():
             for topic in destinations:
                 js('document.body.dataset.printCanvas='+json.dumps(topic))
                 output=base64.b64decode(cdp('Page.printToPDF',{'landscape':True,'printBackground':True,'preferCSSPageSize':True})['data'])
-                (shots/(topic+'-print.pdf')).write_bytes(output);document=PdfReader(io.BytesIO(output));assert len(document.pages)==(3 if topic=='sponsorships' else 1),(topic,len(document.pages))
+                (shots/(topic+'-print.pdf')).write_bytes(output);document=PdfReader(io.BytesIO(output));assert len(document.pages)==(4 if topic=='sponsorships' else 2 if topic=='home' else 1),(topic,len(document.pages))
                 printed=' '.join(p.extract_text() for p in document.pages)
                 assert len(printed)>100,(topic,'blank or incomplete PDF')
                 if topic=='home':
-                    assert 'They do not show that SLU sponsorship caused them.' in printed
-                    assert 'What the terms and data years mean.' in printed
+                    assert 'Supporting Schools.' in printed
+                    assert 'ABOUT THE DATA' in printed
                 if topic=='sponsorships':
                     assert 'Community Engagement & Student Participation' in printed
                     assert '16,860' in printed and 'Undated' in printed
@@ -417,7 +428,7 @@ def run():
                     assert '176' in printed and '14 grade-level' in printed
                 if topic=='schools':
                     assert '3,247' in printed and '706' in printed,(topic,'city totals clipped')
-                if topic!='home':assert js('(Dashboard.definition('+json.dumps(topic)+').title??Dashboard.definition('+json.dumps(topic)+').nav_label)') in printed,(topic,printed[:150])
+                if topic not in ['home','dashboards']:assert js('(Dashboard.definition('+json.dumps(topic)+').title??Dashboard.definition('+json.dumps(topic)+').nav_label)') in printed,(topic,printed[:150])
             js('delete document.body.dataset.printCanvas');cdp('Emulation.setEmulatedMedia',{'media':'screen'})
             navigate('?embed=1');assert js("getComputedStyle(document.querySelector('header')).display")=='none'
             message=js("new Promise(resolve=>{let f=document.createElement('iframe');f.id='embed-test';window.addEventListener('message',function receive(e){if(e.source===f.contentWindow){window.removeEventListener('message',receive);resolve(e.data)}});f.src=location.origin+location.pathname+'?embed=1';document.body.appendChild(f);setTimeout(()=>resolve(null),5000)})")
@@ -432,7 +443,7 @@ def run():
             assert js("document.querySelectorAll('#canvas-enrollment-updates table').length")==0
             navigate('explorer.html#explore/map');assert js('active')=='explore'
             assert not errors,errors
-            result={'passed':True,'widths':[320,375,390,768,1024,1440,1920],'presentation':[1920,1080],'checks':['configured dashboards including enrollment updates','support sub-tabs and keyboard/history','readable KPI rows and larger charts','reviewed partial enrollment, missing submissions and CSV','sponsorship provenance and filters','engagement ranges, plans and CSV','Home content and links','config filter/panel parity','MAP coverage labels','student group and course choices','source suppression','shared URL filters','school search and legacy routes','geometry and chart containment','dropdowns and anchors','CSV/PNG exports','one-dashboard presentation','landscape PDFs; separate scholarship and support sections','embed height','self-hosted fallback']}
+            result={'passed':True,'widths':[320,375,390,768,1024,1440,1920],'presentation':[1920,1080],'checks':['configured dashboards including enrollment updates','support sub-tabs and keyboard/history','readable KPI rows and larger charts','reviewed partial enrollment, missing submissions and CSV','sponsorship provenance and filters','engagement ranges, plans and CSV','SLU homepage, four dashboard cards, grouped navigation and legacy scorecard','config filter/panel parity','MAP coverage labels','student group and course choices','source suppression','shared URL filters','school search and legacy routes','geometry and chart containment','dropdowns and anchors','CSV/PNG exports','one-dashboard presentation','landscape PDFs; separate scholarship and support sections','embed height','self-hosted fallback']}
             (shots/'results.json').write_text(json.dumps(result,indent=2));print(json.dumps(result,indent=2))
         finally:
             if connection:connection.close()

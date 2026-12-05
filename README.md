@@ -1,18 +1,18 @@
 # Charter School Partnerships Dashboard
 
-Saint Louis University - Office of School and Community Partnerships
+Saint Louis University - Office of Sponsored Charter Partnerships
 
 Explore six sponsored charter schools, their 14 school buildings at 12 street addresses, and reported student results. Missouri is a separate comparison. These descriptive figures do not establish an effect of SLU sponsorship.
 
-Nine dashboards share one configuration: Home, Schools, Students, 2026-27 Enrollment, Learning, Growth, Scholarships & Sponsorships, Explore Data and About. Home contains the introduction, six headline tiles, school scorecard and dashboard directory. Students, Learning and Growth use four-panel analytical views. Every dashboard uses level and year labels, shared filters and export controls. `explorer.html` opens the detailed reporting workspace directly.
+The **School & Community Impact Portal** opens with an SLU-inspired homepage introducing OSCP, verified scope indicators, five work areas and four dashboard cards. Main navigation is **Home, Dashboards, Schools, About**. The four dashboard areas are **Enrollment & Schools**, **Student Demographics**, **Academic Outcomes** and **Community Impact**. Each area keeps the existing detailed reports, filters and downloads available. Enrollment & Schools includes rolling 2026-27 updates, the preserved 2025-26 baseline scorecard and school profiles; Academic Outcomes contains Learning and Growth. `explorer.html` still opens advanced reporting directly.
 
-`config/dashboards.json` supplies navigation, titles, questions, panels, filter definitions and directory cards. Filter selections remain in the URL hash. Search accepts accented and unaccented names; `/` focuses it. Old Overview and Programs links redirect to Home and Scholarships & Sponsorships.
+`config/dashboards.json` supplies navigation, titles, questions, panels, filter definitions and directory cards. Filter selections remain in the URL hash. Search accepts accented and unaccented names; `/` focuses it. Legacy Overview, Programs and report bookmarks continue to work; `#home/home-scorecard` opens the preserved baseline scorecard.
 
 Learning offers published student groups and grade/course choices. Unpublished choices remain visible and disabled. Pooled MAP percentages describe only the three reporting schools and display a computed coverage label. Demographic pooling requires complete compatible values from all six schools; IEP values remain school-specific. Missing values retain their labels and never become zero. Race compositions show published categories without normalizing or inferring missing shares.
 
-The **Scholarships & Sponsorships** tab has three sub-tabs: **Scholarships & Support**, **Sponsorship Requests** and **Community Engagement**. Only the selected view and its relevant filters are shown; `#sponsorships?view=requests` and `#sponsorships?view=engagement` open the corresponding views directly. The default view includes three leadership-provided scholarship/program/sponsorship cards and a funding overview, followed by Sponsorships & Community Support and Community Engagement & Student Participation. Workbook requests remain separate from approvals/payments; 2026 activity counts are provisional participation instances, not unique students or enrollment. See [scholarship summary definitions](docs/scholarships-sponsorships.md), [sponsorship definitions](docs/sponsorship-integration.md) and [engagement definitions](docs/community-engagement-data.md). Source rows, ranges, planned activities and program enrollment retain their distinctions.
+**Community Impact** has three primary areas: **Student Engagement**, **Scholarships & Educational Support** and **Community Sponsorships**. Its portal card opens engagement; legacy `#sponsorships` opens educational support. The separate Individual sponsorship requests control retains the workbook records and filters. Deep links such as `#sponsorships?view=community` and `#sponsorships?view=requests` remain shareable. Commitments, estimated annual support, workbook requests, provisional participation instances and unique students are distinct. See [scholarship definitions](docs/scholarships-sponsorships.md), [sponsorship definitions](docs/sponsorship-integration.md) and [engagement definitions](docs/community-engagement-data.md).
 
-Each panel menu offers PNG, CSV and a table view. **Export this view** captures the dashboard with self-hosted html2canvas. **Presentation view** starts with Home and gives each dashboard one slide; arrows navigate and Escape exits. **Print / PDF** prints a dashboard in landscape (the expanded support dashboard has three summary pages). The footer print control prepares all nine dashboards. See [embedding instructions](EMBED.md).
+Each panel menu offers PNG, CSV and a table view. **Export this view** captures the dashboard with self-hosted html2canvas. **Presentation view** starts with Home and gives each dashboard one slide; arrows navigate and Escape exits. **Print / PDF** prints a dashboard in landscape (the homepage uses two pages and the expanded support dashboard has four separate summary pages). The footer print control prepares all detailed report views. See [embedding instructions](EMBED.md).
 
 Build and check locally:
 
@@ -20,6 +20,7 @@ Build and check locally:
 python -m pip install -r requirements.txt
 python build.py --report
 python -m unittest discover
+node --check portal.js
 node --check app.js
 node --check analytics.js
 node --check dashboard.js
@@ -30,7 +31,7 @@ python -m http.server 8000 --directory dist
 
 The optional `--report` flag generates `docs/internal/OSCP_Dashboard_Report.docx` from the configuration, full local data, input templates and verification outputs. That directory is ignored; the report is neither committed nor copied into the website. Existing tracked internal files are retained for review rather than deleted. Browser checks require Chrome and the packages in `requirements-audit.txt`.
 
-Host only `dist/`. It contains the public application, initial summary, data slices loaded on demand, and self-hosted Chart.js and html2canvas. Original workbooks, local reports and verification outputs stay outside the site. The numerical baseline and source-workbook hashes remain checked.
+Host only `dist/`. It contains the public application, initial summary, data slices loaded on demand, and self-hosted Chart.js and html2canvas. Original workbooks, local reports and verification outputs stay outside the site. The numerical baseline and source-workbook hashes remain checked. The text-based university identity uses SLU Blue (#003DA5); no official logo or external PRiME content is introduced.
 
 [Change history](docs/CHANGELOG.md) - [Dashboard screenshots](docs/dashboard-screenshots/)
 

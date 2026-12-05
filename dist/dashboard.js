@@ -1,7 +1,11 @@
 "use strict";
 window.Dashboard = (() => {
   const originals = new Map();
-  const searchMatch=(text,query)=>normalize(query).split(' ').filter(Boolean).every(word=>normalize(text).includes(word));
+  const searchMatch = (text, query) =>
+    normalize(query)
+      .split(" ")
+      .filter(Boolean)
+      .every((word) => normalize(text).includes(word));
   const definition = (id) =>
     dashboardConfig.dashboards.find((d) => d.id === id);
   const year = () =>
@@ -246,7 +250,7 @@ window.Dashboard = (() => {
         .join("");
     return `<div class="filter-dock"><form class="canvas-filters" data-canvas-filters="${topic}"${["schools", "sponsorships"].includes(topic) ? " data-simple-filters" : ""}>${fields}<div class="filter-reset"><button type="reset">Reset</button></div></form><div class="active-filters" aria-label="Active filters">${active}</div></div><p class="active-level">Active level: ${topic === "sponsorships" ? levelChip(dashboardConfig.levels.find((l) => l.id === "oscp")) : tag(s.level === "school-buildings" ? "Building" : "School")}</p>`;
   }
-  function home() {
+  function baseline() {
     const k = data.kpi_metrics,
       subjects = Object.keys(k.map),
       d = data.three_levels,
@@ -289,17 +293,19 @@ window.Dashboard = (() => {
       fmtRate(stateMap(subjects[1])),
     ]);
     return shell(
-      "home",
+      "baseline-overview",
       "",
       [],
-      `<div class="home-page dashboard-frame" id="canvas-home" data-canvas="home"><p id="home-intro" class="home-intro">${esc(dashboardConfig.intro)}</p><section class="home-guide" aria-labelledby="guide-title"><h2 id="guide-title">How to read this dashboard</h2>${levelKey(true)}<p class="gap-mini-key">${Object.entries(
+      `<div class="home-page dashboard-frame" id="canvas-baseline-overview" data-canvas="baseline-overview"><h2 class="baseline-print-title">2025-26 Baseline Overview</h2><p id="baseline-intro" class="home-intro">${esc(dashboardConfig.baseline_intro)}</p><section class="home-guide" aria-labelledby="guide-title"><h2 id="guide-title">How to read this dashboard</h2>${levelKey(true)}<p class="gap-mini-key">${Object.entries(
         dashboardConfig.gap_labels,
       )
         .map(([label, meaning]) => `<b>${label}</b> = ${esc(meaning)}`)
         .join(
           " · ",
-        )}</p><p>Each chart shows its level and year in the top-right chips.</p></section><div class="home-kpis">${tile("enrollment", "♧", "Students enrolled", fmt(k.students.value), `${fmt(k.students.value)} K–12 students; ${yearEnrollment}`, "schools", "students")}${tile("schools", "▦", "Schools and school buildings", pair(data.schools.length, "schools", data.directory.length, "school buildings"), `${data.directory.length} school buildings at ${data.directory_summary.distinct_normalized_street_addresses} street addresses`, "school-buildings", "schools")}${tile("lunch", "◉", "Free or reduced-price lunch", fmtRate(k.frl.value), `${fmt(k.frl.numerator)} of ${fmt(k.frl.denominator)} students; ${k.frl.year}`, "schools", "students?measure=frl")}${tile("black", "●", "Student demographics", fmtRate(k.demographics.value), `${fmt(k.demographics.numerator)} of ${fmt(k.demographics.denominator)} Black students; ${k.demographics.year} · see all groups`, "schools", "students?measure=black")}${tile("map", "▤", "Reading and math (MAP)", pair(fmtRate(k.map[subjects[0]].value), "ELA", fmtRate(k.map[subjects[1]].value), "Math"), `${fmt(k.map[subjects[0]].numerator)} of ${fmt(k.map[subjects[0]].denominator)} ELA; ${fmt(k.map[subjects[1]].numerator)} of ${fmt(k.map[subjects[1]].denominator)} math; ${k.map[subjects[0]].year}`, "schools", "learning", coverageText)}${tile("growth", "↗", "Academic growth", pair(`${k.growth[subjects[0]].numerator} of ${k.growth[subjects[0]].denominator}`, "ELA", `${k.growth[subjects[1]].numerator} of ${k.growth[subjects[1]].denominator}`, "Math"), `School buildings meeting Missouri’s growth Target; ${year()}`, "school-buildings", "growth")}</div><section id="home-scorecard" class="home-scorecard"><div class="section-heading"><h2>School scorecard</h2><span>${tag("School")} ${tag("Missouri")} <span class="year-chip">${esc(yearEnrollment)} / ${year()}</span></span></div><p class="map-coverage" data-pooled-coverage>${esc(coverageText)}</p><p class="table-context">Missouri is separate; its enrollment and lunch figures are ${esc(data.benchmarks.frl.year)}.</p>${table(["School", "City", "School buildings", "Students enrolled", "Lunch %", "MAP ELA %", "MAP math %"], rows)}<p class="scroll-hint">Scroll the table sideways on a small screen.</p></section><section id="dashboard-directory"><h2>Dashboard directory</h2><div class="dashboard-directory">${dashboardConfig.dashboards
-        .filter((v) => v.id !== "home")
+        )}</p><p>Each chart shows its level and year in the top-right chips.</p></section><div class="home-kpis">${tile("enrollment", "♧", "Students enrolled", fmt(k.students.value), `${fmt(k.students.value)} K–12 students; ${yearEnrollment}`, "schools", "students")}${tile("schools", "▦", "Schools and school buildings", pair(data.schools.length, "schools", data.directory.length, "school buildings"), `${data.directory.length} school buildings at ${data.directory_summary.distinct_normalized_street_addresses} street addresses`, "school-buildings", "schools")}${tile("lunch", "◉", "Free or reduced-price lunch", fmtRate(k.frl.value), `${fmt(k.frl.numerator)} of ${fmt(k.frl.denominator)} students; ${k.frl.year}`, "schools", "students?measure=frl")}${tile("black", "●", "Student demographics", fmtRate(k.demographics.value), `${fmt(k.demographics.numerator)} of ${fmt(k.demographics.denominator)} Black students; ${k.demographics.year} · see all groups`, "schools", "students?measure=black")}${tile("map", "▤", "Reading and math (MAP)", pair(fmtRate(k.map[subjects[0]].value), "ELA", fmtRate(k.map[subjects[1]].value), "Math"), `${fmt(k.map[subjects[0]].numerator)} of ${fmt(k.map[subjects[0]].denominator)} ELA; ${fmt(k.map[subjects[1]].numerator)} of ${fmt(k.map[subjects[1]].denominator)} math; ${k.map[subjects[0]].year}`, "schools", "learning", coverageText)}${tile("growth", "↗", "Academic growth", pair(`${k.growth[subjects[0]].numerator} of ${k.growth[subjects[0]].denominator}`, "ELA", `${k.growth[subjects[1]].numerator} of ${k.growth[subjects[1]].denominator}`, "Math"), `School buildings meeting Missouri’s growth Target; ${year()}`, "school-buildings", "growth")}</div><section id="home-scorecard" class="home-scorecard"><div class="section-heading"><h2>School scorecard</h2><span>${tag("School")} ${tag("Missouri")} <span class="year-chip">${esc(yearEnrollment)} / ${year()}</span></span></div><p class="map-coverage" data-pooled-coverage>${esc(coverageText)}</p><p class="table-context">Missouri is separate; its enrollment and lunch figures are ${esc(data.benchmarks.frl.year)}.</p>${table(["School", "City", "School buildings", "Students enrolled", "Lunch %", "MAP ELA %", "MAP math %"], rows)}<p class="scroll-hint">Scroll the table sideways on a small screen.</p></section><section id="baseline-directory"><h2>Dashboard directory</h2><div class="dashboard-directory">${dashboardConfig.dashboards
+        .filter(
+          (v) => !["home", "dashboards", "baseline-overview"].includes(v.id),
+        )
         .map(
           (v) =>
             `<article><h3>${v.nav_label}</h3><p>${esc(v.question)}</p><div>${levelNames(v.levels).map(levelChip).join(" ")}</div><p class="directory-filters">Filters: ${v.filters.map((f) => f.label).join(" · ") || "None"}</p><a href="#${v.id}">Open →</a></article>`,
@@ -312,7 +318,7 @@ window.Dashboard = (() => {
   function simple(topic, params) {
     if (topic === "enrollment-updates") return EnrollmentUpdates.render(params);
     if (topic === "sponsorships") return Support.render(params);
-    if (topic === "home") return;
+    if (["home", "dashboards", "baseline-overview"].includes(topic)) return;
     const host = $("panel-" + topic),
       s = Analytics.parse(topic, params);
     if (
@@ -404,7 +410,7 @@ window.Dashboard = (() => {
             normalize(r.School).includes(normalize(value)),
           );
           value =
-            (!normalize(value) || normalize(value) === "all schools")
+            !normalize(value) || normalize(value) === "all schools"
               ? "all"
               : (match?.["DESE LEA"] ?? "all");
         }
@@ -420,8 +426,7 @@ window.Dashboard = (() => {
             (b) =>
               b.lea === r["DESE LEA"] &&
               (s.city === "all" || b.city === s.city) &&
-              (!s.search ||
-                searchMatch(b.name+' '+r.School,s.search)),
+              (!s.search || searchMatch(b.name + " " + r.School, s.search)),
           ),
       ),
       ids = new Set(selected.map((r) => r["DESE LEA"]));
@@ -438,7 +443,7 @@ window.Dashboard = (() => {
         ids.has(b.lea) &&
         (s.city === "all" || s.city === b.city) &&
         (!s.search ||
-          searchMatch(b.name+' '+school(b.lea).School,s.search)),
+          searchMatch(b.name + " " + school(b.lea).School, s.search)),
     );
     $("directoryTable").innerHTML = directory.length
       ? table(
@@ -629,13 +634,19 @@ window.Dashboard = (() => {
     );
   }
   function observeFrame(frame) {
-    if (frame.id==='canvas-learning') {
-      const form=frame.querySelector('[data-canvas-filters]');
-      const extra=document.createElement('details');extra.className='advanced-filters';
-      extra.innerHTML='<summary>Grade and student group</summary><div class="advanced-filter-grid"></div>';
-      ['grade','group'].forEach(name=>{const input=form.querySelector('[name="'+name+'"]');if(input)extra.lastElementChild.append(input.closest('.filter-field'));});
-      const state=Analytics.state.learning;
-      extra.open=state?.group!=='Total'||String(state?.grade)!=='3';
+    if (frame.id === "canvas-learning") {
+      const form = frame.querySelector("[data-canvas-filters]");
+      const extra = document.createElement("details");
+      extra.className = "advanced-filters";
+      extra.innerHTML =
+        '<summary>Grade and student group</summary><div class="advanced-filter-grid"></div>';
+      ["grade", "group"].forEach((name) => {
+        const input = form.querySelector('[name="' + name + '"]');
+        if (input)
+          extra.lastElementChild.append(input.closest(".filter-field"));
+      });
+      const state = Analytics.state.learning;
+      extra.open = state?.group !== "Total" || String(state?.grade) !== "3";
       form.append(extra);
     }
 
@@ -684,7 +695,8 @@ window.Dashboard = (() => {
     titleBar,
     actions,
     filterBar,
-    home,
+    home: Portal.home,
+    baseline,
     simple,
     coverage,
     groupKey,

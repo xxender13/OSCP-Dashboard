@@ -51,7 +51,7 @@ window.Support = (() => {
       e = packet.engagement.rows;
     return (
       {
-        view: ["scholarships", "requests", "engagement"],
+        view: ["scholarships", "requests", "engagement", "community"],
         fiscal_year: unique(s, "fiscal_year"),
         organization: unique(s, "organization"),
         status: unique(s, "status"),
@@ -142,13 +142,25 @@ window.Support = (() => {
     );
   }
   const sum = (rows) => rows.reduce((n, r) => n + (r.requested_amount ?? 0), 0);
-  function scholarshipsSection() {
-    const rows = packet.scholarships;
+  function scholarshipsSection(scope = "scholarships") {
+    const community = scope === "community";
+    const rows = packet.scholarships.filter(
+      (r) => (r.id === "community-sponsorship-summary") === community,
+    );
+    const sectionId = community
+      ? "community-funding-summary"
+      : "scholarships-summary";
+    const headingId = community
+      ? "community-sponsorships-heading"
+      : "scholarships-heading";
+    const heading = community
+      ? "Community Sponsorships"
+      : "Scholarships &amp; Educational Support";
     const amount = (r) =>
       `${r.amount_approximate ? "~" : ""}${money(r.amount)}`;
     const beneficiaries = (r) =>
       `${r.beneficiary_count_approximate ? "Approximately " : ""}${number(r.beneficiary_count)} ${r.beneficiary_type}`;
-    return `<section id="scholarships-summary" class="support-section scholarship-section" aria-labelledby="scholarships-heading"><h3 id="scholarships-heading" tabindex="-1">Scholarships &amp; Support</h3><p>Leadership-provided figures describe commitments and reported support, not confirmed disbursements. The reporting periods differ; these amounts are not combined.</p><div class="scholarship-cards">${rows.map((r) => `<article class="scholarship-card" id="${esc(r.id)}"><h4>${esc(r.title)}</h4><strong aria-label="${esc((r.amount_approximate ? "Approximately " : "") + money(r.amount))}">${esc(amount(r))}</strong><p class="scholarship-beneficiaries">${esc(beneficiaries(r))}</p><p>${esc(r.support_status)}</p>${meta(r.reporting_period)}<details><summary>Source and reporting notes</summary><p>${esc(r.source)}. ${esc(r.verification_notes)}</p></details></article>`).join("")}</div><article class="funding-overview" id="funding-overview"><h4>Funding overview</h4><p>Reported amounts and estimates with their own reporting periods; no combined annual or paid total.</p>${table(
+    return `<section id="${sectionId}" class="support-section ${community ? "community-summary-section" : "scholarship-section"}" aria-labelledby="${headingId}"><h3 id="${headingId}" tabindex="-1">${heading}</h3><p>Leadership-provided figures describe commitments and reported support, not confirmed disbursements. The reporting periods differ; these amounts are not combined.</p><div class="scholarship-cards">${rows.map((r) => `<article class="scholarship-card" id="${esc(r.id)}"><h4>${esc(r.title)}</h4><strong aria-label="${esc((r.amount_approximate ? "Approximately " : "") + money(r.amount))}">${esc(amount(r))}</strong><p class="scholarship-beneficiaries">${esc(beneficiaries(r))}</p><p>${esc(r.support_status)}</p>${meta(r.reporting_period)}<details><summary>Source and reporting notes</summary><p>${esc(r.source)}. ${esc(r.verification_notes)}</p></details></article>`).join("")}</div><article class="funding-overview" id="${community ? "community-funding-overview" : "funding-overview"}"><h4>Funding overview</h4><p>Reported amounts and estimates with their own reporting periods; no combined annual or paid total.</p>${table(
       [
         "Funding type",
         "Amount / estimate",
@@ -177,12 +189,15 @@ window.Support = (() => {
     for (const [k, v] of params)
       if (
         k in defaults &&
-        (k === "view" ? filterOptions(k).includes(v) : (k === "search" || v === "all" || filterOptions(k).includes(v)))
+        (k === "view"
+          ? filterOptions(k).includes(v)
+          : k === "search" || v === "all" || filterOptions(k).includes(v))
       )
         selected[k] = v;
     const section = location.hash.split("?")[0].split("/")[1] ?? "";
     if (!params.has("view")) {
-      if (section.startsWith("engagement")) selected.view = "engagement";
+      if (section.startsWith("community-")) selected.view = "community";
+      else if (section.startsWith("engagement")) selected.view = "engagement";
       else if (section.startsWith("support-")) selected.view = "requests";
     }
     const rows = filtered(),
@@ -294,7 +309,7 @@ window.Support = (() => {
     )}</details>`;
     const d = Dashboard.definition("sponsorships");
     document.getElementById("panel-sponsorships").innerHTML =
-      `<div class="analytic-canvas dashboard-frame support-frame" id="canvas-sponsorships" data-canvas="sponsorships">${Dashboard.titleBar("sponsorships")}${Dashboard.levelKey()}<nav class="support-jumps" aria-label="Support sections"><a href="#sponsorships/scholarships-heading">Scholarships &amp; Sponsorships</a><a href="#sponsorships/support-heading">Sponsorship entries</a><a href="#sponsorships/engagement-heading">Community engagement</a></nav>${scholarshipsSection()}${filters()}<div class="support-body"><section class="support-section" aria-labelledby="support-heading"><h3 id="support-heading" tabindex="-1">Sponsorships &amp; Community Support</h3><p>Recorded requests and entries, not verified sponsorships or payments. Repeated worksheet entries count once. Blank decisions remain Unknown.</p><div class="kpi-strip">${tile("support-entries", "Distinct sponsorship entries", number(s.length), "Includes entries without a named event or amount.", "Fiscal year not available")}${tile("support-requested", "Requested dollars", s.some((r) => r.requested_amount != null) ? money(sum(s)) : "Not available", `${s.filter((r) => r.requested_amount != null).length} entries have amounts; never actual payments.`, "Fiscal year not available")}${tile("support-approvals", "Verified approvals / paid funding", "Not available", "No usable approval or payment fields in this source.", "Fiscal year not available")}</div><div class="support-grid">${graph(
+      `<div class="analytic-canvas dashboard-frame support-frame" id="canvas-sponsorships" data-canvas="sponsorships">${Dashboard.titleBar("sponsorships")}${Dashboard.levelKey()}<nav class="support-jumps" aria-label="Support sections"><a href="#sponsorships/scholarships-heading">Scholarships &amp; Sponsorships</a><a href="#sponsorships/support-heading">Sponsorship entries</a><a href="#sponsorships/engagement-heading">Community engagement</a></nav>${scholarshipsSection()}${scholarshipsSection("community")}${filters()}<div class="support-body"><section class="support-section" aria-labelledby="support-heading"><h3 id="support-heading" tabindex="-1">Sponsorships &amp; Community Support</h3><p>Recorded requests and entries, not verified sponsorships or payments. Repeated worksheet entries count once. Blank decisions remain Unknown.</p><div class="kpi-strip">${tile("support-entries", "Distinct sponsorship entries", number(s.length), "Includes entries without a named event or amount.", "Fiscal year not available")}${tile("support-requested", "Requested dollars", s.some((r) => r.requested_amount != null) ? money(sum(s)) : "Not available", `${s.filter((r) => r.requested_amount != null).length} entries have amounts; never actual payments.`, "Fiscal year not available")}${tile("support-approvals", "Verified approvals / paid funding", "Not available", "No usable approval or payment fields in this source.", "Fiscal year not available")}</div><div class="support-grid">${graph(
         "support-organizations",
         "Requested dollars by organization",
         orgs.filter((o) =>
@@ -345,19 +360,24 @@ window.Support = (() => {
 
     const views = [
       [
+        "engagement",
+        "Student Engagement",
+        frame.querySelector('[aria-labelledby="engagement-heading"]'),
+      ],
+      [
         "scholarships",
-        "Scholarships & Support",
+        "Scholarships & Educational Support",
         frame.querySelector(".scholarship-section"),
       ],
       [
-        "requests",
-        "Sponsorship Requests",
-        frame.querySelector('[aria-labelledby="support-heading"]'),
+        "community",
+        "Community Sponsorships",
+        frame.querySelector(".community-summary-section"),
       ],
       [
-        "engagement",
-        "Community Engagement",
-        frame.querySelector('[aria-labelledby="engagement-heading"]'),
+        "requests",
+        "Individual Sponsorship Requests",
+        frame.querySelector('[aria-labelledby="support-heading"]'),
       ],
     ];
     const tabs = document.createElement("div");
@@ -365,12 +385,18 @@ window.Support = (() => {
     tabs.setAttribute("role", "tablist");
     tabs.setAttribute("aria-label", "Scholarships and support dashboards");
     tabs.innerHTML = views
+      .filter(([id]) => id !== "requests")
       .map(
         ([id, label]) =>
-          `<button type="button" role="tab" id="support-tab-${id}" aria-controls="support-view-${id}" aria-selected="${selected.view === id}" tabindex="${selected.view === id ? 0 : -1}" data-support-view-tab="${id}">${label}</button>`,
+          `<button type="button" role="tab" id="support-tab-${id}" aria-controls="support-view-${id}" aria-selected="${selected.view === id}" tabindex="${selected.view === id || (selected.view === "requests" && id === "engagement") ? 0 : -1}" data-support-view-tab="${id}">${label}</button>`,
       )
       .join("");
     frame.querySelector(".support-jumps").replaceWith(tabs);
+    const requestLink = document.createElement("p");
+    requestLink.className = "portal-request-link";
+    requestLink.innerHTML =
+      '<button type="button" id="support-tab-requests" data-support-view-tab="requests" aria-controls="support-view-requests">Individual sponsorship requests</button><span>Separate source; not reconciled to the annual summary.</span>';
+    tabs.after(requestLink);
     views.forEach(([id, label, el]) => {
       const wrapper = document.createElement("div");
       wrapper.dataset.supportView = id;
@@ -381,14 +407,15 @@ window.Support = (() => {
       el.before(wrapper);
       wrapper.append(el);
     });
-    const summary = frame.querySelector(".scholarship-section");
+    frame
+      .querySelector('[aria-labelledby="engagement-heading"]')
+      .append(frame.querySelector(".definitions-band"));
+    const noFilters = ["scholarships", "community"].includes(selected.view);
     const formScope = frame.querySelector("[data-support-filters]");
-    formScope.hidden = selected.view === "scholarships";
-    frame.querySelector(".support-filter-note").hidden =
-      selected.view === "scholarships";
-    frame.querySelector(".active-filters").hidden =
-      selected.view === "scholarships";
-    if (selected.view !== "scholarships")
+    formScope.hidden = noFilters;
+    frame.querySelector(".support-filter-note").hidden = noFilters;
+    frame.querySelector(".active-filters").hidden = noFilters;
+    if (!noFilters)
       tabs.after(
         formScope,
         frame.querySelector(".support-filter-note"),
@@ -404,7 +431,7 @@ window.Support = (() => {
             "size",
             "search",
           ];
-    frame.querySelectorAll('[data-support-clear]').forEach(chip => {
+    frame.querySelectorAll("[data-support-clear]").forEach((chip) => {
       chip.hidden = !allowed.includes(chip.dataset.supportClear);
     });
     const extra =
@@ -656,7 +683,8 @@ window.Support = (() => {
     if (!tab || !["ArrowLeft", "ArrowRight", "Home", "End"].includes(ev.key))
       return;
     ev.preventDefault();
-    const ids = ["scholarships", "requests", "engagement"];
+    const ids = ["engagement", "scholarships", "community"];
+    if (!ids.includes(tab.dataset.supportViewTab)) return;
     const index = ids.indexOf(tab.dataset.supportViewTab);
     const next =
       ev.key === "Home"
