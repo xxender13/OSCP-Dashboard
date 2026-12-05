@@ -148,10 +148,10 @@ window.Support = (() => {
       `${r.amount_approximate ? "~" : ""}${money(r.amount)}`;
     const beneficiaries = (r) =>
       `${r.beneficiary_count_approximate ? "Approximately " : ""}${number(r.beneficiary_count)} ${r.beneficiary_type}`;
-    return `<section id="scholarships-summary" class="support-section scholarship-section" aria-labelledby="scholarships-heading"><h3 id="scholarships-heading" tabindex="-1">Scholarships &amp; Support</h3><p>Leadership-provided figures describe commitments and reported support, not confirmed disbursements. The reporting periods differ; these amounts are not combined.</p><div class="scholarship-cards">${rows.map((r) => `<article class="scholarship-card" id="${esc(r.id)}"><h4>${esc(r.title)}</h4><strong aria-label="${esc((r.amount_approximate ? "Approximately " : "") + money(r.amount))}">${esc(amount(r))}</strong><p class="scholarship-beneficiaries">${esc(beneficiaries(r))}</p><p>${esc(r.support_status)}</p>${meta(r.reporting_period)}<details><summary>Source and reporting notes</summary><p>${esc(r.source)}. ${esc(r.verification_notes)}</p></details></article>`).join("")}</div><article class="funding-overview" id="funding-overview"><h4>Funding overview</h4><p>Approximate amounts with their own reporting periods; no combined annual or paid total.</p>${table(
+    return `<section id="scholarships-summary" class="support-section scholarship-section" aria-labelledby="scholarships-heading"><h3 id="scholarships-heading" tabindex="-1">Scholarships &amp; Support</h3><p>Leadership-provided figures describe commitments and reported support, not confirmed disbursements. The reporting periods differ; these amounts are not combined.</p><div class="scholarship-cards">${rows.map((r) => `<article class="scholarship-card" id="${esc(r.id)}"><h4>${esc(r.title)}</h4><strong aria-label="${esc((r.amount_approximate ? "Approximately " : "") + money(r.amount))}">${esc(amount(r))}</strong><p class="scholarship-beneficiaries">${esc(beneficiaries(r))}</p><p>${esc(r.support_status)}</p>${meta(r.reporting_period)}<details><summary>Source and reporting notes</summary><p>${esc(r.source)}. ${esc(r.verification_notes)}</p></details></article>`).join("")}</div><article class="funding-overview" id="funding-overview"><h4>Funding overview</h4><p>Reported amounts and estimates with their own reporting periods; no combined annual or paid total.</p>${table(
       [
         "Funding type",
-        "Approximate amount",
+        "Amount / estimate",
         "Beneficiaries",
         "Reporting period",
         "Basis",

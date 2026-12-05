@@ -11,9 +11,9 @@ ROOT = Path(__file__).resolve().parent
 class SupportDataTests(unittest.TestCase):
     def test_leadership_scholarship_summary_preserves_basis_and_periods(self):
         rows = scholarship_summary()
-        self.assertEqual([r['amount'] for r in rows], [25000, 5000, 85000])
+        self.assertEqual([r['amount'] for r in rows], [25000, 5000, 100000])
         self.assertEqual([r['beneficiary_count'] for r in rows], [10, 20, 15])
-        self.assertTrue(all(r['amount_approximate'] for r in rows))
+        self.assertEqual([r['amount_approximate'] for r in rows], [True, False, True])
         self.assertEqual([r['beneficiary_count_approximate'] for r in rows], [False, False, True])
         self.assertEqual(rows[0]['reporting_period'], 'Academic year 2026\u201327')
         self.assertEqual([r['reporting_period'] for r in rows[1:]], ['Per fiscal year'] * 2)
@@ -34,6 +34,8 @@ class SupportDataTests(unittest.TestCase):
         self.assertEqual(len(packet['engagement']['rows']), 23)
         self.assertEqual(len(packet['sponsorships']['rows']), 26)
         self.assertNotIn('combined_funding', packet)
+        self.assertNotIn(110000, [r['amount'] for r in packet['scholarships']])
+        self.assertNotIn(85000, [r['amount'] for r in packet['scholarships']])
 
     def test_engagement_populations_and_ranges(self):
         data = engagement()

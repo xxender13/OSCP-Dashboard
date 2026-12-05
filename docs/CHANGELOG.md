@@ -1,3 +1,12 @@
+# Updated leadership sponsorship estimate
+
+December 5, 2026.
+
+- Updated the Community Sponsorships card and funding overview to the explicitly supplied revised estimate of approximately $100,000 per fiscal year, still supporting approximately 15 organizations. No arithmetic-derived substitute or organization-count change is made.
+- Retained approximately $25,000 committed tuition support for 10 undergraduate/graduate students in academic year 2026-27. Updated the title to specify tuition scholarships. iSCORE remains a separate category for 20 sponsored charter students and now shows $5,000 per fiscal year without an approximation marker, as supplied.
+- Archived the prior summary and additional-sponsorship information in ignored internal provenance, with the unresolved reconciliation difference flagged for later follow-up. No private revision notes enter the site. Workbook requests remain independent, and commitments/support estimates are not described as verified payments or combined annual expenditure.
+- Updated source records, current documentation and card/print regression checks; retained all enrollment, engagement, academic calculations and original workbook bytes.
+
 # Chart-first enrollment dashboard
 
 November 28, 2026.
@@ -31,7 +40,7 @@ November 28, 2026.
 
 November 28, 2026 - existing main navigation item renamed Scholarships & Sponsorships; hashes and all eight destinations remain supported.
 
-- Added three source-driven cards and a funding overview for tuition scholarships (~$25,000; 10 undergraduate/graduate students; academic year 2026-27), iSCORE (~$5,000; 20 sponsored charter students; per fiscal year), and community sponsorships (~$85,000; approximately 15 organizations; per fiscal year).
+- Added three source-driven cards and a funding overview for tuition scholarships (~$25,000; 10 undergraduate/graduate students; academic year 2026-27), iSCORE (~$5,000; 20 sponsored charter students; per fiscal year), and community sponsorships (initial estimate, superseded December 5, 2026; current estimate approximately $100,000 per fiscal year, approximately 15 organizations).
 - Preserved supplied approximate indicators and beneficiary units. Tuition is committed partial/full tuition support; annual program costs and community support are reported summaries. All disbursed amounts remain null. No combined dollar/student/organization total or specific fiscal year is invented.
 - The structured input retains the direct supplied attribution and verification notes; public output uses a role-based citation. Workbook requests remain a separate source, with no reconciliation to the approximate annual community summary. Enrollment, academic calculations and the existing engagement integration are unchanged.
 - Kept current styling, added no technical filters/charts, and made the cards stack responsively with a scrollable funding table. The leadership summary is fixed when workbook/engagement filters change. Print now gives each of the three support sections its own summary page; existing dashboard print behavior is preserved elsewhere.

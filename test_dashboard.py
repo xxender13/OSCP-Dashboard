@@ -201,9 +201,13 @@ def run():
             click('[data-support-view-tab=scholarships]')
 
             scholarship_text=js("document.querySelector('#scholarships-summary').textContent")
-            for text in ['~$25,000','~$5,000','~$85,000','10 undergraduate and graduate students','20 sponsored charter school students','Approximately 15 community organizations','Academic year 2026\u201327','Per fiscal year','not confirmed disbursements','have not been reconciled']:
+            for text in ['~$25,000','$5,000','~$100,000','10 undergraduate and graduate students','20 sponsored charter school students','Approximately 15 community organizations','Academic year 2026\u201327','Per fiscal year','not confirmed disbursements','have not been reconciled']:
                 assert text in scholarship_text,text
             assert '$115,000' not in scholarship_text
+            for stale in ['$85,000','$110,000','~$5,000']:
+                assert stale not in scholarship_text,stale
+            iscore_card=js("document.getElementById('iscore-support').textContent")
+            assert '$5,000' in iscore_card and '~$5,000' not in iscore_card
             assert js("document.querySelector('#funding-overview tbody').rows.length")==3
             assert js("Support.packet.sponsorships.summary.unique_entries")==26
             assert js("Support.packet.engagement.summary.activities")==23
@@ -370,6 +374,8 @@ def run():
                 viewport(width,height)
                 for topic in destinations:
                     route_to(topic);js('scrollTo(0,0)');time.sleep(.05);geometry(topic,width)
+                    if topic=='sponsorships':
+                        assert js("[...document.querySelectorAll('.scholarship-card > strong')].map(n=>n.textContent.trim())")==['~$25,000','$5,000','~$100,000']
                     if topic in ['students','learning','growth']:
                         assert js("getComputedStyle(document.querySelector('#canvas-'+active+' .analytic-grid')).gridTemplateColumns.split(' ').length")==(1 if width<900 else 2)
                     if width==390:screenshot(topic+'-390',full=True)
@@ -403,7 +409,7 @@ def run():
                 if topic=='sponsorships':
                     assert 'Community Engagement & Student Participation' in printed
                     assert '16,860' in printed and 'Undated' in printed
-                    assert '~$25,000' in printed and '~$85,000' in printed
+                    assert '~$25,000' in printed and '~$100,000' in printed
                     assert 'Per fiscal year' in printed
                 if topic=='enrollment-updates':
                     assert '1,629' in printed and '3,953' in printed
