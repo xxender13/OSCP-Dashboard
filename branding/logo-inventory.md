@@ -39,3 +39,5 @@ The transparent RGBA `logos/png/slu-soe-master.png` identifies Saint Louis Unive
 ## Authorized OSCP selection
 
 The user explicitly selected `logos/primary/slu-soe-primary-blue.svg` as the OSCP logo. It now replaces the School of Education PNG in every public logo placement and the social preview. The SVG is copied byte-for-byte and displayed on white without editing its artwork or embedded wording. Earlier selection notes above describe the superseded release.
+
+The primary white SVG is now explicitly authorized for the existing blue hero and sharing composition. The navbar retains the primary blue SVG on plain white; no colored navbar logo box is used. Both SVGs are published unchanged.

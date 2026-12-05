@@ -32,9 +32,13 @@ class PremiumAssetTests(unittest.TestCase):
         self.assertLess(optimized.stat().st_size, 100000)
 
     def test_only_selected_current_identity_is_published(self):
-        self.assertEqual({p.name for p in (ROOT / 'dist/branding').iterdir()}, {'slu-soe-primary-blue.svg','social-preview.png'})
+        self.assertEqual({p.name for p in (ROOT / 'dist/branding').iterdir()}, {'slu-soe-primary-blue.svg','slu-soe-primary-white.svg','social-preview.png'})
         self.assertEqual((ROOT / 'dist/branding/slu-soe-primary-blue.svg').read_bytes(),
                          (ROOT / 'branding/logos/primary/slu-soe-primary-blue.svg').read_bytes())
+
+    def test_white_logo_is_the_exact_authorized_asset(self):
+        self.assertEqual((ROOT/'dist/branding/slu-soe-primary-white.svg').read_bytes(),
+                         (ROOT/'branding/logos/primary/slu-soe-primary-white.svg').read_bytes())
 
     def test_components_are_identical_to_public_bundle(self):
         for name in ['premium.js', 'premium.css', 'analytics.js', 'portal.js']:

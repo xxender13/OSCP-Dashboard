@@ -1,3 +1,11 @@
+# Navbar background and white OSCP hero mark
+
+December 5, 2026.
+
+- Removed colored backgrounds from the navbar logo and primary navigation.
+- Used the exact authorized primary white OSCP SVG on the existing blue hero; its background is unchanged and the logo has no added badge.
+- Updated the sharing image to the white OSCP variant, refreshed asset URLs and verified both supplied SVGs without modifying their artwork.
+
 # User-selected OSCP logo
 
 December 5, 2026.

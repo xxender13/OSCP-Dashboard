@@ -85,3 +85,7 @@ The screenshot directory also includes 1024px/1920px academic comparisons, deskt
 ## Logo correction
 
 The user explicitly selected `branding/logos/primary/slu-soe-primary-blue.svg` for OSCP branding. That exact SVG now appears in the header, hero, introduction, footer and updated sharing image, on white clear space. Its artwork and embedded office name remain unchanged. The prior School of Education PNG is no longer published. Earlier branding selection notes describe the superseded release.
+
+The subsequent logo/background correction uses the authorized primary white SVG on the unchanged blue hero and sharing background. The blue SVG stays in the plain white navbar. Asset URL versions prevent older cached styles and logo references from carrying over.
+
+Current background correction screenshots: [phone](dashboard-screenshots/logo-background-375.png) and [desktop](dashboard-screenshots/logo-background-1440.png).

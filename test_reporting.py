@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 import unittest
 from html.parser import HTMLParser
+from urllib.parse import urlsplit
 import openpyxl
 
 ROOT = Path(__file__).resolve().parent
@@ -122,7 +123,7 @@ class ReportingTests(unittest.TestCase):
                 if tag=='link' and d.get('rel')=='stylesheet':self.paths.append(d['href'])
         parser=Assets();parser.feed((ROOT/'index.html').read_text(encoding='utf-8'))
         for asset in parser.paths:
-            if not asset.startswith('https://'):self.assertTrue((ROOT/'dist'/asset).is_file())
+            if not asset.startswith('https://'):self.assertTrue((ROOT/'dist'/urlsplit(asset).path).is_file())
         script=(ROOT/'app.js').read_text(encoding='utf-8')
         html=(ROOT/'index.html').read_text(encoding='utf-8')
         for anchor in ('students-schools','student-demographics','academic-performance','academic-growth'):

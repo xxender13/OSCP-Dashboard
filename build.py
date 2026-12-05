@@ -251,6 +251,7 @@ def build():
         shutil.copy2(ROOT / name, dist / name)
     (dist / "branding").mkdir(exist_ok=True)
     shutil.copy2(ROOT / "branding/logos/primary/slu-soe-primary-blue.svg", dist / "branding/slu-soe-primary-blue.svg")
+    shutil.copy2(ROOT / "branding/logos/primary/slu-soe-primary-white.svg", dist / "branding/slu-soe-primary-white.svg")
     (dist / "branding/slu-soe-master.png").unlink(missing_ok=True)
     shutil.copy2(ROOT / "branding/logos/optimized/social-preview.png", dist / "branding/social-preview.png")
     package(payload,ROOT)
