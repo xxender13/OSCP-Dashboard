@@ -81,3 +81,7 @@ The screenshot directory also includes 1024px/1920px academic comparisons, deskt
 - Small-screen bars are a deliberate alternate rendering of the same models, not a second calculation pipeline. Source tables and downloads retain full values.
 - Presentation and print use compact layouts. Screen comparisons provide the fullest label spacing; detailed downloads remain available.
 - The social preview is a static asset. Re-render its source page at 1200 × 630 when its composition changes; keep the official logo untouched.
+
+## Logo correction
+
+The user explicitly selected `branding/logos/primary/slu-soe-primary-blue.svg` for OSCP branding. That exact SVG now appears in the header, hero, introduction, footer and updated sharing image, on white clear space. Its artwork and embedded office name remain unchanged. The prior School of Education PNG is no longer published. Earlier branding selection notes describe the superseded release.

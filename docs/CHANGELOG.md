@@ -1,3 +1,11 @@
+# User-selected OSCP logo
+
+December 5, 2026.
+
+- Replaced the School of Education PNG with the exact authorized `branding/logos/primary/slu-soe-primary-blue.svg` in the header, hero, introduction and footer.
+- Regenerated the sharing preview with the same OSCP artwork and removed the prior PNG from the public bundle. The SVG remains byte-identical to its source and uses white clear space without recoloring.
+- Updated branding notes and logo regressions; all dashboard data remains unchanged.
+
 # Chart readability, official branding and metric details
 
 December 5, 2026.

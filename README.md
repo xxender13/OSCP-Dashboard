@@ -34,7 +34,7 @@ python -m http.server 8000 --directory dist
 
 The optional `--report` flag generates `docs/internal/OSCP_Dashboard_Report.docx` from the configuration, full local data, input templates and verification outputs. That directory is ignored; the report is neither committed nor copied into the website. Existing tracked internal files are retained for review rather than deleted. Browser checks require Chrome and the packages in `requirements-audit.txt`.
 
-Host only `dist/`. It contains the public application, initial summary, data slices loaded on demand, and self-hosted Chart.js and html2canvas. Original workbooks, local reports and verification outputs stay outside the site. The numerical baseline and source-workbook hashes remain checked. The portal uses SLU Blue (#003DA5) and the supplied School of Education logo, losslessly compressed for publication. Former-office SVG lockups remain source assets; no external PRiME content is introduced.
+Host only `dist/`. It contains the public application, initial summary, data slices loaded on demand, and self-hosted Chart.js and html2canvas. Original workbooks, local reports and verification outputs stay outside the site. The numerical baseline and source-workbook hashes remain checked. The portal uses SLU Blue (#003DA5) and the user-selected OSCP primary blue SVG, preserved byte-for-byte on white clear space; no external PRiME content is introduced.
 
 [Change history](docs/CHANGELOG.md) - [Dashboard screenshots](docs/dashboard-screenshots/)
 

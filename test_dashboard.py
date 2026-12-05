@@ -158,7 +158,8 @@ def run():
             cdp('Input.dispatchMouseEvent',{'type':'mousePressed','x':1,'y':1,'button':'left','clickCount':1})
             cdp('Input.dispatchMouseEvent',{'type':'mouseReleased','x':1,'y':1,'button':'left','clickCount':1});time.sleep(.2)
             assert not js("document.getElementById('metric-dialog').open")
-            assert js("[...document.querySelectorAll('.portal-brand img')].every(n=>n.complete&&n.naturalWidth===1395)")
+            until("[...document.querySelectorAll('.portal-brand img')].every(n=>n.complete&&n.naturalWidth>0)")
+            assert js("document.querySelector('.portal-brand img').getAttribute('src')").endswith('slu-soe-primary-blue.svg')
             assert requests.get(url+'branding/social-preview.png',timeout=10).status_code==200
             route_to('baseline-overview')
             expected_coverage=js("Object.keys(data.kpi_metrics.map).map(subject=>Dashboard.coverage(subject))")

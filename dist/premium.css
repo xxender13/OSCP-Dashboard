@@ -875,3 +875,7 @@ a.home-kpi::after {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* The authorized blue OSCP artwork stays unmodified on white clear space. */
+.portal-brand img,.footer-logo,.footer-logo:hover,.about-official-logo { background: #fff; }
+.hero-official-logo { background: #fff; border-radius: 10px; }

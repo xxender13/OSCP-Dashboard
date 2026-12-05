@@ -35,3 +35,7 @@ Rendered inspection shows that the SVG lockups contain the former Office of Scho
 The transparent RGBA `logos/png/slu-soe-master.png` identifies Saint Louis University and the School of Education. It is used with the current Office of Sponsored Charter Partnerships name in live HTML. `logos/optimized/slu-soe-master.png` preserves every decompressed scanline and all metadata while reducing storage from 5,461,836 to 54,540 bytes through lossless PNG recompression.
 
 `social-preview.html` composes the official mark with current portal text on SLU Blue. Its 1200 by 630 browser capture is `logos/optimized/social-preview.png`. Source logos are not cropped, recolored or distorted. No favicon is derived from the full institutional lockup.
+
+## Authorized OSCP selection
+
+The user explicitly selected `logos/primary/slu-soe-primary-blue.svg` as the OSCP logo. It now replaces the School of Education PNG in every public logo placement and the social preview. The SVG is copied byte-for-byte and displayed on white without editing its artwork or embedded wording. Earlier selection notes above describe the superseded release.
