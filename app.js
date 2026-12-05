@@ -1512,7 +1512,12 @@ function exitPresentation() {
 function setup() {
   document.querySelector(".back-top").addEventListener("click", (event) => {
     event.preventDefault();
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo({
+      top: 0,
+      behavior: matchMedia("(prefers-reduced-motion: reduce)").matches
+        ? "instant"
+        : "smooth",
+    });
   });
   $("tablist").innerHTML = topics
     .map(

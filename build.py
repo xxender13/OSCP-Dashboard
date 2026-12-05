@@ -247,8 +247,11 @@ def build():
     (qa_dir / 'QA-report.md').write_text('\n'.join(report) + '\n', encoding='utf-8')
     dist = ROOT / 'dist'
     dist.mkdir(exist_ok=True)
-    for name in ('index.html', 'styles.css', 'canvas.css', 'dashboard.css', 'app.js', 'analytics.js', 'dashboard.js', 'support.js', 'support.css', 'enrollment-updates.js', 'enrollment-updates.css', 'portal.js', 'portal.css'):
+    for name in ('index.html', 'styles.css', 'canvas.css', 'dashboard.css', 'app.js', 'analytics.js', 'dashboard.js', 'support.js', 'support.css', 'enrollment-updates.js', 'enrollment-updates.css', 'portal.js', 'portal.css', 'premium.js', 'premium.css'):
         shutil.copy2(ROOT / name, dist / name)
+    (dist / "branding").mkdir(exist_ok=True)
+    shutil.copy2(ROOT / "branding/logos/optimized/slu-soe-master.png", dist / "branding/slu-soe-master.png")
+    shutil.copy2(ROOT / "branding/logos/optimized/social-preview.png", dist / "branding/social-preview.png")
     package(payload,ROOT)
     from support_data import package_support
     package_support(events, ROOT)

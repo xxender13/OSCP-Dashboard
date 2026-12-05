@@ -15,6 +15,10 @@
   ],
   "checks": [
     "configured dashboards including enrollment updates",
+    "metric dialogs: Escape, backdrop, focus trap and restoration",
+    "logo loading and lossless asset packaging",
+    "14-row academic charts and four-category legends",
+    "searchable sortable table alternatives",
     "support sub-tabs and keyboard/history",
     "readable KPI rows and larger charts",
     "reviewed partial enrollment, missing submissions and CSV",

@@ -109,11 +109,11 @@ def run():
                     size=cdp('Page.getLayoutMetrics')['cssContentSize'];params.update({'captureBeyondViewport':True,'clip':{'x':0,'y':0,'width':size['width'],'height':size['height'],'scale':1}})
                 (shots/(name+'.png')).write_bytes(base64.b64decode(cdp('Page.captureScreenshot',params)['data']))
             def geometry(topic,width):
-                report=js("""(()=>{const frame=document.getElementById('canvas-'+active);const nodes=[document.querySelector('.tabs'),frame.querySelector('.filter-dock')??frame.querySelector('.canvas-filters'),frame.querySelector('.kpi-strip,.home-kpis'),...frame.querySelectorAll('[data-panel]'),frame.querySelector('.definitions-band')].filter(n=>n&&getComputedStyle(n).display!=='none');let overlaps=[];for(let i=0;i<nodes.length;i++)for(let j=i+1;j<nodes.length;j++){let a=nodes[i].getBoundingClientRect(),b=nodes[j].getBoundingClientRect();if(Math.min(a.right,b.right)-Math.max(a.left,b.left)>2&&Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)>2)overlaps.push([nodes[i].className,nodes[j].className]);}return {overlaps,canvas:[...frame.querySelectorAll('canvas')].filter(c=>c.offsetWidth&&c.offsetHeight).map(c=>{let a=c.getBoundingClientRect(),b=c.parentElement.getBoundingClientRect();return a.left>=b.left-1&&a.right<=b.right+1&&a.top>=b.top-1&&a.bottom<=b.bottom+1}),labels:[...frame.querySelectorAll('.filter-field')].filter(n=>n.getBoundingClientRect().width>0).map(n=>{let r=n.getBoundingClientRect();return r.width>=100&&r.right<=innerWidth+1&&r.left>=-1}),panels:[...frame.querySelectorAll('[data-panel]')].map(n=>Math.round(n.getBoundingClientRect().height))}})()""")
+                report=js("""(()=>{const frame=document.getElementById('canvas-'+active);const nodes=[document.querySelector('.tabs'),frame.querySelector('.filter-dock')??frame.querySelector('.canvas-filters'),frame.querySelector('.kpi-strip,.home-kpis'),...frame.querySelectorAll('[data-panel]'),frame.querySelector('.definitions-band')].filter(n=>n&&getComputedStyle(n).display!=='none'&&!n.closest('.advanced-analysis:not([open])'));let overlaps=[];for(let i=0;i<nodes.length;i++)for(let j=i+1;j<nodes.length;j++){let a=nodes[i].getBoundingClientRect(),b=nodes[j].getBoundingClientRect();if(Math.min(a.right,b.right)-Math.max(a.left,b.left)>2&&Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)>2)overlaps.push([nodes[i].className,nodes[j].className]);}return {overlaps,canvas:[...frame.querySelectorAll('canvas')].filter(c=>c.offsetWidth&&c.offsetHeight).map(c=>{let a=c.getBoundingClientRect(),b=c.parentElement.getBoundingClientRect();return a.left>=b.left-1&&a.right<=b.right+1&&a.top>=b.top-1&&a.bottom<=b.bottom+1}),labels:[...frame.querySelectorAll('.filter-field')].filter(n=>n.getBoundingClientRect().width>0).map(n=>{let r=n.getBoundingClientRect();return r.width>=100&&r.right<=innerWidth+1&&r.left>=-1}),panels:[...frame.querySelectorAll('[data-panel]')].map(n=>Math.round(n.getBoundingClientRect().height))}})()""")
                 assert not report['overlaps'],(topic,width,report)
                 assert all(report['canvas']),(topic,width,'canvas edges')
                 assert all(report['labels']),(topic,width,'filter labels')
-                if topic in ['students','learning','growth']:assert all(h>=(360 if width<600 else 400 if width<1100 else 440)-1 for h in report['panels']) and len(set(report['panels']))==1,(topic,width,report['panels'])
+                if topic in ['students','learning','growth']: assert all(h==0 or h>=200 for h in report['panels']),(topic,width,report['panels'])
                 assert js('document.documentElement.scrollWidth')<=width,(topic,width,js('document.documentElement.scrollWidth'))
             viewport(1440);navigate()
             assert js('active')=='home'
@@ -127,6 +127,10 @@ def run():
             for group,target in [('enrollment-schools','enrollment-updates'),('student-demographics','students'),('academic-outcomes','learning'),('community-impact','sponsorships')]:
                 route_to('home');click('#canvas-home [data-portal-dashboard='+group+']');assert js('active')==target
                 if group=='community-impact':assert not js("document.querySelector('[data-support-view=engagement]').hidden")
+            for index,target in enumerate(['#schools','#schools/directory','#baseline-overview']):
+                route_to('home');click('.portal-glance article:nth-child('+str(index+1)+') .metric-detail-trigger')
+                assert js("document.querySelector('[data-dialog-dashboard]').getAttribute('href')")==target
+                click('.dialog-close')
             route_to('home/home-scorecard');assert js('active')=='baseline-overview'
             route_to('baseline-overview')
             assert js("document.querySelectorAll('#canvas-baseline-overview .home-kpi').length")==6
@@ -134,6 +138,29 @@ def run():
             assert js("document.querySelector('#home-scorecard tbody tr:last-child').className")=='state-row'
             for value in ['3,953','61.06%','32.07%','46.95%','49.69%','7 of 13','5 of 13']:
                 assert value in js("document.getElementById('canvas-baseline-overview').innerText"),value
+            # Reusable detail dialog: native semantics, focus cycle and dismissal.
+            route_to('learning')
+            click('#canvas-learning .mini-kpi')
+            assert js("document.getElementById('metric-dialog').open")
+            assert '46.95%' in js("document.getElementById('metric-dialog').innerText")
+            assert 'numerator' in js("document.getElementById('metric-dialog').innerText").lower()
+            assert js("document.activeElement.className")=='dialog-close'
+            cdp('Input.dispatchKeyEvent',{'type':'keyDown','key':'Tab','code':'Tab','modifiers':8})
+            assert js("document.activeElement.className")=='dialog-methodology'
+            cdp('Input.dispatchKeyEvent',{'type':'keyDown','key':'Tab','code':'Tab'})
+            assert js("document.activeElement.className")=='dialog-close'
+            cdp('Input.dispatchKeyEvent',{'type':'keyDown','key':'Escape','code':'Escape'});time.sleep(.2)
+            assert not js("document.getElementById('metric-dialog').open")
+            assert js("document.activeElement.matches('#canvas-learning .mini-kpi')")
+            click('#canvas-learning .mini-kpi');click('.dialog-close')
+            assert not js("document.getElementById('metric-dialog').open")
+            click('#canvas-learning .mini-kpi')
+            cdp('Input.dispatchMouseEvent',{'type':'mousePressed','x':1,'y':1,'button':'left','clickCount':1})
+            cdp('Input.dispatchMouseEvent',{'type':'mouseReleased','x':1,'y':1,'button':'left','clickCount':1});time.sleep(.2)
+            assert not js("document.getElementById('metric-dialog').open")
+            assert js("[...document.querySelectorAll('.portal-brand img')].every(n=>n.complete&&n.naturalWidth===1395)")
+            assert requests.get(url+'branding/social-preview.png',timeout=10).status_code==200
+            route_to('baseline-overview')
             expected_coverage=js("Object.keys(data.kpi_metrics.map).map(subject=>Dashboard.coverage(subject))")
             assert expected_coverage==['3 of 6 schools published (about 88% of tested students)']*2
             assert expected_coverage[0] in js("document.querySelector('[data-home-tile=map]').innerText")
@@ -167,6 +194,8 @@ def run():
                 assert js("document.querySelector('[role=tab][aria-selected=true]').dataset.tab")==topic
                 assert js("document.querySelectorAll('#dashboard>[role=tabpanel]:not([hidden])').length")==1
                 if topic not in ["home", "dashboards"]: assert js("document.querySelectorAll('#canvas-'+active+' .four-level-key .level').length")>=4
+                if topic not in ['home','dashboards','baseline-overview']:
+                    assert js("getComputedStyle(document.querySelector('#canvas-'+active+' .canvas-title h2')).color")=='rgb(255, 255, 255)'
                 visible=js("document.getElementById('canvas-'+active).innerText")
                 unknown={n for n in re.findall(r'\d[\d,]*(?:\.\d+)?',visible) if Decimal(n.replace(',','')) not in source_numbers}
                 assert not unknown,(topic,'numbers without source or fixed definition',unknown)
@@ -184,7 +213,7 @@ def run():
                     assert js('Analytics.renderMs')<200
                     assert js("[...document.querySelectorAll('#canvas-'+active+' [data-panel]')].every(n=>n.querySelector('.chart-summary')?.textContent&&n.querySelector('[data-panel-table]')&&n.querySelector('.panel-table table'))")
                     assert js("[...document.querySelectorAll('#canvas-'+active+' .panel-caption')].every(n=>/20[0-9][0-9]/.test(n.textContent)&&/Schools|School buildings/.test(n.textContent))")
-                screenshot(topic+'-1440')
+                screenshot(topic+'-1440',full=True)
                 if topic=='sponsorships':
                     click('[data-support-view-tab=community]');screenshot('community-sponsorships-1440')
                     assert '~$100,000' in js("document.querySelector('[data-support-view=community]').innerText")
@@ -279,7 +308,7 @@ def run():
             js('window.download=window.enrollmentOriginalDownload')
             # Every Home tile and directory link reaches the specified dashboard.
             for tile,topic,measure in [('enrollment','students',None),('schools','schools',None),('lunch','students','frl'),('black','students','black'),('map','learning',None),('growth','growth',None)]:
-                route_to('baseline-overview');click('[data-home-tile='+tile+']');assert js('active')==topic
+                route_to('baseline-overview');click('[data-home-tile='+tile+']');assert js("document.getElementById('metric-dialog').open");click('[data-dialog-dashboard]');assert js('active')==topic
                 if measure:assert js('Analytics.state.students.measure')==measure
             for topic in [t for t in destinations if t not in ['home','dashboards','baseline-overview']]:
                 route_to('baseline-overview');click('#baseline-directory a[href="#'+topic+'"]');assert js('active')==topic
@@ -314,6 +343,47 @@ def run():
             js("Analytics.chartMap.get('needs-history').options.plugins.legend.onClick(null,{datasetIndex:0})");time.sleep(.2)
             assert js('Analytics.state.students.school')!='all'
             click('#canvas-students [data-remove-filter=school]');assert js('Analytics.state.students.school')=='all'
+            # Fourteen school-record layouts: readable rows, complete names and bounded legends.
+            for width in [320,375,768,1024,1440,1920]:
+                viewport(width);route_to('learning?level=school-buildings')
+                assert js("Analytics.models.get('reading').labels.length")==14
+                if width>=600:assert js("Analytics.chartMap.get('reading').chartArea.height/14")>=42
+                else:
+                    assert js("document.querySelectorAll('#reading .mobile-chart-row').length")==14
+                    assert js("[...document.querySelectorAll('#reading .mobile-chart-row h4')].map(n=>n.textContent)")==js("Analytics.models.get('reading').labels")
+                assert js("Analytics.chartMap.get('reading').data.datasets.length")==2
+                assert js("new Set(Analytics.models.get('reading').labels).size")==14
+                assert js("Analytics.models.get('reading').datasets.flatMap(d=>d.data).some(v=>v===null)")
+                assert not js("Analytics.models.get('reading').datasets.flatMap(d=>d.data).some(v=>v===0)")
+                assert js("Analytics.chartMap.get('reading').options.plugins.tooltip.callbacks.title([{dataIndex:0}])")==js("Analytics.models.get('reading').labels[0]")
+                assert js("document.documentElement.scrollWidth")<=width
+                js("document.getElementById('performance').closest('details').open=true");time.sleep(.2)
+                assert js("Analytics.models.get('performance').datasets.length")==4
+                assert js("Analytics.chartMap.get('performance').legend.legendItems.length")==4
+                assert js("[...document.querySelectorAll('#canvas-learning .analytic-plot canvas')].every(c=>c.getBoundingClientRect().right<=innerWidth+1)")
+                screenshot('academic-buildings-'+str(width),full=True)
+                click('#canvas-learning .mini-kpi')
+                assert js("document.getElementById('metric-dialog').getBoundingClientRect().width")<=width
+                assert js("document.getElementById('metric-dialog').scrollWidth")<=width
+                screenshot('metric-dialog-'+str(width));click('.dialog-close')
+                if width<600:
+                    click('#reading [data-mobile-school]');assert js('Analytics.state.learning.school')=='048914'
+            viewport(1440);route_to('learning')
+            js("document.getElementById('performance').closest('details').open=true")
+            change('[data-performance-subject]','math')
+            assert js('Analytics.state.learning.distribution')=='math'
+            assert js("Analytics.models.get('performance').datasets.length")==4
+            assert all('Math' in label for label in [js("Analytics.models.get('performance').title")])
+            route_to('learning?distribution=reading')
+            # Searchable, sortable table view is independent of source calculations.
+            click('#reading [data-panel-table]')
+            change('#reading-table .table-tools input','Lafayette','input')
+            assert js("[...document.querySelectorAll('#reading-table tbody tr')].filter(n=>!n.hidden).length")==1
+            click('#reading-table .table-sort')
+            assert js("document.querySelector('#reading-table th').getAttribute('aria-sort')")=='ascending'
+            change('#reading-table .table-tools input','no matching school','input')
+            assert 'No matching results' in js("document.querySelector('#reading-table .table-tools').innerText")
+            route_to('learning')
             # Exact-grade and student-group controls use only published source values.
             route_to('learning')
             assert js("document.querySelectorAll('#canvas-learning [data-pooled-map]').length")==2
@@ -335,6 +405,7 @@ def run():
             assert js("document.querySelector('#reading .empty-panel').textContent")=='No published results for this selection'
             click('#canvas-learning button[type=reset]')
             for model_id in ['reading','math','grade-comparison','performance']:
+                js("document.getElementById("+json.dumps(model_id)+").closest('.advanced-analysis')?.setAttribute('open','')")
                 labels=js('Analytics.models.get('+json.dumps(model_id)+').labels');assert not any('Missouri' in label for label in labels)
                 tips=js("(()=>{const m=Analytics.models.get("+json.dumps(model_id)+"),c=Analytics.chartMap.get(m.id);return m.datasets.flatMap((d,di)=>d.data.flatMap((v,i)=>v===null?[]:[c.options.plugins.tooltip.callbacks.label({dataset:d,datasetIndex:di,dataIndex:i,raw:v})]))})()")
                 assert all('2025' in tip and ' of ' in tip and ('Schools' in tip or 'School buildings' in tip) for tip in tips)
@@ -347,7 +418,7 @@ def run():
             click('#reading [data-panel-table]')
             # Capture actual files produced by panel and complete-view exports.
             js("window.testBlob=null;window.oldURL=URL.createObjectURL;window.oldClick=HTMLAnchorElement.prototype.click;URL.createObjectURL=b=>{window.testBlob=b;return 'blob:test'};HTMLAnchorElement.prototype.click=function(){}")
-            click('#reading [data-panel-csv]');assert 'Proficient' in js('window.testBlob.text()')
+            click('#reading [data-panel-csv]');assert 'Reading' in js('window.testBlob.text()')
             js('window.testBlob=null');click('#reading [data-panel-png]');until("window.testBlob?.type==='image/png'");assert js('window.testBlob.size')>10000
             js('window.testBlob=null');click('#canvas-learning [data-canvas-export]');until("window.testBlob?.type==='image/png'");assert js('window.testBlob.size')>30000
             (shots/'learning-export.png').write_bytes(base64.b64decode(js("new Promise(resolve=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result.split(',')[1]);reader.readAsDataURL(window.testBlob)})")))
@@ -387,7 +458,7 @@ def run():
                     if topic=='sponsorships':
                         assert js("[...document.querySelectorAll('.scholarship-card > strong')].map(n=>n.textContent.trim())")==['~$25,000','$5,000','~$100,000']
                     if topic in ['students','learning','growth']:
-                        assert js("getComputedStyle(document.querySelector('#canvas-'+active+' .analytic-grid')).gridTemplateColumns.split(' ').length")==(1 if width<900 else 2)
+                        assert js("getComputedStyle(document.querySelector('#canvas-'+active+' .analytic-grid')).gridTemplateColumns.split(' ').length")==(1 if width<900 or topic in ['learning','growth'] else 2)
                     if width==390:screenshot(topic+'-390',full=True)
                     if width==390 and topic=='sponsorships':
                         click('[data-support-view-tab=community]');screenshot('community-sponsorships-390',full=True)
@@ -443,7 +514,7 @@ def run():
             assert js("document.querySelectorAll('#canvas-enrollment-updates table').length")==0
             navigate('explorer.html#explore/map');assert js('active')=='explore'
             assert not errors,errors
-            result={'passed':True,'widths':[320,375,390,768,1024,1440,1920],'presentation':[1920,1080],'checks':['configured dashboards including enrollment updates','support sub-tabs and keyboard/history','readable KPI rows and larger charts','reviewed partial enrollment, missing submissions and CSV','sponsorship provenance and filters','engagement ranges, plans and CSV','SLU homepage, four dashboard cards, grouped navigation and legacy scorecard','config filter/panel parity','MAP coverage labels','student group and course choices','source suppression','shared URL filters','school search and legacy routes','geometry and chart containment','dropdowns and anchors','CSV/PNG exports','one-dashboard presentation','landscape PDFs; separate scholarship and support sections','embed height','self-hosted fallback']}
+            result={'passed':True,'widths':[320,375,390,768,1024,1440,1920],'presentation':[1920,1080],'checks':['configured dashboards including enrollment updates','metric dialogs: Escape, backdrop, focus trap and restoration', 'logo loading and lossless asset packaging', '14-row academic charts and four-category legends', 'searchable sortable table alternatives', 'support sub-tabs and keyboard/history','readable KPI rows and larger charts','reviewed partial enrollment, missing submissions and CSV','sponsorship provenance and filters','engagement ranges, plans and CSV','SLU homepage, four dashboard cards, grouped navigation and legacy scorecard','config filter/panel parity','MAP coverage labels','student group and course choices','source suppression','shared URL filters','school search and legacy routes','geometry and chart containment','dropdowns and anchors','CSV/PNG exports','one-dashboard presentation','landscape PDFs; separate scholarship and support sections','embed height','self-hosted fallback']}
             (shots/'results.json').write_text(json.dumps(result,indent=2));print(json.dumps(result,indent=2))
         finally:
             if connection:connection.close()

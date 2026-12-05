@@ -7,3 +7,5 @@ Community Impact includes separate educational support, community sponsorship, i
 The suite checks widths 320, 375, 390, 768, 1024, 1440 and 1920; chart containment, filters, keyboard navigation, legacy links, downloads, presentation, embed sizing and offline chart fallbacks. `results.json` records the final check categories. `learning-export.png` demonstrates a whole-view export.
 
 Enrollment remains chart-first with a submission-coverage donut, K-12 and grade bars, available demographics and six school status cards. Missing submissions remain distinct from zero enrollment.
+
+The visual upgrade includes full-page desktop captures, fourteen-record academic comparisons at six widths, and metric dialogs at those same widths. Before/after links and branding decisions are documented in [the visual upgrade report](../ui-visual-upgrade.md). Phone analytical bars use complete names above each value row, while desktop/tablet charts use dynamic-height Chart.js plots. The suite verifies dialog focus behavior, school-label filtering, four-category legends and local table search/sort.

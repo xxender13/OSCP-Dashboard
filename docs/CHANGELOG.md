@@ -1,3 +1,13 @@
+# Chart readability, official branding and metric details
+
+December 5, 2026.
+
+- Rebuilt Academic Outcomes around a full-width, two-series proficiency chart and expandable math/grade/distribution views. Distribution charts require a complete compatible denominator and show one subject at a time.
+- Added dynamic plot sizing, wrapped labels/full tooltips and full-name phone bar rows. Missing values remain absent bars; reference explanations sit outside the plot.
+- Integrated the supplied School of Education mark, lossless web optimization and a social preview; preserved official source artwork.
+- Added accessible metric dialogs, compact advanced filters, searchable/sortable table alternatives and reduced-motion transitions.
+- Preserved all source calculations and data packets. Added mobile chart, dialog, logo and asset-integrity regressions, before/after captures and visual documentation.
+
 # SLU school and community impact portal
 
 December 5, 2026.

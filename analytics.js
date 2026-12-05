@@ -71,6 +71,7 @@ window.Analytics = (() => {
     grade: "3",
     sort: "name",
     bridge: "bridge",
+    distribution: "reading",
     group: "Total",
     city: "all",
     search: "",
@@ -207,9 +208,17 @@ window.Analytics = (() => {
         }) + "%"
       : "Not published";
   function kpi(label, value, detail, s, year, route = "", level = null) {
-    const paired=label==='Reportable tests';
-    const displayed=paired?String(value).split(' / ').map((v,i)=>`<span>${esc(v)} <small>${i?'Math':'ELA'}</small></span>`).join(''):esc(value);
-    return `<a class="mini-kpi" href="#${route || active}"><strong${paired?' class="paired-count"':''}>${displayed}</strong><span>${esc(label)}</span><small>${esc(detail)}</small><span>${tag(level ?? labelLevel(s))} <span class="year-chip">${esc(year)}</span></span></a>`;
+    const paired = label === "Reportable tests";
+    const displayed = paired
+      ? String(value)
+          .split(" / ")
+          .map(
+            (v, i) =>
+              `<span>${esc(v)} <small>${i ? "Math" : "ELA"}</small></span>`,
+          )
+          .join("")
+      : esc(value);
+    return `<a class="mini-kpi" href="#${route || active}"><strong${paired ? ' class="paired-count"' : ""}>${displayed}</strong><span>${esc(label)}</span><small>${esc(detail)}</small><span>${tag(level ?? labelLevel(s))} <span class="year-chip">${esc(year)}</span></span></a>`;
   }
   function summaryTile(metric, s, topic = "students") {
     const units = currentUnits(s),
@@ -487,6 +496,7 @@ window.Analytics = (() => {
   function query(s) {
     const p = new URLSearchParams();
     p.set("level", s.level);
+    if (s.distribution === "math") p.set("distribution", "math");
     if (s.school !== "all") p.set("school", slug(s.school));
     if (s.year !== "2025") p.set("year", s.year);
     if (s.measure !== "both") p.set("measure", s.measure);
@@ -528,6 +538,7 @@ window.Analytics = (() => {
           : "both";
     s.reference = params.get("missouri") !== "off";
     s.grade = params.get("grade") ?? "3";
+    s.distribution = params.get("distribution") === "math" ? "math" : "reading";
     s.sort = params.get("sort") === "value" ? "value" : "name";
     s.bridge = params.get("view") === "trend" ? "trend" : "bridge";
     for (const key of ["group", "city", "search", "program", "fiscal_year"]) {
@@ -538,11 +549,39 @@ window.Analytics = (() => {
   function filters(topic, s) {
     return Dashboard.filterBar(topic, s);
   }
+  function mobileChart(m) {
+    if (m.type === "line")
+      return `<ul class="mobile-line-legend" aria-label="Chart series">${m.datasets.map((d) => `<li><i style="background:${d.borderColor ?? d.backgroundColor}"></i>${esc(d.label)}</li>`).join("")}</ul>`;
+    if (!m.datasets?.length) return "";
+    const colorAt = (d, i) =>
+      Array.isArray(d.backgroundColor)
+        ? d.backgroundColor[i]
+        : (d.backgroundColor ?? "#003da5");
+    const maximum = m.percent
+      ? 100
+      : Math.max(
+          1,
+          ...m.labels.map((_, i) =>
+            m.stacked
+              ? m.datasets.reduce(
+                  (n, d) => n + (valid(d.data[i]) ? d.data[i] : 0),
+                  0,
+                )
+              : Math.max(
+                  ...m.datasets.map((d) => (valid(d.data[i]) ? d.data[i] : 0)),
+                ),
+          ),
+        );
+    const legend = m.legend
+      ? `<ul class="mobile-chart-legend">${m.datasets.map((d) => `<li><i style="background:${colorAt(d, 0)}"></i>${esc(d.label)}</li>`).join("")}</ul>`
+      : "";
+    return `<div class="mobile-chart" aria-label="${esc(m.title)}">${legend}<p class="mobile-scale">${m.percent ? "Scale: 0 to 100%" : "Scale: 0 to " + fmt(maximum)}. Full values and reporting status are available in the table.</p>${m.labels.map((label, i) => `<article class="mobile-chart-row"><h4>${m.datasets[0]?.meta?.[i]?.lea ? `<button type="button" class="mobile-chart-label" data-mobile-school="${esc(m.datasets[0].meta[i].lea)}" title="Filter this dashboard to ${esc(label)}">${esc(label)}</button>` : esc(label)}</h4>${m.stacked ? `<div class="mobile-stacked" ${m.datasets.every((d) => !valid(d.data[i])) ? "hidden" : ""} role="img" aria-label="${esc(m.datasets.map((d) => d.label + ": " + (valid(d.data[i]) ? fmt(d.data[i]) + (m.percent ? "%" : "") : gap(d.meta?.[i]?.status))).join("; "))}">${m.datasets.map((d) => (valid(d.data[i]) ? `<span style="width:${(d.data[i] / maximum) * 100}%;background:${colorAt(d, i)}" title="${esc(d.label)}: ${fmt(d.data[i])}${m.percent ? "%" : ""}"></span>` : "")).join("")}</div>${m.datasets.every((d) => !valid(d.data[i])) ? '<p class="mobile-unavailable">See reporting status in the table</p>' : ""}` : m.datasets.map((d) => `<div class="mobile-series"><span>${esc(d.label)}</span>${valid(d.data[i]) ? `<div class="mobile-bar-track"><span style="width:${(d.data[i] / maximum) * 100}%;background:${colorAt(d, i)}"></span></div><strong>${fmt(d.data[i])}${m.percent ? "%" : ""}</strong>` : `<small>${esc(gap(d.meta?.[i]?.status))}</small>`}</div>`).join("")}</article>`).join("")}</div>`;
+  }
   function panel(model, s) {
     models.set(model.id, model);
     const level = model.level ?? labelLevel(s),
       year = model.year ?? "2025";
-    return `<article class="analytic-panel" id="${model.id}" tabindex="-1" aria-labelledby="${model.id}-title" data-panel><div class="panel-title"><h3 id="${model.id}-title">${esc(model.title)}</h3><span>${tag(level)} <span class="year-chip">${esc(year)}</span></span><details class="panel-menu" data-export-ignore><summary aria-label="Options for ${esc(model.title)}">⋯</summary><div><button data-panel-png="${model.id}">Download PNG</button><button data-panel-csv="${model.id}">Download CSV</button><button data-panel-table="${model.id}" aria-controls="${model.id}-table">View as table</button></div></details></div>${model.controls ?? ""}<p class="chart-summary">${esc(model.summary)}</p><div class="analytic-plot" ${!model.datasets?.some((d) => d.data.some((v) => valid(v))) ? "hidden" : ""}><canvas id="plot-${model.id}" role="img" aria-labelledby="${model.id}-title" aria-describedby="${model.id}-caption"></canvas></div>${model.html ?? ""}${model.referenceNote ? `<p class="reference-note">${esc(model.referenceNote)}</p>` : ""}${!model.datasets?.some((d) => d.data.some((v) => valid(v))) && !model.html ? '<div class="empty-panel">No published results for this selection</div>' : ""}<div class="panel-caption" id="${model.id}-caption">${tag(level)} · ${esc(year)} · Source: Missouri DESE · ${esc(model.coverage ?? "Reporting counts in table")}</div><details class="panel-table" id="${model.id}-table"><summary>View as table</summary>${model.table ?? ""}<p class="gap-key">Not published · Not tested · Not available</p></details></article>`;
+    return `<article class="analytic-panel" id="${model.id}" tabindex="-1" aria-labelledby="${model.id}-title" data-panel><div class="panel-title"><h3 id="${model.id}-title">${esc(model.title)}</h3><span>${tag(level)} <span class="year-chip">${esc(year)}</span></span><details class="panel-menu" data-export-ignore><summary aria-label="Options for ${esc(model.title)}">⋯</summary><div><button data-panel-png="${model.id}">Download PNG</button><button data-panel-csv="${model.id}">Download CSV</button><button data-panel-table="${model.id}" aria-controls="${model.id}-table">View as table</button></div></details></div>${model.controls ?? ""}<p class="chart-summary">${esc(model.summary)}</p><div class="analytic-plot" ${!model.datasets?.some((d) => d.data.some((v) => valid(v))) ? "hidden" : ""}><canvas id="plot-${model.id}" role="img" aria-labelledby="${model.id}-title" aria-describedby="${model.id}-caption"></canvas></div>${mobileChart(model)}${model.html ?? ""}${model.refs?.length ? `<p class="reference-note">${model.refs.map((r) => `${esc(r.label)}: ${fmt(r.value)}% (${r.year ?? 2025}).`).join(" ")}</p>` : ""}${model.datasets?.some((d) => d.data.some((v) => !valid(v))) ? `<details class="availability-note"><summary>About unavailable results</summary><p>Missing results are omitted from bars, never drawn as zero. The accessible table identifies each unpublished or untested result and retains the full school names.</p></details>` : ""}${model.referenceNote ? `<p class="reference-note">${esc(model.referenceNote)}</p>` : ""}${!model.datasets?.some((d) => d.data.some((v) => valid(v))) && !model.html ? '<div class="empty-panel">No published results for this selection</div>' : ""}<div class="panel-caption" id="${model.id}-caption">${tag(level)} · ${esc(year)} · Source: Missouri DESE · ${esc(model.coverage ?? "Reporting counts in table")}</div><details class="panel-table" id="${model.id}-table"><summary>View as table</summary>${model.table ?? ""}<p class="gap-key">Not published · Not tested · Not available</p></details></article>`;
   }
   function currentEnrollment(s) {
     const rows = order(
@@ -743,6 +782,58 @@ window.Analytics = (() => {
       percent: true,
       table: unitTable(rows, "value", "Proficient or Advanced %"),
       coverage: `${rows.filter((r) => valid(r.value)).length} of ${rows.length} reported`,
+    };
+  }
+  function proficiency(s) {
+    const primary = mapPanel(s, subjects[0], "reading"),
+      units = mapRows(s, subjects[0]);
+    const selected = selectedSubject(s);
+    const parts = selected.map((subject, index) => {
+      const rows = units.map((u) =>
+        mapRows(s, subject).find(
+          (r) => r.lea === u.lea && r.building === u.building,
+        ),
+      );
+      return series(
+        subjectNames[subject],
+        rows.map((r) => r?.value ?? null),
+        rows,
+        {
+          backgroundColor: subject === subjects[0] ? "#003da5" : "#187e89",
+          borderColor: "#17344f",
+          borderWidth: subject === subjects[0] ? 0 : 1,
+          pointStyle: subject === subjects[0] ? "circle" : "rectRot",
+        },
+      );
+    });
+    return {
+      ...primary,
+      title: "Reading and math proficiency, 2025",
+      summary:
+        "Compare published Proficient or Advanced results. Missing results have no bar; see the table for their reporting status.",
+      datasets: parts,
+      legend: true,
+      refs: selected.flatMap((subject) => mapPanel(s, subject, "").refs),
+      table: publicTable(
+        [
+          levelName(labelLevel(s)),
+          ...selected.flatMap((subject) => [
+            subjectNames[subject] + " Proficient or Advanced %",
+            subjectNames[subject] + " numerator",
+            subjectNames[subject] + " denominator",
+          ]),
+        ],
+        units.map((u, i) => [
+          resultName(u),
+          ...parts.flatMap((d) => [
+            cell(d.data[i], d.meta[i]?.status),
+            numberText(d.meta[i]?.n),
+            numberText(d.meta[i]?.N),
+          ]),
+        ]),
+      ),
+      coverage:
+        "Published proficiency only; full school names and unavailable results are retained in the table",
     };
   }
   function overviewMap(s) {
@@ -1274,7 +1365,7 @@ window.Analytics = (() => {
     );
   }
   function performance(s) {
-    const chosen = selectedSubject(s),
+    const chosen = [s.distribution === "math" ? subjects[1] : subjects[0]],
       units = mapRows(s, chosen[0]),
       keys = ["BELOW_BASIC", "BASIC", "PROFICIENT", "ADVANCED"],
       labels = ["Below Basic", "Basic", "Proficient", "Advanced"];
@@ -1287,9 +1378,14 @@ window.Analytics = (() => {
       ),
     }));
     const complete = (r) =>
-      keys.every((k) => valid(r[k]) && valid(r[k + "_PCT"]));
+      r &&
+      valid(r.REPORTABLE) &&
+      r.REPORTABLE > 0 &&
+      keys.every((k) => valid(r[k]) && valid(r[k + "_PCT"])) &&
+      keys.reduce((n, k) => n + r[k], 0) === r.REPORTABLE;
     return {
       id: "performance",
+      controls: `<label class="distribution-control">Distribution subject<select data-performance-subject aria-label="Achievement distribution subject"><option value="reading"${s.distribution !== "math" ? " selected" : ""}>Reading</option><option value="math"${s.distribution === "math" ? " selected" : ""}>Math</option></select></label>`,
       title: `${chosen.length === 2 ? "Reading and math" : subjectNames[chosen[0]]} performance levels, 2025`,
       summary:
         "Each subject’s bar requires all four published levels. No suppressed level is recovered.",
@@ -1301,7 +1397,7 @@ window.Analytics = (() => {
             labels[i],
           stack: subject,
           data: rows.map((r) => (complete(r) ? r[k + "_PCT"] : null)),
-          backgroundColor: rows.map((r) => shade(r.lea, i)),
+          backgroundColor: ["#b7c6d9", "#748da9", "#247e91", "#003da5"][i],
           borderColor: "white",
           borderWidth: 1 + i,
           pointStyle: markers[i],
@@ -1523,6 +1619,11 @@ window.Analytics = (() => {
     render(topic, s);
   }
   function render(topic, s) {
+    const openAdvanced = [
+      ...document.querySelectorAll(
+        "#panel-" + topic + " .advanced-analysis[open] [data-panel]",
+      ),
+    ].map((n) => n.id);
     const start = window.performance.now();
     for (const [id, chart] of chartMap) {
       if (chart.oscpTopic === topic) {
@@ -1543,7 +1644,7 @@ window.Analytics = (() => {
           ? [groups(s), needsHistory(s), composition(s), bridge(s)]
           : topic === "learning"
             ? [
-                mapPanel(s, subjects[0], "reading"),
+                proficiency(s),
                 mapPanel(s, subjects[1], "math"),
                 gradePanel(s),
                 performance(s),
@@ -1554,7 +1655,7 @@ window.Analytics = (() => {
         Dashboard.definition(topic).nav_label,
         Dashboard.definition(topic).question,
       ];
-    host.innerHTML = `<div class="analytic-canvas" id="canvas-${topic}" data-canvas="${topic}"><div class="canvas-title"><div><h2>${title}</h2><p>${subtitle}</p></div></div>${Dashboard.levelKey()}${filters(topic, s)}<div class="kpi-strip" aria-label="${topic} key figures">${kpis(topic, s)}</div><div class="analytic-grid">${panels.map((m) => panel(m, s)).join("")}</div><div class="definitions-band" id="${topic === "growth" ? "target" : topic + "-definitions"}"><p>${definitions(topic)}</p><details><summary>How to read this</summary><p>Not published means a numerical result is not published. Not tested means the measure does not apply to the tested grades. Not available means no value is available in this view. No value is imputed or recovered by subtraction. Missouri stays separate from schools and school buildings.</p></details></div>${Dashboard.actions(topic)}</div>${topic === "overview" ? `<details class="canvas-context"><summary>Five things to know, school scorecard and city split</summary>${extraOverview}</details>` : ""}`;
+    host.innerHTML = `<div class="analytic-canvas" id="canvas-${topic}" data-canvas="${topic}"><div class="canvas-title"><div><h2>${title}</h2><p>${subtitle}</p></div></div>${Dashboard.levelKey()}${filters(topic, s)}<div class="kpi-strip" aria-label="${topic} key figures">${kpis(topic, s)}</div><div class="analytic-grid">${panels.map((m) => (topic === "learning" && ["math", "grade-comparison", "performance"].includes(m.id) ? `<details class="advanced-analysis"${m.id === "performance" && s.distribution === "math" ? " open" : ""}><summary>${m.id === "performance" ? "Achievement-level distributions" : m.id === "math" ? "Math detail" : "Grade and course comparisons"}<span>Advanced view</span></summary>${panel(m, s)}</details>` : panel(m, s))).join("")}</div><div class="definitions-band" id="${topic === "growth" ? "target" : topic + "-definitions"}"><p>${definitions(topic)}</p><details><summary>How to read this</summary><p>Not published means a numerical result is not published. Not tested means the measure does not apply to the tested grades. Not available means no value is available in this view. No value is imputed or recovered by subtraction. Missouri stays separate from schools and school buildings.</p></details></div>${Dashboard.actions(topic)}</div>${topic === "overview" ? `<details class="canvas-context"><summary>Five things to know, school scorecard and city split</summary>${extraOverview}</details>` : ""}`;
     host
       .querySelector("form")
       .addEventListener("submit", (e) => e.preventDefault());
@@ -1564,6 +1665,10 @@ window.Analytics = (() => {
     });
     host.querySelectorAll("select,input").forEach((input) =>
       input.addEventListener("change", () => {
+        if (input.matches("[data-performance-subject]")) {
+          setState(topic, { distribution: input.value });
+          return;
+        }
         if (input.matches("[data-grade]")) {
           setState(topic, { grade: input.value });
           return;
@@ -1594,8 +1699,15 @@ window.Analytics = (() => {
         });
       }),
     );
-    const largest = Math.max(...panels.filter(m=>m.type!=='line').map(m=>m.labels?.length??0));
-    if (largest>8) host.querySelector('.analytic-grid').style.setProperty('--panel-h',Math.max(440,largest*30+180)+'px');
+    host
+      .querySelector(".analytic-grid")
+      .classList.toggle("wide-comparisons", s.level === "school-buildings");
+    openAdvanced.forEach((id) =>
+      host
+        .querySelector("#" + id)
+        ?.closest("details")
+        ?.setAttribute("open", ""),
+    );
     panels.forEach((model) => draw(model, s));
     Dashboard.observeFrame(host.querySelector("[data-canvas]"));
     lastRenderMs = window.performance.now() - start;
@@ -1609,6 +1721,23 @@ window.Analytics = (() => {
   function toggleSchool(lea) {
     if (!lea) return;
     setState(active, { school: state[active].school === lea ? "all" : lea });
+  }
+  function readableLabel(label, width = 24) {
+    const text = String(label)
+      .replace(/Academie Lafayette|Académie Lafayette/gi, "Lafayette")
+      .replace(/City Garden Montessori/gi, "City Garden")
+      .replace(/Frontier Schl Of/gi, "Frontier")
+      .replace(/Frontier School Of/gi, "Frontier");
+    const lines = [];
+    let line = "";
+    for (const word of text.split(/\s+/)) {
+      if (line && (line + " " + word).length > width) {
+        lines.push(line);
+        line = word;
+      } else line += (line ? " " : "") + word;
+    }
+    if (line) lines.push(line);
+    return lines;
   }
   function draw(m, s) {
     const canvas = $("plot-" + m.id);
@@ -1645,12 +1774,6 @@ window.Analytics = (() => {
           }
           ctx.stroke();
           ctx.setLineDash([]);
-          ctx.textAlign = "left";
-          ctx.fillText(
-            `${r.label}: ${fmt(r.value)}%`,
-            a.left + 4,
-            a.top - 12 - i * 16,
-          );
         });
         if (m.joins) {
           const seen = new Set();
@@ -1690,25 +1813,14 @@ window.Analytics = (() => {
         if (!isLine && !m.stacked && m.labels.length <= 14) {
           c.data.datasets.forEach((d, di) =>
             c.getDatasetMeta(di).data.forEach((bar, i) => {
-              if (!valid(d.data[i])) {
-                if (di === 0) {
-                  ctx.fillStyle = "#526071";
-                  ctx.textAlign = "left";
-                  ctx.fillText(
-                    gap(m.datasets[di].meta?.[i]?.status),
-                    a.left + 4,
-                    scales.y.getPixelForValue(i) + 4,
-                  );
-                }
-                return;
-              }
+              if (!valid(d.data[i])) return;
               if ((a.bottom - a.top) / m.labels.length / m.datasets.length < 14)
                 return;
               ctx.fillStyle = "#243448";
               ctx.textAlign = "left";
               ctx.fillText(
                 fmt(d.data[i]) + (m.percent ? "%" : ""),
-                Math.min(bar.x + 5, a.right - 44),
+                bar.x + 5,
                 bar.y + 4,
               );
             }),
@@ -1722,8 +1834,43 @@ window.Analytics = (() => {
       fill: isLine ? d.fill : false,
       spanGaps: false,
       borderRadius: isLine ? 0 : 2,
-      maxBarThickness: 20,
+      maxBarThickness: 26,
+      categoryPercentage: 0.72,
+      barPercentage: 0.84,
     }));
+    const plot = canvas.parentElement;
+    const sizePlot = () => {
+      const compact =
+        document.body.classList.contains("present") ||
+        matchMedia("print").matches;
+      if (compact) {
+        plot.style.removeProperty("height");
+        return;
+      }
+      const lineCount = Math.max(
+        1,
+        ...m.labels.map(
+          (label) => readableLabel(label, innerWidth < 600 ? 16 : 24).length,
+        ),
+      );
+      const seriesCount = m.stacked
+        ? new Set(m.datasets.map((d) => d.stack ?? "one")).size
+        : m.datasets.length;
+      const rowHeight = Math.max(
+        lineCount * 15 + 14,
+        seriesCount * 26 + 14,
+        42,
+      );
+      plot.style.height =
+        (isLine
+          ? 290
+          : Math.max(
+              250,
+              m.labels.length * rowHeight + 90 + (m.legend ? 44 : 0),
+            )) + "px";
+      plot.dataset.rowHeight = String(rowHeight);
+    };
+    sizePlot();
     const chart = new Chart(canvas, {
       type: isLine ? "line" : "bar",
       data: { labels: m.labels, datasets },
@@ -1736,7 +1883,7 @@ window.Analytics = (() => {
         layout: {
           padding: {
             top: hasReference ? 20 + 16 * m.refs.length : 8,
-            right: 44,
+            right: isLine ? 16 : 64,
           },
         },
         interaction: { mode: "nearest", intersect: true },
@@ -1749,7 +1896,7 @@ window.Analytics = (() => {
         },
         plugins: {
           legend: {
-            display: !!m.legend,
+            display: !!m.legend && !(isLine && innerWidth < 600),
             position: "bottom",
             labels: { font: { size: 12 }, usePointStyle: true, boxWidth: 10 },
             onClick: (event, item, legend) => {
@@ -1760,6 +1907,8 @@ window.Analytics = (() => {
           },
           tooltip: {
             callbacks: {
+              title: (items) =>
+                items.length ? m.labels[items[0].dataIndex] : "",
               label: (context) => {
                 const r =
                     m.datasets[context.datasetIndex].meta?.[
@@ -1813,17 +1962,21 @@ window.Analytics = (() => {
                 grid: { display: false },
                 ticks: {
                   font: { size: 12 },
-                  autoSkip: document.body.classList.contains("present") || matchMedia("print").matches,
-                  maxTicksLimit: Math.max(2,Math.min(m.labels.length,Math.floor(canvas.parentElement.clientHeight/24))),
+                  autoSkip:
+                    document.body.classList.contains("present") ||
+                    matchMedia("print").matches,
+                  maxTicksLimit: Math.max(
+                    2,
+                    Math.min(
+                      m.labels.length,
+                      Math.floor(canvas.parentElement.clientHeight / 24),
+                    ),
+                  ),
                   callback: function (v) {
-                    const text = this.getLabelForValue(v);
-                    return document.body.classList.contains("present") ||
-                      innerWidth < 600 ||
-                      matchMedia("print").matches
-                      ? text.slice(0, 22) + (text.length > 22 ? "…" : "")
-                      : text.length > 22
-                        ? (text.match(/.{1,20}(?:\s|$)/g) ?? text)
-                        : text;
+                    return readableLabel(
+                      this.getLabelForValue(v),
+                      innerWidth < 600 ? 16 : 24,
+                    );
                   },
                 },
               },
@@ -1841,7 +1994,16 @@ window.Analytics = (() => {
         chart.options.responsive !== false
       ) {
         lastSize = key;
-        requestAnimationFrame(() => chart.resize());
+        requestAnimationFrame(() => {
+          if (
+            !chart.canvas ||
+            !canvas.isConnected ||
+            chartMap.get(m.id) !== chart
+          )
+            return;
+          sizePlot();
+          chart.resize();
+        });
       }
     });
     chart.oscpResizeObserver.observe(canvas.parentElement);
@@ -1851,7 +2013,9 @@ window.Analytics = (() => {
   function tableCsv(element) {
     const quote = (v) => '"' + String(v ?? "").replace(/"/g, '""') + '"';
     return [...element.querySelectorAll(".panel-table table tr")]
-      .map((r) => [...r.cells].map((c) => quote(c.textContent.trim())).join(","))
+      .map((r) =>
+        [...r.cells].map((c) => quote(c.textContent.trim())).join(","),
+      )
       .join("\r\n");
   }
   async function raster(element, filename) {
@@ -1886,6 +2050,11 @@ window.Analytics = (() => {
     }
   }
   document.addEventListener("click", (event) => {
+    const mobileSchool = event.target.closest("[data-mobile-school]");
+    if (mobileSchool) {
+      toggleSchool(mobileSchool.dataset.mobileSchool);
+      return;
+    }
     const level = event.target.closest("[data-canvas-level]"),
       remove = event.target.closest("[data-remove-filter]"),
       csv = event.target.closest("[data-panel-csv]"),
@@ -2024,7 +2193,11 @@ window.Analytics = (() => {
         if (["students", "learning", "growth"].includes(topic)) {
           await mount(
             topic,
-            new URLSearchParams(topic === "sponsorships" ? Object.entries(state[topic] ?? {}) : query(state[topic] ?? defaultState(topic))),
+            new URLSearchParams(
+              topic === "sponsorships"
+                ? Object.entries(state[topic] ?? {})
+                : query(state[topic] ?? defaultState(topic)),
+            ),
           );
         } else if (topic !== "home") {
           if (topic === "sponsorships") await Support.load();
@@ -2035,7 +2208,11 @@ window.Analytics = (() => {
           }
           Dashboard.simple(
             topic,
-            new URLSearchParams(topic === "sponsorships" ? Object.entries(state[topic] ?? {}) : query(state[topic] ?? defaultState(topic))),
+            new URLSearchParams(
+              topic === "sponsorships"
+                ? Object.entries(state[topic] ?? {})
+                : query(state[topic] ?? defaultState(topic)),
+            ),
           );
         }
       }

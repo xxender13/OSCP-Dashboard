@@ -18,19 +18,42 @@
     <script defer="" src="support.js"></script>
     <script defer="" src="enrollment-updates.js"></script>
     <script defer="" src="app.js"></script>
+    <script defer src="premium.js"></script>
     <link href="dashboard.css" rel="stylesheet" />
     <link rel="stylesheet" href="support.css" />
     <link rel="stylesheet" href="enrollment-updates.css" />
     <link rel="stylesheet" href="portal.css" />
+    <link rel="stylesheet" href="premium.css" />
+    <meta
+      property="og:title"
+      content="SLU School &amp; Community Impact Portal"
+    />
+    <meta
+      property="og:description"
+      content="Explore sponsored schools, student outcomes and community partnerships."
+    />
+    <meta
+      property="og:image"
+      content="https://xxender13.github.io/OSCP-Dashboard/branding/social-preview.png"
+    />
+    <meta
+      property="og:url"
+      content="https://xxender13.github.io/OSCP-Dashboard/"
+    />
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
     <header>
       <div class="header-inner">
         <a class="brand portal-brand" href="#home"
-          ><span
-            >Saint Louis University<small
-              >Office of Sponsored Charter Partnerships</small
+          ><img
+            src="branding/slu-soe-master.png"
+            alt="Saint Louis University, School of Education"
+            width="1395"
+            height="975"
+          /><span
+            >Office of Sponsored Charter Partnerships<small
+              >Saint Louis University</small
             ></span
           ></a
         >
@@ -90,6 +113,14 @@
       <div hidden="" id="dashboard"></div>
     </main>
     <footer>
+      <a class="footer-logo" href="#home"
+        ><img
+          src="branding/slu-soe-master.png"
+          alt="Saint Louis University, School of Education"
+          width="1395"
+          height="975"
+          loading="lazy"
+      /></a>
       Saint Louis University · Office of Sponsored Charter Partnerships
       <button id="printReport">Print / Save as PDF</button>
       <button id="presentationButton">Presentation view</button

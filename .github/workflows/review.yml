@@ -13,6 +13,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - run: node --check dist/premium.js
       - run: node --check dist/portal.js
       - run: node --check dist/app.js
       - run: node --check dist/analytics.js
