@@ -1,3 +1,13 @@
+# Public presentation cleanup
+
+December 6, 2026.
+
+- Removed source filenames, hashes, PDF/worksheet/cell coordinates and processing diagnostics from all public data packets; retained full evidence in repository inputs and internal build artifacts.
+- Replaced enrollment extraction/history panels with concise public source and population notes, preserving partial totals, preschool separation, missing submissions and the older baseline.
+- Simplified scholarship notes, sponsorship downloads and About cards while retaining public definitions, source organizations and material limitations.
+- Consolidated branding into one header mark and whole-view actions into one footer; retained panel downloads, presentation and an optional Print all dashboards action.
+- Added recursive public-boundary and DOM regressions, refreshed screenshots, and verified numerical/workbook integrity.
+
 # Navbar background and white OSCP hero mark
 
 December 5, 2026.

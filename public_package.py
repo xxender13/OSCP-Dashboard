@@ -7,9 +7,26 @@ PRIVATE = re.compile(r'candi|ryan|harshil|abigail|owner|todo|awaiting(?! updated
 DROP = {'sources','data_inventory','definitions','public_source_verification','state_enrollment_audit','missingness','verification_notes','opening_verification','original_directory','network_opening','opening_year_scope','verified_program_or_facility_history','slides','coverage','tracker','tracker_summary','public_sources','explorer_files','status_vocabulary','missing_data_note','Data notes'}
 DROP.update({'formula','limitations','limitation','scope_note','grade_scope','method','reason','detail','definition','refresh','source_columns','source_row','aggregate_source_row','state_source_row','grade_source_files','count_column','denominator_column','raw_preliminary_status'})
 
+# Extraction evidence belongs to repository/build artifacts, never public packets.
+TECHNICAL_KEYS = {'source_file','state_source_file','aggregate_source_file','source_sheet',
+    'generated_at','source_name','source_page','source_url','source_records','source_units',
+    'secondary_address_source','source_sha256','extraction_sha256','provenance',
+    'controls_provenance','table_bbox','table_row','worksheet','count_cell','total_cell',
+    'state_aid_pk_cell','k12_cell','district_total_cell','source_rows','source_count',
+    'duplicate_rows','worksheet_years','source_path','school_mapping','columns','verification_notes','source_row','source_columns','aggregate_source_row','state_source_row','count_column','denominator_column'}
+
+
+def public_evidence_free(value):
+    if isinstance(value,dict):
+        return {k:public_evidence_free(v) for k,v in value.items() if k not in TECHNICAL_KEYS and not (isinstance(v,str) and re.search(r'\.(?:xlsx?|pdf|csv)\b',v,re.I))}
+    if isinstance(value,list):
+        return [public_evidence_free(v) for v in value]
+    return value
+
+
 def public(value):
     if isinstance(value, dict):
-        return {k: public(v) for k,v in value.items() if k not in DROP and not PRIVATE.search(k)}
+        return {k: public(v) for k,v in value.items() if k not in DROP and k not in TECHNICAL_KEYS and not PRIVATE.search(k) and not (isinstance(v,str) and re.search(r'\.(?:xlsx?|pdf|csv)\b',v,re.I))}
     if isinstance(value, list):
         return [public(v) for v in value]
     if isinstance(value, str):

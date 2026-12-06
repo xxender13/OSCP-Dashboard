@@ -65,3 +65,7 @@ Builds re-extract each approved local original, compare byte and extraction hash
 The enrollment dashboard contains no tables, including its accessible value alternatives. It uses school-level K-12 horizontal bars, a donut for school submission coverage (reports, not students), grouped K-12 grade bars and K-12 race/ethnicity bars for complete submitted data only. School status cards retain preschool counts and reporting periods. Missing schools have status cards and no fabricated zero bars. The 2025-26 baseline is a separate KPI rather than a comparison bar or inferred change.
 
 Demographic chart totals sum the complete K-12 grade rows only, excluding PK4. These derived totals are included in the public packet for traceability. Genesis has no demographic dataset in its report and is omitted from that chart, not represented by zero. Chart values and blocked-chart fallbacks are readable lists; source provenance and history use expandable notes/lists. The source-based CSV remains available without reading an HTML table.
+
+## Public presentation boundary
+
+The public packet now projects only school identifiers, reporting periods, population definitions, enrollment counts and grade/demographic data. Original filenames, checksums, extraction positions and review records remain in the registry and generated internal evidence, not public JSON or CSV. The page uses a short source explanation and dated school cards; no technical submission log is rendered. See [the public presentation boundary](public-presentation.md).

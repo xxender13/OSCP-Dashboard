@@ -52,12 +52,12 @@ window.Premium = (() => {
     const source =
       record?.source ??
       (card.closest("#canvas-enrollment-updates")
-        ? "Reviewed school-submitted enrollment reports"
+        ? "School-submitted enrollment reports"
         : card.closest("#canvas-sponsorships")
           ? "OSCP reported program and community information"
           : "Missouri DESE; portal source notes");
     const methodology =
-      record?.verification_notes ??
+      record?.interpretation ??
       (card.closest("#canvas-enrollment-updates")
         ? "Rolling submissions cover reporting schools only. Preschool is separate from K–12. The 2025–26 baseline remains a separate reporting period."
         : card.closest("#canvas-sponsorships")

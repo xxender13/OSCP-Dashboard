@@ -27,7 +27,10 @@ class SupportDataTests(unittest.TestCase):
 
     def test_scholarships_are_separate_from_workbook_and_engagement(self):
         packet = json.loads((ROOT/'dist/support-data.json').read_text(encoding='utf-8'))
-        self.assertEqual(packet['scholarships'], scholarship_summary())
+        for public,original in zip(packet['scholarships'],scholarship_summary()):
+            self.assertEqual({k:v for k,v in original.items() if k not in ('source','verification_notes')},{k:v for k,v in public.items() if k not in ('source','interpretation')})
+            self.assertTrue(public['interpretation'])
+            self.assertNotIn('verification_notes',public)
         self.assertEqual(packet['sponsorships']['summary']['requested_amount'], 130220)
         self.assertIsNone(packet['sponsorships']['summary']['approved_amount'])
         self.assertEqual(packet['engagement']['summary']['participation_instances'], 16860)

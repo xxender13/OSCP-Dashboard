@@ -33,3 +33,7 @@ Tests validate the supplied values, approximate flags, periods, null disbursemen
 UI update: the leadership summary is now the Scholarships & Support sub-tab. Individual requests and community engagement have separate sub-tabs with their own relevant controls. The source figures and funding table are unchanged; print includes all three views.
 
 Latest source update received December 5, 2026: the community sponsorship summary is approximately $100,000 per fiscal year, supporting approximately 15 organizations. This is the source-provided revised estimate, not an arithmetic addition to an earlier summary or a confirmed payment total. Earlier figures and the reported additional sponsorship are retained in ignored internal provenance with a reconciliation question; they are not current public totals.
+
+## Public note projection
+
+Original verification notes remain in the structured input and generated internal support evidence. Published records use concise interpretation notes and an OSCP source description. Funding values, beneficiary counts, periods, approximation flags and commitment/support status are unchanged.

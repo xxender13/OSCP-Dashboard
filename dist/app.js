@@ -82,7 +82,7 @@ function card(
   year = "2025",
   count = "6 of 6 reported",
 ) {
-  return `<article class="card" id="${id}" tabindex="-1" data-section><div class="card-heading"><h3>${id.startsWith("profile-") ? link(id.slice(8), title) : esc(title)}</h3><div class="exports"><button data-csv="${id}">Download CSV</button><button data-png="${id}">Download PNG</button></div></div>${body}<p class="caption">${tag(l)} · ${esc(year)} · Source: Missouri DESE · ${esc(count)}</p><a class="details-link" href="#${active}/${id}">View details</a></article>`;
+  return `<article class="card" id="${id}" tabindex="-1" data-section><div class="card-heading"><h3>${id.startsWith("profile-") ? link(id.slice(8), title) : esc(title)}</h3><div class="exports"><button data-csv="${id}">Download CSV</button><button data-png="${id}">Download PNG</button></div></div>${body}<p class="caption">${tag(l)} · ${esc(year)} · Source: Missouri DESE · ${esc(count)}</p></article>`;
 }
 function switches(topic) {
   return `<div class="level-legend">${tag("Missouri")} = statewide, for comparison · ${tag("School")} = the 6 charter schools · ${tag("Building")} = the 14 school buildings</div><div class="segmented" role="group" aria-label="${topic} reporting level"><button data-switch="${topic}" data-level="School" aria-pressed="${levels[topic] === "School"}">Schools</button><button data-switch="${topic}" data-level="Building" aria-pressed="${levels[topic] === "Building"}">School buildings</button></div>`;
@@ -945,6 +945,7 @@ async function route() {
   active = topic;
   Portal.sync(topic, section);
   if ($("exportCurrent")) $("exportCurrent").dataset.canvasExport = topic;
+  $("printReport").dataset.canvasPrint = topic;
   document.body.classList.toggle("analytic-active", Analytics.has(topic));
   $("start").hidden = true;
   document.querySelectorAll("#tablist [role=tab]").forEach((t) => {
@@ -1120,7 +1121,7 @@ async function loadExplorer() {
   if (!packetPromise)
     packetPromise = Promise.all(
       ["core", "demographics", "map"].map(async (n) => {
-        const r = await fetch(`explorer-${n}.json`);
+        const r = await fetch(`explorer-${n}.json?v=public-clean-1`);
         if (!r.ok) throw Error("Could not load report");
         return r.json();
       }),
@@ -1510,15 +1511,6 @@ function exitPresentation() {
   $("presentationButton").focus();
 }
 function setup() {
-  document.querySelector(".back-top").addEventListener("click", (event) => {
-    event.preventDefault();
-    window.scrollTo({
-      top: 0,
-      behavior: matchMedia("(prefers-reduced-motion: reduce)").matches
-        ? "instant"
-        : "smooth",
-    });
-  });
   $("tablist").innerHTML = topics
     .map(
       ([id, t], i) =>
@@ -1599,7 +1591,7 @@ function setup() {
     deckIndex = Math.min(deck.length - 1, deckIndex + 1);
     showSlide();
   };
-  $("printReport").onclick = async () => {
+  $("printAllReport").onclick = async () => {
     await Analytics.preparePresentation();
     print();
   };
@@ -1654,8 +1646,8 @@ function showError(e) {
 async function boot() {
   try {
     const [r, c] = await Promise.all([
-      fetch("summary.json"),
-      fetch("config/dashboards.json"),
+      fetch("summary.json?v=public-clean-1"),
+      fetch("config/dashboards.json?v=public-clean-1"),
     ]);
     if (!r.ok) throw Error("Could not load dashboard");
     data = await r.json();

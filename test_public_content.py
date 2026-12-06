@@ -8,6 +8,29 @@ ROOT=Path(__file__).resolve().parent
 FORBIDDEN=re.compile(r'candi|ryan|harshil|abigail|owner|todo|awaiting(?! updated enrollment)|pending|confirmed_by|gala|tracker|audit|qa|supplied source|missing-data|open item|needs clarification|4,081',re.I)
 
 class PublicContentTests(unittest.TestCase):
+    def test_no_extraction_evidence_in_any_public_packet(self):
+        from public_package import TECHNICAL_KEYS
+        def inspect(value, location):
+            if isinstance(value,dict):
+                self.assertFalse(set(value) & TECHNICAL_KEYS, location)
+                for key,item in value.items(): inspect(item,location+'.'+key)
+            elif isinstance(value,list):
+                for item in value: inspect(item,location)
+            elif isinstance(value,str):
+                self.assertIsNone(re.search(r'\b[0-9a-f]{64}\b|\.(?:xlsx?|pdf|csv)\b|table_bbox|SHA-256',value,re.I),location)
+        for path in (ROOT/'dist').rglob('*.json'):
+            inspect(json.loads(path.read_text(encoding='utf-8')),str(path))
+
+    def test_internal_evidence_remains_available(self):
+        evidence=json.loads((ROOT/'docs/internal/enrollment-submissions-evidence.json').read_text(encoding='utf-8'))
+        self.assertEqual(len(evidence),2)
+        for record in evidence:
+            self.assertEqual(len(record['extraction']['source_sha256']),64)
+            self.assertTrue(record['extraction']['grades'][0]['provenance'])
+        support=json.loads((ROOT/'docs/internal/community-support-evidence.json').read_text(encoding='utf-8'))
+        self.assertEqual(support['sponsorships']['summary']['source_rows'],65)
+        self.assertTrue(support['sponsorships']['rows'][0]['source_rows'])
+
     def test_public_files_contain_no_internal_material(self):
         for p in (ROOT/'dist').rglob('*'):
             if p.suffix in ('.html','.js','.json','.csv'):

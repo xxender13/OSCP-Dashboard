@@ -195,8 +195,7 @@
         "enrollment-coverage",
         "enrollment-grades",
         "enrollment-demographics",
-        "enrollment-sources",
-        "enrollment-history"
+        "enrollment-sources"
       ],
       "filters": [
         {

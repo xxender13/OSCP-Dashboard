@@ -310,6 +310,11 @@ def public_packet(schools, baseline, entries):
     if any(e['extraction']['school_id'] not in ids for e in entries):
         raise ValueError('Submission does not match one of the six sponsored schools')
     latest = latest_records(entries)
+    def published(record):
+        return {k:record[k] for k in ('school_id','academic_year','report_date','reporting_period','period_precision','k12','preschool')} | {
+            'source':'School-submitted enrollment report',
+            'population': 'Active K-12 enrollments' if record['report_kind']=='powerschool_active' else 'Full-time grade-level September membership',
+            'grades':[{k:g[k] for k in ('grade','count','demographics')} for g in record['grades']]}
     rows = []
     for school in schools:
         school_id = school['DESE LEA']; entry = latest.get(school_id)
@@ -317,17 +322,20 @@ def public_packet(schools, baseline, entries):
         k12_grades = [r for r in grades if not r['grade'].startswith('PK')]
         demographics = {c: sum(r['demographics'][c] for r in k12_grades) for c in CATEGORIES} if k12_grades and all(r['demographics'] is not None for r in k12_grades) else None
         rows.append({'school_id': school_id, 'school': school['School'], 'status': 'Submitted' if entry else 'Awaiting updated enrollment',
-                     'submission': entry['extraction'] if entry else None, 'demographics_k12': demographics})
+                     'submission': published(entry['extraction']) if entry else None, 'demographics_k12': demographics})
     return {'academic_year': YEAR, 'baseline': {'academic_year': '2025-26 preliminary', 'k12': baseline},
             'reporting_schools': len(latest), 'total_schools': len(schools),
             'partial_k12': sum(e['extraction']['k12'] for e in latest.values()) if latest else None,
-            'schools': rows, 'history': [{'id': e['id'], 'supersedes': e.get('supersedes'), 'submission': e['extraction']} for e in entries],
+            'schools': rows, 'history': [published(e['extraction']) for e in entries],
             'comparison_available': False,
-            'coverage_note': 'Latest reviewed submissions only; reporting dates and source definitions differ. This is not a complete six-school total or a same-date enrollment count.'}
+            'coverage_note': 'Figures cover participating schools only, not all six schools. Reporting dates and enrollment definitions vary.'}
 
 
 def package_updates(payload, root=ROOT):
     entries = reviewed_records()
+    evidence_dir = Path(root)/'docs/internal'
+    evidence_dir.mkdir(parents=True,exist_ok=True)
+    (evidence_dir/'enrollment-submissions-evidence.json').write_text(json.dumps(entries,ensure_ascii=False,indent=2),encoding='utf-8')
     packet = public_packet(payload['schools'], payload['kpi_metrics']['students']['value'], entries)
     from status_audit import annotate, validate_nulls
     annotate(packet)

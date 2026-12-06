@@ -1592,7 +1592,7 @@ window.Analytics = (() => {
       cache.set(topic, {});
       return {};
     }
-    const response = await fetch(`canvas-${topic}.json`);
+    const response = await fetch(`canvas-${topic}.json?v=public-clean-1`);
     if (!response.ok) throw Error("Could not load this view");
     const value = await response.json();
     cache.set(topic, value);
@@ -2021,7 +2021,7 @@ window.Analytics = (() => {
   async function raster(element, filename) {
     const status =
       element.querySelector(".export-status") ??
-      document.querySelector(".analytic-canvas .export-status");
+      document.getElementById("global-export-status");
     if (status) status.textContent = "Preparing PNG…";
     try {
       if (!window.html2canvas)

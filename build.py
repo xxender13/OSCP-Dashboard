@@ -263,6 +263,13 @@ def build():
         shutil.copy2(path,dist/path.name)
     shutil.copytree(ROOT/'vendor',dist/'vendor',dirs_exist_ok=True)
     shutil.copytree(ROOT/'config',dist/'config',dirs_exist_ok=True)
+    public_config = json.loads((ROOT/'config/dashboards.json').read_text(encoding='utf-8'))
+    for dashboard in public_config['dashboards']:
+        dashboard.pop('goal',None)
+        dashboard.pop('data_topics',None)
+        for field in dashboard['filters']:
+            field.pop('options_source',None)
+    (dist/'config/dashboards.json').write_text(json.dumps(public_config,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     print(f'Build passed: {len(schools)} schools, {sum(s[ENROLL] for s in schools):,} preliminary students; public files in dist/; audit in qa/.')
 
 

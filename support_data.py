@@ -108,7 +108,20 @@ def sponsorships(events):
 def package_support(events, root=ROOT):
     packet = {'sponsorships': sponsorships(events), 'engagement': engagement(),
               'scholarships': scholarship_summary()}
-    from public_package import PRIVATE
+    evidence_dir = Path(root)/'docs/internal'
+    evidence_dir.mkdir(parents=True,exist_ok=True)
+    (evidence_dir/'community-support-evidence.json').write_text(json.dumps(packet,ensure_ascii=False,indent=2),encoding='utf-8')
+    from public_package import PRIVATE, public_evidence_free
+    packet = public_evidence_free(packet)
+    interpretation = {
+        'tuition-scholarships': 'Committed tuition support; confirmed payments are not available.',
+        'iscore-support': 'Annual program costs; a specific fiscal year and confirmed payments are not available.',
+        'community-sponsorship-summary': 'Approximate annual support. Individual request records are separate and have not been reconciled to this estimate.'}
+    for row in packet['sponsorships']['rows']:
+        row['source'] = 'OSCP sponsorship records'
+    for row in packet['scholarships']:
+        row['interpretation'] = interpretation[row['id']]
+        row['source'] = 'OSCP program summary'
     encoded = json.dumps(packet, ensure_ascii=False, separators=(',', ':'))
     assert not PRIVATE.search(encoded), 'Private text in support packet'
     for base in (Path(root), Path(root)/'dist'):

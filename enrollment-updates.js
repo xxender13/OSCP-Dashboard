@@ -10,7 +10,18 @@ window.EnrollmentUpdates = (() => {
   const number = (v) =>
     v == null ? "Not available" : v.toLocaleString("en-US");
   const period = (r) =>
-    r.report_date ?? `${r.reporting_period} (exact day not stated)`;
+    r.report_date
+      ? new Date(r.report_date + "T12:00:00").toLocaleDateString("en-US", {
+          month: "short",
+          day: "numeric",
+          year: "numeric",
+        })
+      : /^\d{4}-\d{2}$/.test(r.reporting_period)
+        ? new Date(r.reporting_period + "-15T12:00:00").toLocaleDateString(
+            "en-US",
+            { month: "long", year: "numeric" },
+          )
+        : r.reporting_period;
   const meta = (year) =>
     `<span class="level blue">&#9679; Schools</span><span class="year-chip">${esc(year)}</span>`;
   const color = (id) => Analytics.color(id);
@@ -114,20 +125,7 @@ window.EnrollmentUpdates = (() => {
     const statuses = selectedRows
       .map(
         (r) =>
-          `<article class="enrollment-school ${r.submission ? "is-submitted" : "is-missing"}" data-enrollment-school="${r.school_id}" style="--school-color:${color(r.school_id)}"><h3>${esc(r.school)}</h3><p class="submission-label">${esc(r.status)}</p>${r.submission ? `<strong>${number(r.submission.k12)} <small>K–12</small></strong><p>${number(r.submission.preschool)} grade-level preschool students, separate from K–12.</p><p class="source-date">${esc(period(r.submission))}</p>` : "<p>No count is shown until a report is reviewed.</p>"}</article>`,
-      )
-      .join("");
-    const sourceNotes = submitted
-      .map(
-        (r) =>
-          `<details class="enrollment-source"><summary>${esc(r.school)} — source notes</summary><p>${esc(r.submission.definition)}</p><p>${esc(r.submission.source_file)}; ${esc(period(r.submission))}. Printed all-grade total: ${number(r.submission.reported_all_grades)}; K–12: ${number(r.submission.k12)}; preschool: ${number(r.submission.preschool)}.</p><p>${esc(r.submission.school_mapping)}</p>${r.submission.state_aid_preschool !== null ? `<p>Grade-level PK enrollment is ${number(r.submission.preschool)}. PK membership claimed for state aid is ${number(r.submission.state_aid_preschool)}; this is not used as preschool enrollment.</p>` : ""}<details><summary>Extraction provenance</summary><p>Original source SHA-256: <code>${esc(r.submission.source_sha256)}</code>.</p><ul>${r.submission.grades.map((g) => `<li>Grade ${esc(g.grade)}: ${esc(JSON.stringify(g.provenance))}</li>`).join("")}</ul></details></details>`,
-      )
-      .join("");
-    const history = packet.history
-      .filter((e) => !selected || e.submission.school_id === selected.school_id)
-      .map(
-        (e) =>
-          `<li><strong>${esc(packet.schools.find((r) => r.school_id === e.submission.school_id).school)}</strong> — ${esc(e.submission.reporting_period)}; ${number(e.submission.k12)} K–12; ${number(e.submission.preschool)} preschool. ${esc(e.submission.source_file)}${e.supersedes ? `; revised submission ${esc(e.supersedes)}` : ""}</li>`,
+          `<article class="enrollment-school ${r.submission ? "is-submitted" : "is-missing"}" data-enrollment-school="${r.school_id}" style="--school-color:${color(r.school_id)}"><h3>${esc(r.school)}</h3><p class="submission-label">${esc(r.status)}</p>${r.submission ? `<strong>${number(r.submission.k12)} <small>K–12</small></strong><p>${number(r.submission.preschool)} grade-level preschool students, separate from K–12.</p><p class="source-date">${esc(period(r.submission))}</p>` : "<p>An updated count is not yet available.</p>"}</article>`,
       )
       .join("");
     document.getElementById("panel-" + topic).innerHTML =
@@ -146,7 +144,7 @@ window.EnrollmentUpdates = (() => {
           : "No complete K–12 demographic counts are available for this selection.",
         demoModel,
         "No demographic counts provided in the selected submission.",
-      )}</div><section class="enrollment-status"><h3>School submission status</h3><div class="enrollment-status-grid">${statuses}</div></section><details class="enrollment-notes" id="enrollment-sources"><summary>Source definitions and review</summary>${sourceNotes || "<p>No reviewed submission for this selection.</p>"}</details><details class="enrollment-notes" id="enrollment-history"><summary>Submission history</summary><ul>${history || "<li>No reviewed submission for this selection.</li>"}</ul></details><div class="definitions-band"><p>Rolling 2026–27 reports remain separate from the 2025–26 preliminary baseline. Missing submissions are not zero, and no year-over-year change is inferred.</p></div>${Dashboard.actions(topic)}</div>`;
+      )}</div><section class="enrollment-status"><h3>School submission status</h3><div class="enrollment-status-grid">${statuses}</div></section><details class="enrollment-notes" id="enrollment-sources"><summary>About these figures</summary><ul>${submitted.map((r) => `<li><strong>${esc(r.school)}</strong>: ${esc(r.submission.population)}.</li>`).join("")}</ul><p>Source: reports submitted by participating schools. Preschool means grade-level enrollment, separate from state aid membership.</p><p>Reporting dates and enrollment definitions may vary. Additional school updates will be added as available.</p></details><div class="definitions-band"><p>Enrollment figures are based on the latest reports submitted by participating schools. Reporting dates and enrollment definitions may vary. Additional school updates will be added as available.</p></div>${Dashboard.actions(topic)}</div>`;
     const frame = document.getElementById("canvas-" + topic);
     if (typeof presenting !== "undefined" && presenting) {
       const i = deck.findIndex((n) => n.id === frame.id);
@@ -316,7 +314,7 @@ window.EnrollmentUpdates = (() => {
         "K–12",
         "Grade-level preschool",
         "Reporting period",
-        "Source report",
+        "Source",
       ],
       ...selectedRows.map((r) => [
         r.school,
@@ -324,7 +322,7 @@ window.EnrollmentUpdates = (() => {
         r.submission ? number(r.submission.k12) : "Not available",
         r.submission ? number(r.submission.preschool) : "Not available",
         r.submission ? period(r.submission) : "Not available",
-        r.submission?.source_file ?? "Not available",
+        r.submission?.source ?? "Not available",
       ]),
     ];
     download(
@@ -347,7 +345,7 @@ window.EnrollmentUpdates = (() => {
   return {
     load: () =>
       loading ??
-      (loading = fetch("enrollment-updates.json")
+      (loading = fetch("enrollment-updates.json?v=public-clean-1")
         .then((r) => {
           if (!r.ok) throw Error("Could not load enrollment updates");
           return r.json();

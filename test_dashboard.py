@@ -123,7 +123,7 @@ def run():
             assert js("document.querySelectorAll('#canvas-home .portal-glance article').length")==3
             assert js("document.querySelectorAll('#canvas-home canvas,#canvas-home table').length")==0
             assert '3,953' in js("document.getElementById('canvas-home').innerText")
-            assert not any('explorer-' in r or 'canvas-' in r for r in requested if r.endswith('.json'))
+            assert not any('explorer-' in r or 'canvas-' in r for r in requested if r.split('?')[0].endswith('.json'))
             for group,target in [('enrollment-schools','enrollment-updates'),('student-demographics','students'),('academic-outcomes','learning'),('community-impact','sponsorships')]:
                 route_to('home');click('#canvas-home [data-portal-dashboard='+group+']');assert js('active')==target
                 if group=='community-impact':assert not js("document.querySelector('[data-support-view=engagement]').hidden")
@@ -197,6 +197,14 @@ def run():
                 if topic not in ["home", "dashboards"]: assert js("document.querySelectorAll('#canvas-'+active+' .four-level-key .level').length")>=4
                 if topic not in ['home','dashboards','baseline-overview']:
                     assert js("getComputedStyle(document.querySelector('#canvas-'+active+' .canvas-title h2')).color")=='rgb(255, 255, 255)'
+                assert js("document.querySelectorAll('body > header').length")==1
+                assert js("document.querySelectorAll('body > footer').length")==1
+                assert js("document.querySelectorAll('img[src*=branding]').length")==1
+                assert js("document.querySelectorAll('[data-canvas-export]').length")==1
+                assert js("document.querySelectorAll('[data-canvas-print]').length")==1
+                assert js("document.getElementById('printReport').dataset.canvasPrint")==topic
+                assert js("document.getElementById('exportCurrent').dataset.canvasExport")==topic
+                assert js("document.querySelectorAll('.back-top,.footer-logo').length")==0
                 visible=js("document.getElementById('canvas-'+active).innerText")
                 unknown={n for n in re.findall(r'\d[\d,]*(?:\.\d+)?',visible) if Decimal(n.replace(',','')) not in source_numbers}
                 assert not unknown,(topic,'numbers without source or fixed definition',unknown)
@@ -421,16 +429,21 @@ def run():
             js("window.testBlob=null;window.oldURL=URL.createObjectURL;window.oldClick=HTMLAnchorElement.prototype.click;URL.createObjectURL=b=>{window.testBlob=b;return 'blob:test'};HTMLAnchorElement.prototype.click=function(){}")
             click('#reading [data-panel-csv]');assert 'Reading' in js('window.testBlob.text()')
             js('window.testBlob=null');click('#reading [data-panel-png]');until("window.testBlob?.type==='image/png'");assert js('window.testBlob.size')>10000
-            js('window.testBlob=null');click('#canvas-learning [data-canvas-export]');until("window.testBlob?.type==='image/png'");assert js('window.testBlob.size')>30000
+            js('window.testBlob=null');click('#exportCurrent');until("window.testBlob?.type==='image/png'");assert js('window.testBlob.size')>30000
             (shots/'learning-export.png').write_bytes(base64.b64decode(js("new Promise(resolve=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result.split(',')[1]);reader.readAsDataURL(window.testBlob)})")))
             route_to('sponsorships')
             click('[data-support-view-tab=engagement]')
             assert not js("document.querySelector('[data-support-view=engagement]').hidden")
             js('window.testBlob=null');click('#engagement-categories [data-support-png]');until("window.testBlob?.type==='image/png'");assert js('window.testBlob.size')>10000
             js('window.testBlob=null');SupportCSV=js("Support.exportCsv('support-details');true")
-            assert 'Requested amount' in js('window.testBlob.text()') and 'General sheet' in js('window.testBlob.text()')
+            assert 'Requested amount' in js('window.testBlob.text()') and 'General sheet' not in js('window.testBlob.text()')
             assert 'Funding Source' not in js('window.testBlob.text()')
             js('URL.createObjectURL=window.oldURL;HTMLAnchorElement.prototype.click=window.oldClick')
+            # Current-view printing is distinct from the optional all-dashboard action.
+            route_to('enrollment-updates')
+            js("window.originalPrint=window.print;window.print=()=>{window.printedTarget=document.body.dataset.printCanvas}")
+            click('#printReport');assert js('window.printedTarget')=='enrollment-updates'
+            js('window.print=window.originalPrint;delete document.body.dataset.printCanvas')
             # Each configured Explorer filter appears in its applicable report.
             found=set()
             for report in ['history','groups','map','grades','growth','directory']:
@@ -515,7 +528,7 @@ def run():
             assert js("document.querySelectorAll('#canvas-enrollment-updates table').length")==0
             navigate('explorer.html#explore/map');assert js('active')=='explore'
             assert not errors,errors
-            result={'passed':True,'widths':[320,375,390,768,1024,1440,1920],'presentation':[1920,1080],'checks':['configured dashboards including enrollment updates','metric dialogs: Escape, backdrop, focus trap and restoration', 'logo loading and lossless asset packaging', '14-row academic charts and four-category legends', 'searchable sortable table alternatives', 'support sub-tabs and keyboard/history','readable KPI rows and larger charts','reviewed partial enrollment, missing submissions and CSV','sponsorship provenance and filters','engagement ranges, plans and CSV','SLU homepage, four dashboard cards, grouped navigation and legacy scorecard','config filter/panel parity','MAP coverage labels','student group and course choices','source suppression','shared URL filters','school search and legacy routes','geometry and chart containment','dropdowns and anchors','CSV/PNG exports','one-dashboard presentation','landscape PDFs; separate scholarship and support sections','embed height','self-hosted fallback']}
+            result={'passed':True,'widths':[320,375,390,768,1024,1440,1920],'presentation':[1920,1080],'checks':['configured dashboards including enrollment updates','metric dialogs: Escape, backdrop, focus trap and restoration', 'logo loading and lossless asset packaging', '14-row academic charts and four-category legends', 'searchable sortable table alternatives', 'support sub-tabs and keyboard/history','readable KPI rows and larger charts','reviewed partial enrollment, missing submissions and CSV','public sponsorship data and filters', 'one header/footer and one whole-view print/export action', 'clean public JSON and PDF views','engagement ranges, plans and CSV','SLU homepage, four dashboard cards, grouped navigation and legacy scorecard','config filter/panel parity','MAP coverage labels','student group and course choices','source suppression','shared URL filters','school search and legacy routes','geometry and chart containment','dropdowns and anchors','CSV/PNG exports','one-dashboard presentation','landscape PDFs; separate scholarship and support sections','embed height','self-hosted fallback']}
             (shots/'results.json').write_text(json.dumps(result,indent=2));print(json.dumps(result,indent=2))
         finally:
             if connection:connection.close()

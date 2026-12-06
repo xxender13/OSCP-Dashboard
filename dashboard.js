@@ -26,7 +26,9 @@ window.Dashboard = (() => {
   const titleBar = (id) =>
     `<div class="canvas-title"><div><h2>${esc(definition(id).title ?? definition(id).nav_label)}</h2><p>${esc(definition(id).question)}</p></div></div>`;
   const actions = (id) =>
-    `<div class="dashboard-actions" data-export-ignore>${["students", "learning", "growth"].includes(id) ? `<button data-sort-value="${id}" aria-pressed="${Analytics.state[id]?.sort === "value"}">Sort by value</button>` : ""}<button data-canvas-export="${id}">Export this view</button><button data-canvas-print="${id}">Print / PDF</button><span class="export-status" role="status"></span></div>`;
+    ["students", "learning", "growth"].includes(id)
+      ? `<div class="dashboard-actions" data-export-ignore><button data-sort-value="${id}" aria-pressed="${Analytics.state[id]?.sort === "value"}">Sort by value</button></div>`
+      : "";
   function coverage(
     subject,
     s = { level: "schools", school: "all", group: "Total" },
@@ -392,6 +394,11 @@ window.Dashboard = (() => {
           "beforeend",
           "<dt>DESE</dt><dd>Missouri Department of Elementary and Secondary Education.</dd><dt>APR</dt><dd>Annual Performance Report.</dd><dt>FRL</dt><dd>Free or reduced-price lunch eligibility.</dd><dt>EL</dt><dd>English learners.</dd><dt>PK</dt><dd>Preschool.</dd><dt>Participation instances</dt><dd>Provisional reported activity participation, potentially counting the same person more than once. Separate from enrollment.</dd><dt>Unique students served</dt><dd>Unduplicated individuals; not available for community activities.</dd>",
         );
+    }
+    if (topic === "about") {
+      host
+        .querySelectorAll(".caption,.details-link,.definitions-band")
+        .forEach((n) => n.remove());
     }
     decorateCards(host);
     observeFrame(host.querySelector("[data-canvas]"));

@@ -877,12 +877,91 @@ a.home-kpi::after {
 }
 
 /* The authorized blue OSCP artwork stays unmodified on white clear space. */
-.portal-brand img,.footer-logo,.footer-logo:hover,.about-official-logo { background: #fff; }
-.hero-official-logo { background: #fff; border-radius: 10px; }
+.portal-brand img,
+.footer-logo,
+.footer-logo:hover,
+.about-official-logo {
+  background: #fff;
+}
+.hero-official-logo {
+  background: #fff;
+  border-radius: 10px;
+}
 
 /* Blue artwork on the plain navbar; white artwork on the existing blue hero. */
-header, .portal-brand, .portal-brand:hover { background: #fff; }
-.portal-brand img, .hero-official-logo { background: transparent; border-radius: 0; }
-.portal-primary-nav, .portal-primary-nav a, .portal-primary-nav [aria-current] { background: transparent; }
-#portal-groupbar, #portal-viewbar { background: #fff; }
-#portal-groupbar [aria-current] { background: transparent; color: #003da5; box-shadow: inset 0 -3px #003da5; }
+header,
+.portal-brand,
+.portal-brand:hover {
+  background: #fff;
+}
+.portal-brand img,
+.hero-official-logo {
+  background: transparent;
+  border-radius: 0;
+}
+.portal-primary-nav,
+.portal-primary-nav a,
+.portal-primary-nav [aria-current] {
+  background: transparent;
+}
+#portal-groupbar,
+#portal-viewbar {
+  background: #fff;
+}
+#portal-groupbar [aria-current] {
+  background: transparent;
+  color: #003da5;
+  box-shadow: inset 0 -3px #003da5;
+}
+
+/* Public views keep one institutional mark and one set of whole-view actions. */
+.portal-hero h2,
+.portal-hero .portal-eyebrow {
+  padding-right: 0;
+}
+footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding-bottom: 28px;
+}
+.site-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.site-actions button,
+.report-options summary {
+  font-size: 13px;
+}
+.report-options summary {
+  cursor: pointer;
+  color: #003da5;
+  padding: 10px;
+}
+.report-options {
+  position: relative;
+}
+.report-options > button {
+  position: absolute;
+  right: 0;
+  bottom: 100%;
+  background: white;
+  z-index: 60;
+  white-space: nowrap;
+  box-shadow: 0 4px 16px #112d5322;
+}
+@media (max-width: 599px) {
+  footer {
+    align-items: flex-start;
+  }
+  .site-actions {
+    width: 100%;
+  }
+  .site-actions > button {
+    flex: 1 1 125px;
+  }
+}

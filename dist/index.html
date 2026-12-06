@@ -12,18 +12,18 @@
     <link href="styles.css" rel="stylesheet" />
     <link href="canvas.css" rel="stylesheet" />
     <script defer="" src="vendor/chart.umd.min.js"></script>
-    <script defer="" src="portal.js?v=oscp-white-1"></script>
-    <script defer="" src="analytics.js"></script>
-    <script defer="True" src="dashboard.js"></script>
-    <script defer="" src="support.js"></script>
-    <script defer="" src="enrollment-updates.js"></script>
-    <script defer="" src="app.js"></script>
-    <script defer src="premium.js"></script>
+    <script defer="" src="portal.js?v=public-clean-1"></script>
+    <script defer="" src="analytics.js?v=public-clean-1"></script>
+    <script defer="True" src="dashboard.js?v=public-clean-1"></script>
+    <script defer="" src="support.js?v=public-clean-1"></script>
+    <script defer="" src="enrollment-updates.js?v=public-clean-1"></script>
+    <script defer="" src="app.js?v=public-clean-1"></script>
+    <script defer src="premium.js?v=public-clean-1"></script>
     <link href="dashboard.css" rel="stylesheet" />
     <link rel="stylesheet" href="support.css" />
     <link rel="stylesheet" href="enrollment-updates.css" />
     <link rel="stylesheet" href="portal.css" />
-    <link rel="stylesheet" href="premium.css?v=oscp-white-1" />
+    <link rel="stylesheet" href="premium.css?v=public-clean-1" />
     <meta
       property="og:title"
       content="SLU School &amp; Community Impact Portal"
@@ -34,7 +34,7 @@
     />
     <meta
       property="og:image"
-      content="https://xxender13.github.io/OSCP-Dashboard/branding/social-preview.png?v=oscp-white-1"
+      content="https://xxender13.github.io/OSCP-Dashboard/branding/social-preview.png?v=public-clean-1"
     />
     <meta
       property="og:url"
@@ -112,23 +112,20 @@
       <div id="loadStatus" role="status">Loading dashboard</div>
       <div hidden="" id="dashboard"></div>
     </main>
-    <footer>
-      <a class="footer-logo" href="#home"
-        ><img
-          src="branding/slu-soe-primary-blue.svg"
-          alt="Saint Louis University, Office of School and Community Partnerships"
-          width="360"
-          height="252"
-          loading="lazy"
-      /></a>
-      Saint Louis University · Office of Sponsored Charter Partnerships
-      <button id="printReport">Print / Save as PDF</button>
-      <button id="presentationButton">Presentation view</button
-      ><button data-canvas-export="home" id="exportCurrent">
-        Export this view
-      </button>
+    <footer aria-label="Dashboard actions">
+      <span>Saint Louis University &middot; OSCP</span>
+      <div class="site-actions">
+        <button id="printReport" data-canvas-print="home">Print / PDF</button
+        ><button data-canvas-export="home" id="exportCurrent">
+          Export this view</button
+        ><button id="presentationButton">Presentation view</button>
+        <details class="report-options">
+          <summary>More options</summary>
+          <button id="printAllReport">Print all dashboards</button>
+        </details>
+        <span id="global-export-status" role="status"></span>
+      </div>
     </footer>
-    <a class="back-top" href="#start">↑ Back to top</a>
     <div hidden="" id="slideControls">
       <button id="previousSlide">Previous</button
       ><span aria-live="polite" id="slideCounter"></span
