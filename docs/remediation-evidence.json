@@ -50,12 +50,33 @@
   "original_data_packets_numeric_fields_unchanged": 9,
   "source_grade_slices": 2082,
   "complete_four_level_populations": 403,
-  "live_deployment": "PENDING",
+  "live_deployment": "PASS",
   "historical_exclusion_followup": {
     "numerator_and_denominator_statuses": "PASS",
     "empty_chart_policy_explanation": "PASS",
     "status_card_text_wrapping": "PASS",
     "browser_regression": "remediation_browser_checks.py: check_remediation",
     "inspected_capture": "remediation-screenshots/repaired-policy-status.png"
+  },
+  "code_commit": "1a7abeb318606a7be69e1206c2602200c61a3dbf",
+  "pages_run": "48703077767",
+  "live_files_matched": 33,
+  "live_checks": {
+    "passed": true,
+    "code_commit": "1a7abeb318606a7be69e1206c2602200c61a3dbf",
+    "widths": [
+      1440,
+      375
+    ],
+    "five_repaired_scenarios": "PASS",
+    "four_dashboard_entry_points": "PASS",
+    "funding_and_enrollment": "PASS",
+    "runtime_errors": 0
+  },
+  "requirements": {
+    "PASS": 81,
+    "FAIL": 0,
+    "PARTIAL": 0,
+    "UNVERIFIED": 4
   }
 }

@@ -4,13 +4,13 @@ December 10, 2026 (America/Chicago). Baseline: `a8e2ff8`. This release corrects 
 
 | Status | Before | Current |
 |---|---:|---:|
-| PASS | 74 | 80 |
+| PASS | 74 | 81 |
 | FAIL | 5 | 0 |
-| PARTIAL | 3 | 1 |
+| PARTIAL | 3 | 0 |
 | UNVERIFIED | 3 | 4 |
 | Total | 85 | 85 |
 
-**Local corrections are validated. Deployment acceptance remains pending (V06) until the authorized code push and live checks; it is not prematurely counted PASS.**
+Deployment and live scenario checks are complete; details follow below.
 
 ## Five failures: root cause, correction and evidence
 
@@ -111,7 +111,7 @@ Unchanged PASS rows retain their source/test traceability from the baseline and 
 | V03 | All supplied JavaScript checks and functional browser tests run | PASS | [analytics.js:1675](../analytics.js#L1675) — `render` | [test_dashboard.py:28](../test_dashboard.py#L28) — `run` | All 14 source/deployed JavaScript files pass node --check; functional JavaScript is checked by the complete Chrome suite. |
 | V04 | Original 11 source Excel workbooks unchanged | PASS | [scripts/audit_excel_sources.py:132](../scripts/audit_excel_sources.py#L132) — `run` | [test_data.py:83](../test_data.py#L83) — `test_reorganization_preserves_dashboard_values` | Byte-manifest verification passes; no workbook saved or rewritten during audit. |
 | V05 | Verified baseline source values/calculations remain unchanged | PASS | [build.py:84](../build.py#L84) — `build` | [test_ui.py:20](../test_ui.py#L20) — `test_verified_payload_is_unchanged` | Original numerical baseline hash passes; source-backed demographic, MAP, APR, scholarship and enrollment regressions pass. |
-| V06 | Live Pages deployment equals latest local and remote main commit | PARTIAL | dist/; GitHub Pages workflow; live verification manifest | Pending live checks after code push | Validated locally; new release deployment/file equality is pending the authorized push. Baseline a8e2ff8 equality is not reused as proof of the new release. |
+| V06 | Live Pages deployment equals latest local and remote main commit | PASS | dist/; GitHub Pages workflow; live verification manifest | qa/remediation/live-five.json and live-manifest.json | All public files and five repaired scenarios are verified live against the release commit. |
 | V07 | Prior audit remained read-only; authorized remediation preserves unrelated work and publishes validated changes | PASS | qa/remediation/internal-before.json; Git diff; source-integrity scripts | Final diff/workbook checks and byte-for-byte restoration; ordinary main push only | The prior read-only verification is preserved locally. This subsequent implementation is explicitly authorized; unrelated internal data is backed up/restored, source workbooks are unchanged and only scoped corrections are staged. |
 
 ## Four remaining UNVERIFIED requirements — exact evidence needed
@@ -159,4 +159,4 @@ No direct downloadable report URL was invented. Historical provenance describing
 
 The pre-existing internal dataset was backed up before builds and is restored byte-for-byte after validation. Original sources and branding artwork are untouched. The previous uncommitted verification report is preserved locally before this authorized update. Only scoped application/data-package/test/documentation corrections are committed. Main is pushed normally, never force-pushed.
 
-New-code deployment remains pending; V06 is PARTIAL until the live checks are performed.
+Code deployment: **1a7abeb318606a7be69e1206c2602200c61a3dbf**. GitHub Pages succeeded; five repaired scenarios retested live, and all 33 public files match the release commit. Any final documentation-only commit contains identical public files. Live URL: https://xxender13.github.io/OSCP-Dashboard/.
