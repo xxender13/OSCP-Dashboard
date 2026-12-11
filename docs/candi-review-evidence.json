@@ -78,7 +78,7 @@
       "intended_content": true
     }
   ],
-  "deployment": "PENDING",
+  "deployment": "PASS",
   "public_files": 34,
   "files_modified": [
     "README.md",
@@ -167,6 +167,17 @@
     "docs/candi-review-screenshots/before/schools-375.png",
     "docs/candi-review-screenshots/before/sponsorships-1440.png",
     "docs/candi-review-screenshots/before/sponsorships-375.png",
+    "docs/candi-review-screenshots/live/candi-about-1440.png",
+    "docs/candi-review-screenshots/live/candi-about-375.png",
+    "docs/candi-review-screenshots/live/candi-baseline-overview-1440.png",
+    "docs/candi-review-screenshots/live/candi-baseline-overview-375.png",
+    "docs/candi-review-screenshots/live/candi-home-1440.png",
+    "docs/candi-review-screenshots/live/candi-home-375.png",
+    "docs/candi-review-screenshots/live/candi-home-dark-preference.png",
+    "docs/candi-review-screenshots/live/candi-schools-1440.png",
+    "docs/candi-review-screenshots/live/candi-schools-375.png",
+    "docs/candi-review-screenshots/live/community-1440.png",
+    "docs/candi-review-screenshots/live/community-375.png",
     "docs/candi-ui-wording-review.md",
     "enrollment-updates.js",
     "enrollment-updates.json",
@@ -198,5 +209,30 @@
     "Separate original Candi screenshot annotations unavailable; supplied textual corrections implemented",
     "Armour IMS/IHS source-reported ZIP discrepancy preserved by building ID; all 14 ZIPs supported by directory sources",
     "Earlier missing-source questions remain documented in the previous final verification report"
-  ]
+  ],
+  "code_commit": "e9d0d0c9a371c82a5c3455abef324d9e9cb03c3e",
+  "github_pages_run": "48707917132",
+  "live_checks": {
+    "passed": true,
+    "code_commit": "e9d0d0c9a371c82a5c3455abef324d9e9cb03c3e",
+    "public_files": 34,
+    "six_widths": [
+      320,
+      375,
+      768,
+      1024,
+      1440,
+      1920
+    ],
+    "live_pages": [
+      "home",
+      "schools",
+      "baseline-overview",
+      "about",
+      "community sponsorships",
+      "enrollment updates"
+    ],
+    "runtime_errors": 0
+  },
+  "deployed_files_verified": 34
 }

@@ -75,6 +75,6 @@ Before screenshots: [candi-review-screenshots/before](candi-review-screenshots/b
 
 The unrelated pre-existing internal dataset was restored byte-for-byte and excluded from commits. Original workbooks and approved SVGs remain untouched. Source and generated presentation packets change together; neither older reporting periods nor verified calculations are overwritten.
 
-Local validation passed. GitHub Pages release verification is pending the authorized code push; deployment is not yet claimed complete.
+GitHub Pages deployment succeeded for code commit `e9d0d0c9a371c82a5c3455abef324d9e9cb03c3e`. Live desktop/mobile homepage, school profiles/directory, baseline, About and community funding checks passed. All 34 deployed files match that code commit. A final evidence-only commit has identical public files. Live: https://xxender13.github.io/OSCP-Dashboard/.
 
 Remaining source limitations: separate Candi screenshot originals are needed to verify any additional red highlights; the source-reported Armour ZIP discrepancy is disclosed above. Earlier exact historical sponsorship dates, individual added sponsorship amount reconciliation, absent older enrollment originals and Mary Ongoing Programs wording remain documented in the prior final verification report. This presentation release does not fabricate resolutions to those source questions.
