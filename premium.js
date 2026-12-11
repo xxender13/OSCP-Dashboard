@@ -38,7 +38,7 @@ window.Premium = (() => {
     const value =
       card.querySelector("strong")?.textContent.trim() ?? "Not available";
     const explanation = record
-      ? `${record.beneficiary_count_approximate ? "Approximately " : ""}${record.beneficiary_count} ${record.beneficiary_type}. ${record.support_status}.`
+      ? `${record.beneficiary_count_approximate ? "Approximately " : ""}${record.beneficiary_count} ${record.beneficiary_type}; ${record.support_status.replace(/^iSCORE: /, "").replace(/^Committed/, "committed").replace(/^Reported/, "reported")}`
       : (card.querySelector("small")?.textContent ??
         card.querySelector("p")?.textContent ??
         [...card.children].filter((n) => n.tagName === "SPAN")[1]

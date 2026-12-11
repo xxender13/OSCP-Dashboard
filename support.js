@@ -160,7 +160,7 @@ window.Support = (() => {
       `${r.amount_approximate ? "~" : ""}${money(r.amount)}`;
     const beneficiaries = (r) =>
       `${r.beneficiary_count_approximate ? "Approximately " : ""}${number(r.beneficiary_count)} ${r.beneficiary_type}`;
-    return `<section id="${sectionId}" class="support-section ${community ? "community-summary-section" : "scholarship-section"}" aria-labelledby="${headingId}"><h3 id="${headingId}" tabindex="-1">${heading}</h3><p>Reported figures describe commitments and support, not confirmed disbursements. The reporting periods differ; these amounts are not combined.</p><div class="scholarship-cards">${rows.map((r) => `<article class="scholarship-card" id="${esc(r.id)}"><h4>${esc(r.title)}</h4><strong aria-label="${esc((r.amount_approximate ? "Approximately " : "") + money(r.amount))}">${esc(amount(r))}</strong><p class="scholarship-beneficiaries">${esc(beneficiaries(r))}</p><p>${esc(r.support_status)}</p>${meta(r.reporting_period)}<details><summary>Source and reporting notes</summary><p>${esc(r.source)}. ${esc(r.interpretation)}</p></details></article>`).join("")}</div><article class="funding-overview" id="${community ? "community-funding-overview" : "funding-overview"}"><h4>Funding overview</h4><p>Reported amounts and estimates with their own reporting periods; no combined annual or paid total.</p>${table(
+    return `<section id="${sectionId}" class="support-section ${community ? "community-summary-section" : "scholarship-section"}" aria-labelledby="${headingId}"><h3 id="${headingId}" tabindex="-1">${heading}</h3><p>Reported figures describe commitments and support, not confirmed disbursements. The reporting periods differ; these amounts are not combined.</p><div class="scholarship-cards">${rows.map((r) => `<article class="scholarship-card" id="${esc(r.id)}"><h4>${esc(r.title)}</h4><strong aria-label="${esc((r.amount_approximate ? "Approximately " : "") + money(r.amount))}">${esc(amount(r))}</strong><p class="scholarship-beneficiaries">${esc(beneficiaries(r))}</p><p>${esc(r.support_status)}</p>${meta(r.reporting_period)}<details><summary>Source and reporting notes</summary><p>${esc(r.source)}; ${esc(r.interpretation.charAt(0).toLowerCase() + r.interpretation.slice(1))}</p></details></article>`).join("")}</div><article class="funding-overview" id="${community ? "community-funding-overview" : "funding-overview"}"><h4>Funding overview</h4><p>Reported amounts and estimates with their own reporting periods; no combined annual or paid total.</p>${table(
       [
         "Funding type",
         "Amount / estimate",
@@ -327,7 +327,7 @@ window.Support = (() => {
         status.map((v) => s.filter((r) => r.status === v).length),
         "Unknown is a missing decision, not approval.",
         "Fiscal year not available",
-      )}</div>${panel("support-details", "Sponsorship entry details", `<p class="scroll-hint">Scroll sideways to view all request details.</p><details open class="support-data-table"><summary>Searchable sponsorship entries (${s.length})</summary>${sTable}</details>`, "Fiscal years are unavailable for these requests.", "Fiscal year not available", "support-detail-panel")}</section><section class="support-section" aria-labelledby="engagement-heading"><h3 id="engagement-heading" tabindex="-1">Community Engagement &amp; Student Participation</h3><p>Provisional staff-reported figures, not independently verified attendance. Participation instances can count a student more than once; unique students served are unavailable. Never add these figures to the separate ${number(data.kpi_metrics.students.value)} enrolled students.</p><div class="kpi-strip">${tile("engagement-activities", "Activities", number(e.length), `${numeric} have numeric counts, including plans and programs.`, "2026")}${tile("engagement-numeric", "Reported activities with numeric counts", number(e.filter((r) => r.status === "Reported" && r.participants_min != null).length), "Includes estimates, general attendees and programs; excludes plans.", "2026")}${tile("engagement-instances", "Reported event participation instances", eligible.length ? number(instances) : "Not available", `${eligible.length} exact-count student activities; excludes estimates, general attendees, programs and plans.`, "2026")}${tile("engagement-planned", "Planned activities", number(e.filter((r) => r.status === "Planned").length), "Dates passing does not confirm attendance.", "2026")}${tile("engagement-programs", "Ongoing programs", number(e.filter((r) => r.participation_type === "program_enrollment").length), "Program enrollment is separate from event attendance.", "2026")}</div><div class="support-grid">${panel("engagement-timeline", "2026 engagement timeline", timeline, "Reported and planned activities stay distinct. Undated activities appear last; dates do not verify occurrence.")}${graph(
+      )}</div>${panel("support-details", "Sponsorship entry details", `<p class="scroll-hint">Scroll sideways to view all request details.</p><details open class="support-data-table"><summary>Searchable sponsorship entries (${s.length})</summary>${sTable}</details>`, "Fiscal years are unavailable for these requests.", "Fiscal year not available", "support-detail-panel")}</section><section class="support-section" aria-labelledby="engagement-heading"><h3 id="engagement-heading" tabindex="-1">Community Engagement &amp; Student Participation</h3><p>Provisional staff-reported figures, not independently verified attendance. Participation instances can count a student more than once; unique students served are unavailable. Never add these figures to the separate ${number(data.kpi_metrics.students.value)} enrolled students.</p><div class="kpi-strip">${tile("engagement-activities", "Activities", number(e.length), `${numeric} have numeric counts, including plans and programs.`, "2026")}${tile("engagement-numeric", "Reported activities with numeric counts", number(e.filter((r) => r.status === "Reported" && r.participants_min != null).length), "Includes estimates, general attendees and programs; excludes plans", "2026")}${tile("engagement-instances", "Reported event participation instances", eligible.length ? number(instances) : "Not available", `${eligible.length} exact-count student activities; excludes estimates, general attendees, programs and plans`, "2026")}${tile("engagement-planned", "Planned activities", number(e.filter((r) => r.status === "Planned").length), "Dates passing does not confirm attendance.", "2026")}${tile("engagement-programs", "Ongoing programs", number(e.filter((r) => r.participation_type === "program_enrollment").length), "Program enrollment is separate from event attendance.", "2026")}</div><div class="support-grid">${panel("engagement-timeline", "2026 engagement timeline", timeline, "Reported and planned activities stay distinct. Undated activities appear last; dates do not verify occurrence.")}${graph(
         "engagement-participation",
         "Participation by activity",
         numericEvents.map((r) => r.activity),
@@ -336,7 +336,7 @@ window.Support = (() => {
             ? r.participants_min
             : [r.participants_min, r.participants_max],
         ),
-        "Ranges retain both endpoints. Blue: student events; teal: estimates; grey: attendees; purple: programs; gold: planned. Use Activity size for smaller events.",
+        `Ranges retain both endpoints. Colors identify the count types currently shown: ${[...new Set(numericEvents.map((r) => r.participation_type))].map((t) => ({student_event:"Blue",estimated_event:"Teal",general_attendees:"Gray",program_enrollment:"Purple",planned:"Gold"})[t] + ": " + types[t]).join("; ")}. Program enrollment and plans stay separate from reported event participation. Use Activity size for smaller events.`,
         "2026",
       )}${graph(
         "engagement-categories",
@@ -393,7 +393,7 @@ window.Support = (() => {
     const requestLink = document.createElement("p");
     requestLink.className = "portal-request-link";
     requestLink.innerHTML =
-      '<button type="button" id="support-tab-requests" data-support-view-tab="requests" aria-controls="support-view-requests">Individual sponsorship requests</button><span>Separate source; not reconciled to the annual summary.</span>';
+      '<button type="button" id="support-tab-requests" data-support-view-tab="requests" aria-controls="support-view-requests">Individual sponsorship requests</button><span>Separate source; not reconciled to the annual summary</span>';
     tabs.after(requestLink);
     views.forEach(([id, label, el]) => {
       const wrapper = document.createElement("div");
@@ -697,7 +697,7 @@ window.Support = (() => {
   return {
     load: () =>
       loading ??
-      (loading = fetch("support-data.json?v=public-clean-1")
+      (loading = fetch("support-data.json?v=stakeholder-20261210")
         .then((r) => {
           if (!r.ok) throw Error("Could not load support data");
           return r.json();

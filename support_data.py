@@ -116,10 +116,24 @@ def package_support(events, root=ROOT):
     interpretation = {
         'tuition-scholarships': 'Committed tuition support; confirmed payments are not available.',
         'iscore-support': 'Annual program costs; a specific fiscal year and confirmed payments are not available.',
-        'community-sponsorship-summary': 'Approximate annual support. Individual request records are separate and have not been reconciled to this estimate.'}
+        'community-sponsorship-summary': 'Approximate annual support; individual request records are separate and have not been reconciled to this estimate.'}
+    for row in packet['engagement']['rows']:
+        if isinstance(row.get('notes'), str):
+            row['notes'] = row['notes'].rstrip('.')
+        if row.get('id') == 'E-011':
+            row['notes'] = 'Students in the program as of September; April event attendance is not confirmed; date is the note reference date.'
+        if row.get('id') == 'E-021':
+            row['notes'] = 'Expected students; three SLU student facilitators are excluded. Attendance is unconfirmed.'
+        for key, value in row.items():
+            if isinstance(value, str) and 'Specific location not provided' in value:
+                row[key] = value.replace('Specific location not provided', 'specific location not provided')
     for row in packet['sponsorships']['rows']:
         row['source'] = 'OSCP sponsorship records'
     for row in packet['scholarships']:
+        row['title'] = {'tuition-scholarships': 'SLU SOE Tuition Scholarships', 'iscore-support': 'Outreach Program Scholarships'}.get(row['id'], row['title'])
+        row['funding_type'] = row['title']
+        if row['id'] == 'iscore-support':
+            row['support_status'] = 'iSCORE: reported student support and annual program costs'
         row['interpretation'] = interpretation[row['id']]
         row['source'] = 'OSCP program summary'
     encoded = json.dumps(packet, ensure_ascii=False, separators=(',', ':'))

@@ -945,6 +945,20 @@ footer {
 .report-options {
   position: relative;
 }
+#canvas-learning .advanced-analysis {
+  grid-column: 1 / -1;
+}
+.history-period select {
+  min-width: 0;
+}
+@media (max-width: 599px) {
+  #canvas-learning .filter-field:has(select[name="grade"]),
+  #canvas-learning .filter-field:has(select[name="group"]),
+  #canvas-students .history-period,
+  #canvas-students .filter-field:has(select[name="scale"]) {
+    grid-column: 1 / -1;
+  }
+}
 .report-options > button {
   position: absolute;
   right: 0;

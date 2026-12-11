@@ -300,10 +300,29 @@
 
 .support-plot {
   overflow: auto;
+  max-height: 520px;
+  flex: 0 1 520px;
+  overscroll-behavior: contain;
 }
 .support-chart-surface {
   position: relative;
   min-width: 0;
+  flex: none;
+}
+@media screen {
+  body:not(.present) #canvas-sponsorships .support-panel {
+    height: auto;
+    min-height: 0;
+    align-self: start;
+  }
+  body:not(.present) #canvas-sponsorships .support-plot {
+    flex: none;
+    max-height: 420px;
+  }
+  body:not(.present) #canvas-sponsorships .support-timeline {
+    flex: none;
+    max-height: 420px;
+  }
 }
 @media print {
   .support-plot {

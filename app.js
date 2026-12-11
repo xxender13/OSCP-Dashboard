@@ -308,7 +308,7 @@ function schools() {
       card(
         "directory",
         "School buildings directory, June 2026",
-        '<p>14 school buildings at 12 street addresses.</p><form id="directoryFilters"><label>Search school buildings<input name="query" type="search"></label><label>City<select name="city"><option value="all">All cities</option><option>Kansas City</option><option>St. Louis</option></select></label><button type="reset">Reset filters</button></form><div id="directoryTable">' +
+        '<p>14 school buildings at 12 street addresses</p><form id="directoryFilters"><label>Search school buildings<input name="query" type="search"></label><label>City<select name="city"><option value="all">All cities</option><option>Kansas City</option><option>St. Louis</option></select></label><button type="reset">Reset filters</button></form><div id="directoryTable">' +
           table(
             ["School", "School building", "Grades", "Address"],
             directoryRows(),
@@ -641,12 +641,12 @@ function about() {
     card(
       "glossary",
       "What each measure means",
-      "<dl><dt>School</dt><dd>One of six sponsored charter schools.</dd><dt>School building</dt><dd>One of 14 separately reported school buildings. Street addresses can be shared.</dd><dt>Enrollment</dt><dd>K–12 means kindergarten through grade 12. Preschool is shown separately.</dd><dt>MAP</dt><dd>Missouri Assessment Program. Proficiency combines Proficient and Advanced results.</dd><dt>Lunch eligibility</dt><dd>Eligibility for free or reduced-price lunch, using January membership.</dd><dt>English learners</dt><dd>Students identified as English learners in the reported population.</dd><dt>IEP</dt><dd>Individualized Education Program; the percentage follows the source’s incidence definition.</dd><dt>Growth Target</dt><dd>The Missouri designation for full growth points among eligible school buildings.</dd></dl>",
+      "<dl><dt>School</dt><dd>One of six sponsored charter schools</dd><dt>School building</dt><dd>One of 14 separately reported school buildings; street addresses can be shared.</dd><dt>Enrollment</dt><dd>K–12 means kindergarten through grade 12; preschool is shown separately.</dd><dt>MAP</dt><dd>Missouri Assessment Program; proficiency combines Proficient and Advanced results.</dd><dt>Lunch eligibility</dt><dd>Eligibility for free or reduced-price lunch, using January membership</dd><dt>English learners</dt><dd>Students identified as English learners in the reported population</dd><dt>IEP</dt><dd>Individualized Education Program; the percentage follows the source’s incidence definition.</dd><dt>DESE</dt><dd>Missouri Department of Elementary and Secondary Education</dd><dt>APR</dt><dd>Annual Performance Report</dd><dt>FRL</dt><dd>Free or reduced-price lunch eligibility</dd><dt>EL</dt><dd>English learners</dd><dt>PK</dt><dd>Preschool</dd><dt>Participation instances</dt><dd>Provisional reported activity participation; potentially counting the same person more than once; separate from enrollment</dd><dt>Unique students served</dt><dd>Unduplicated individuals; not available for community activities</dd><dt>Growth target</dt><dd>The Missouri designation for full growth points among eligible school buildings</dd></dl>",
     ) +
       card(
         "years",
         "Data years",
-        "<p>Enrollment: 2025–26 preliminary. Student groups, MAP and growth: 2025. Missouri student-group context: 2024–25. Directory: June 30, 2026. Enrollment history: 2007–2025.</p>",
+        "<p>Enrollment: 2025–26 preliminary. Student groups, MAP and growth: 2025. Missouri student-group context: 2024–25. Directory: June 30, 2026. Enrollment history: 2007–2025</p>",
       ) +
       card(
         "sources",
@@ -769,7 +769,7 @@ function drawChart(id, rows, field, reference = null, suffix = "%") {
             label: "Reported value",
             data: shown.map((r) => r[field]),
             backgroundColor: shown.map((r) =>
-              Analytics.color(r.lea, r.building),
+              ["history", "groups"].includes(reportActive) && SponsorshipHistory.before(r) ? "#8b929b" : Analytics.color(r.lea, r.building),
             ),
             maxBarThickness: 22,
           },
@@ -1121,7 +1121,7 @@ async function loadExplorer() {
   if (!packetPromise)
     packetPromise = Promise.all(
       ["core", "demographics", "map"].map(async (n) => {
-        const r = await fetch(`explorer-${n}.json?v=public-clean-1`);
+        const r = await fetch(`explorer-${n}.json?v=stakeholder-20261210`);
         if (!r.ok) throw Error("Could not load report");
         return r.json();
       }),
@@ -1233,12 +1233,14 @@ function updateReport() {
       (r) =>
         chosen(r) &&
         r.level === (l === "Building" ? "Building" : "Network") &&
+        SponsorshipHistory.include(r, s) &&
         r.year >= Number(s.year_start) &&
         r.year <= Number(s.year_end),
     );
     headers = [
       levelName(l),
       "Year",
+      "Sponsorship period",
       metricLabels[s.metric] ?? s.metric,
       "Numerator",
       "Denominator",
@@ -1248,6 +1250,7 @@ function updateReport() {
       return [
         unitLink(r),
         r.year,
+        SponsorshipHistory.phase(r),
         missing(
           m.value,
           m.statuses?.value,
@@ -1355,7 +1358,7 @@ function updateReport() {
       (valid(reference)
         ? `<p class="state-reference">${tag("Missouri")} Reference${reportActive === "groups" ? " (" + esc(data.benchmarks[s.metric].year) + ")" : " (2025)"}: ${pct(reference)}</p>`
         : "") +
-      key,
+      key + (["history", "groups"].includes(reportActive) ? `<p>${esc(SponsorshipHistory.note)}</p>` : ""),
     l,
     yr,
     `${chartRows.length ? chartRows.filter((r) => valid(r.value)).length : rows.length} of ${rows.length} reported`,
@@ -1646,8 +1649,8 @@ function showError(e) {
 async function boot() {
   try {
     const [r, c] = await Promise.all([
-      fetch("summary.json?v=public-clean-1"),
-      fetch("config/dashboards.json?v=public-clean-1"),
+      fetch("summary.json?v=stakeholder-20261210"),
+      fetch("config/dashboards.json?v=stakeholder-20261210"),
     ]);
     if (!r.ok) throw Error("Could not load dashboard");
     data = await r.json();
@@ -1687,6 +1690,10 @@ function drawHistory(rows, metric) {
       label: r[0].name.replace(/ · \d{4}$/, ""),
       data: years.map((y) => r.find((r) => r.year === y)?.value ?? null),
       borderColor: Analytics.color(r[0].lea, r[0].building),
+      segment: {
+        borderColor: (ctx) => years[ctx.p0DataIndex] < SponsorshipHistory.start(r[0].lea) ? "#8b929b" : Analytics.color(r[0].lea, r[0].building),
+        borderDash: (ctx) => years[ctx.p0DataIndex] < SponsorshipHistory.start(r[0].lea) ? [5,4] : [],
+      },
       backgroundColor: Analytics.color(r[0].lea, r[0].building),
       borderDash: i >= 6 ? [6, 4] : [],
       pointStyle: Analytics.schoolMarker(r[0].lea),

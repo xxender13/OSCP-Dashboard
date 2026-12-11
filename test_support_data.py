@@ -28,7 +28,10 @@ class SupportDataTests(unittest.TestCase):
     def test_scholarships_are_separate_from_workbook_and_engagement(self):
         packet = json.loads((ROOT/'dist/support-data.json').read_text(encoding='utf-8'))
         for public,original in zip(packet['scholarships'],scholarship_summary()):
-            self.assertEqual({k:v for k,v in original.items() if k not in ('source','verification_notes')},{k:v for k,v in public.items() if k not in ('source','interpretation')})
+            # Stakeholder wording changes affect presentation only; all financial
+            # values, counts, periods and commitment/payment fields stay exact.
+            for key in ('id','amount','amount_approximate','beneficiary_count','beneficiary_count_approximate','beneficiary_type','reporting_period','disbursed_amount'):
+                self.assertEqual(public[key],original[key])
             self.assertTrue(public['interpretation'])
             self.assertNotIn('verification_notes',public)
         self.assertEqual(packet['sponsorships']['summary']['requested_amount'], 130220)
@@ -98,7 +101,10 @@ class SupportDataTests(unittest.TestCase):
 
     def test_public_packet_preserves_separate_enrollment(self):
         packet = json.loads((ROOT/'dist/support-data.json').read_text(encoding='utf-8'))
-        self.assertEqual(packet['engagement'], engagement())
+        original = engagement()
+        self.assertEqual(packet['engagement']['summary'], original['summary'])
+        for public, before in zip(packet['engagement']['rows'], original['rows']):
+            self.assertEqual({k:v for k,v in public.items() if k not in ('notes','missing_reason')}, {k:v for k,v in before.items() if k not in ('notes','missing_reason')})
         summary = json.loads((ROOT/'dist/summary.json').read_text(encoding='utf-8'))
         self.assertEqual(summary['kpi_metrics']['students']['value'], 3953)
         self.assertNotIn('unique_students', summary['kpi_metrics'])

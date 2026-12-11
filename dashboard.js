@@ -124,21 +124,8 @@ window.Dashboard = (() => {
         { value: "both", label: "Reading and math" },
         { value: "reading", label: "Reading (ELA)" },
         { value: "math", label: "Math" },
-      ].map((o) => ({
-        ...o,
-        disabled:
-          topic === "learning" &&
-          !availableRows(topic, s).some(
-            (r) =>
-              matchesGroup(r, s.group) &&
-              (o.value === "both" ||
-                r.subject ===
-                  (o.value === "reading"
-                    ? "Eng. Language Arts"
-                    : "Mathematics")) &&
-              valid(r.PA_PCT),
-          ),
-      }));
+        ...(topic === "learning" ? [{value:"science",label:"Science"},{value:"social-studies",label:"Social studies"}] : []),
+      ];
     if (id === "group") {
       const rows = availableRows(topic, s),
         allRows = availableRows(topic, { ...s, school: "all" }),
@@ -148,14 +135,7 @@ window.Dashboard = (() => {
       return keys.map((key) => ({
         value: key,
         label: key === "Total" ? "Total (all students)" : key.split("::")[1],
-        disabled: !rows.some(
-          (r) =>
-            groupKey(r) === key &&
-            valid(r.PA_PCT) &&
-            (s.measure === "both" ||
-              r.subject ===
-                (s.measure === "math" ? "Mathematics" : "Eng. Language Arts")),
-        ),
+
       }));
     }
     if (id === "grade") {
@@ -168,19 +148,11 @@ window.Dashboard = (() => {
         grades = [...new Set(allRows.map((r) => r.grade))].sort(
           (a, b) => Number(a) - Number(b),
         );
-      return grades.map((g) => ({
+      return [{value:"all",label:"All Available Grades"}, ...grades.map((g) => ({
         value: g,
         label: g,
-        disabled: !rows.some(
-          (r) =>
-            r.grade === g &&
-            matchesGroup(r, s.group) &&
-            valid(r.school_pct) &&
-            (s.measure === "both" ||
-              r.subject ===
-                (s.measure === "math" ? "Mathematics" : "Eng. Language Arts")),
-        ),
-      }));
+
+      }))];
     }
     if (id === "program")
       return [
@@ -370,7 +342,7 @@ window.Dashboard = (() => {
         ? (host.querySelector("#reportHost")?.closest(".simple-content")
             ?.innerHTML ?? originals.get(topic))
         : originals.get(topic);
-    host.innerHTML = `<div class="analytic-canvas dashboard-frame standard-frame" id="canvas-${topic}" data-canvas="${topic}">${titleBar(topic)}${levelKey()}${definition(topic).filters.length && topic !== "explore" ? filterBar(topic, s) : ""}<div class="simple-content">${content}</div><div class="definitions-band"><p>${topic === "sponsorships" ? "Only confirmed items appear. Each program area stays separate." : topic === "schools" ? "A school can run more than one school building. Shared street addresses do not add students." : topic === "explore" ? "Use one report at a time. Keep level, year and population together." : "Read each measure with its source year and reporting population."}</p><details><summary>How to read this</summary><p>${Object.entries(
+    host.innerHTML = `<div class="analytic-canvas dashboard-frame standard-frame" id="canvas-${topic}" data-canvas="${topic}">${titleBar(topic)}${levelKey()}${definition(topic).filters.length && topic !== "explore" ? filterBar(topic, s) : ""}<div class="simple-content">${content}</div><div class="definitions-band"><p>${topic === "sponsorships" ? "Only confirmed items appear. Each program area stays separate." : topic === "schools" ? "A school can run more than one separately reported DESE school building. Two building pairs share street addresses. Enrollment follows school or building records, never a count of addresses." : topic === "explore" ? "Use one report at a time. Keep level, year and population together." : "Read each measure with its source year and reporting population."}</p><details><summary>How to read this</summary><p>${Object.entries(
       dashboardConfig.gap_labels,
     )
       .map(([l, m]) => l + ": " + m + ".")
@@ -387,14 +359,6 @@ window.Dashboard = (() => {
         $(id).hidden = s.program !== "all" && s.program !== key;
     }
     if (topic === "explore") renderReport();
-    if (topic === "about") {
-      const glossary = host.querySelector("#glossary dl");
-      if (glossary)
-        glossary.insertAdjacentHTML(
-          "beforeend",
-          "<dt>DESE</dt><dd>Missouri Department of Elementary and Secondary Education.</dd><dt>APR</dt><dd>Annual Performance Report.</dd><dt>FRL</dt><dd>Free or reduced-price lunch eligibility.</dd><dt>EL</dt><dd>English learners.</dd><dt>PK</dt><dd>Preschool.</dd><dt>Participation instances</dt><dd>Provisional reported activity participation, potentially counting the same person more than once. Separate from enrollment.</dd><dt>Unique students served</dt><dd>Unduplicated individuals; not available for community activities.</dd>",
-        );
-    }
     if (topic === "about") {
       host
         .querySelectorAll(".caption,.details-link,.definitions-band")
@@ -624,6 +588,7 @@ window.Dashboard = (() => {
         ]);
     }
     if (["history", "groups"].includes(report)) {
+      result += SponsorshipHistory.control(s);
       const years = packets.demographics_explorer.years,
         metrics = packets.demographics_explorer.metrics;
       result += selectField(
@@ -651,14 +616,18 @@ window.Dashboard = (() => {
       extra.className = "advanced-filters";
       extra.innerHTML =
         '<summary>Advanced filters</summary><div class="advanced-filter-grid"></div>';
-      ["grade", "group", "sort", "year"].forEach((name) => {
+      ["sort", "year"].forEach((name) => {
         const input = form.querySelector('[name="' + name + '"]');
         if (input)
           extra.lastElementChild.append(input.closest(".filter-field"));
       });
       const state = Analytics.state[frame.dataset.canvas];
-      extra.open = state?.group !== "Total" || String(state?.grade) !== "3";
-      form.append(extra);
+      extra.open = state?.sort === "value";
+      if (frame.id === "canvas-growth") extra.lastElementChild.innerHTML = `<label class="filter-field">Sort building results<select name="sort"><option value="name"${state.sort !== "value" ? " selected" : ""}>School name</option><option value="value"${state.sort === "value" ? " selected" : ""}>Reported value</option></select></label>`;
+      if (extra.lastElementChild.children.length) form.append(extra);
+      if (frame.id === "canvas-students") {
+        form.insertAdjacentHTML("beforeend", SponsorshipHistory.control(state) + `<label class="filter-field">Trend scale<select name="scale"><option value="full"${state.scale !== "focused" ? " selected" : ""}>Full 0–100%</option><option value="focused"${state.scale === "focused" ? " selected" : ""}>Focused (all reported values)</option></select></label>`);
+      }
     }
 
     if (!frame) return;

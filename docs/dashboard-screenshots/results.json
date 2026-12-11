@@ -14,6 +14,9 @@
     1080
   ],
   "checks": [
+    "stakeholder history: six networks, both periods and levels",
+    "visible grade selector: 12 codes, four subjects, every student group, exact Missouri matching",
+    "Growth keyboard filters and local Community Impact scrolling",
     "configured dashboards including enrollment updates",
     "metric dialogs: Escape, backdrop, focus trap and restoration",
     "logo loading and lossless asset packaging",

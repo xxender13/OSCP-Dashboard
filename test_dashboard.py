@@ -124,6 +124,9 @@ def run():
             assert js("document.querySelectorAll('#canvas-home canvas,#canvas-home table').length")==0
             assert '3,953' in js("document.getElementById('canvas-home').innerText")
             assert not any('explorer-' in r or 'canvas-' in r for r in requested if r.split('?')[0].endswith('.json'))
+            from stakeholder_browser_checks import check_stakeholder
+            check_stakeholder(js, route_to, change, click, viewport, screenshot, geometry, cdp)
+            route_to('home')
             for group,target in [('enrollment-schools','enrollment-updates'),('student-demographics','students'),('academic-outcomes','learning'),('community-impact','sponsorships')]:
                 route_to('home');click('#canvas-home [data-portal-dashboard='+group+']');assert js('active')==target
                 if group=='community-impact':assert not js("document.querySelector('[data-support-view=engagement]').hidden")
@@ -400,7 +403,7 @@ def run():
             assert js("document.querySelector('#canvas-learning [name=group]')!==null")
             assert js("document.querySelector('#canvas-learning [name=grade]')!==null")
             assert js("[...document.querySelectorAll('#canvas-learning option:disabled')].every(n=>n.title==='Not published')")
-            assert js("document.querySelectorAll('#canvas-learning option:disabled').length")>0
+            assert not js("document.querySelector('#canvas-learning [name=grade]').closest('.advanced-filters')")
             assert js("Analytics.models.get('reading').datasets[0].data.filter(v=>v===null).length")==3
             assert js("Analytics.models.get('performance').datasets.every(d=>d.data.filter(v=>v!==null).length===3)")
             published_group=js("[...document.querySelector('#canvas-learning [name=group]').options].find(o=>!o.disabled&&o.value!=='Total').value")
@@ -408,6 +411,7 @@ def run():
             assert js('Analytics.state.learning.group')==published_group
             assert js("Analytics.models.get('reading').datasets[0].meta.every(r=>!r.category||Dashboard.matchesGroup(r,Analytics.state.learning.group))")
             change('#canvas-learning [name=group]','Total');click('#canvas-learning [data-canvas-level=school-buildings]')
+            change('#canvas-learning [name=grade]','3')
             assert js("Analytics.models.get('grade-comparison').datasets[0].data.filter(v=>v!==null).length")==4
             change('#canvas-learning [name=school]','hope')
             assert js("Analytics.models.get('reading').datasets[0].data")==[None]
@@ -528,7 +532,7 @@ def run():
             assert js("document.querySelectorAll('#canvas-enrollment-updates table').length")==0
             navigate('explorer.html#explore/map');assert js('active')=='explore'
             assert not errors,errors
-            result={'passed':True,'widths':[320,375,390,768,1024,1440,1920],'presentation':[1920,1080],'checks':['configured dashboards including enrollment updates','metric dialogs: Escape, backdrop, focus trap and restoration', 'logo loading and lossless asset packaging', '14-row academic charts and four-category legends', 'searchable sortable table alternatives', 'support sub-tabs and keyboard/history','readable KPI rows and larger charts','reviewed partial enrollment, missing submissions and CSV','public sponsorship data and filters', 'one header/footer and one whole-view print/export action', 'clean public JSON and PDF views','engagement ranges, plans and CSV','SLU homepage, four dashboard cards, grouped navigation and legacy scorecard','config filter/panel parity','MAP coverage labels','student group and course choices','source suppression','shared URL filters','school search and legacy routes','geometry and chart containment','dropdowns and anchors','CSV/PNG exports','one-dashboard presentation','landscape PDFs; separate scholarship and support sections','embed height','self-hosted fallback']}
+            result={'passed':True,'widths':[320,375,390,768,1024,1440,1920],'presentation':[1920,1080],'checks':['stakeholder history: six networks, both periods and levels', 'visible grade selector: 12 codes, four subjects, every student group, exact Missouri matching', 'Growth keyboard filters and local Community Impact scrolling', 'configured dashboards including enrollment updates','metric dialogs: Escape, backdrop, focus trap and restoration', 'logo loading and lossless asset packaging', '14-row academic charts and four-category legends', 'searchable sortable table alternatives', 'support sub-tabs and keyboard/history','readable KPI rows and larger charts','reviewed partial enrollment, missing submissions and CSV','public sponsorship data and filters', 'one header/footer and one whole-view print/export action', 'clean public JSON and PDF views','engagement ranges, plans and CSV','SLU homepage, four dashboard cards, grouped navigation and legacy scorecard','config filter/panel parity','MAP coverage labels','student group and course choices','source suppression','shared URL filters','school search and legacy routes','geometry and chart containment','dropdowns and anchors','CSV/PNG exports','one-dashboard presentation','landscape PDFs; separate scholarship and support sections','embed height','self-hosted fallback']}
             (shots/'results.json').write_text(json.dumps(result,indent=2));print(json.dumps(result,indent=2))
         finally:
             if connection:connection.close()

@@ -1,5 +1,21 @@
 "use strict";
 
+// Calendar-year observations use the documented portfolio joining year.
+// Exact within-academic-year transition dates are not available.
+window.SponsorshipHistory = {
+  start: (lea) => data.schools.find((r) => r["DESE LEA"] === lea)?.["SLU sponsor since"],
+  before(r) { return Number(r.year) < this.start(r.lea); },
+  include(r, state) { return state.history_period === "earlier" || !this.before(r); },
+  phase(r) {
+    const start = this.start(r.lea);
+    return `${this.before(r) ? "Before SLU sponsorship" : Number(r.year) === start ? "Sponsorship transition year; exact timing unavailable" : "SLU sponsorship period"}; joined ${start}`;
+  },
+  control(state) {
+    return `<label class="filter-field history-period">History period<select name="history_period"><option value="sponsored"${state.history_period !== "earlier" ? " selected" : ""}>SLU Sponsorship Period</option><option value="earlier"${state.history_period === "earlier" ? " selected" : ""}>Include Earlier History</option></select></label>`;
+  },
+  note: "Each school's own joining year applies. Gray dashed segments show Before SLU sponsorship and do not describe outcomes during SLU sponsorship. Exact academic-year transition dates are unavailable; joining-year observations may span the transition.",
+};
+
 // Shared analytical views use the existing published values and status fields.
 window.Analytics = (() => {
   const names = {
@@ -24,8 +40,8 @@ window.Analytics = (() => {
     el: "EL %",
     iep: "IEP incidence %",
   };
-  const subjectNames = { "Eng. Language Arts": "Reading", Mathematics: "Math" };
-  const subjects = Object.keys(subjectNames);
+  const subjectNames = { "Eng. Language Arts": "Reading", Mathematics: "Math", Science: "Science", "Social Studies": "Social studies" };
+  const subjects = ["Eng. Language Arts", "Mathematics"];
   const titles = {
     overview: [
       "OSCP: SCHOOLS AT A GLANCE",
@@ -68,7 +84,9 @@ window.Analytics = (() => {
     year: "2025",
     measure: topic === "students" ? "black" : "both",
     reference: true,
-    grade: "3",
+    grade: "all",
+    history_period: "sponsored",
+    scale: "full",
     sort: "name",
     bridge: "bridge",
     distribution: "reading",
@@ -86,7 +104,7 @@ window.Analytics = (() => {
       ? ["Mathematics"]
       : s.measure === "reading"
         ? ["Eng. Language Arts"]
-        : subjects;
+        : s.measure === "science" ? ["Science"] : s.measure === "social-studies" ? ["Social Studies"] : subjects;
   const labelLevel = (s) =>
     s.level === "school-buildings" ? "Building" : "School";
   const iconTag = (s) => tag(labelLevel(s));
@@ -138,7 +156,7 @@ window.Analytics = (() => {
   const historyRows = (topic, s) =>
     pick(s, cache.get(topic)?.history ?? []).filter(
       (r) =>
-        r.level === (s.level === "school-buildings" ? "Building" : "Network"),
+        r.level === (s.level === "school-buildings" ? "Building" : "Network") && SponsorshipHistory.include(r, s),
     );
   const annual = (topic, s, year = s.year) =>
     historyRows(topic, s).filter((r) => String(r.year) === String(year));
@@ -324,6 +342,15 @@ window.Analytics = (() => {
     };
   }
   function kpis(topic, s) {
+    if (topic === "learning" && (s.grade !== "all" || ["science", "social-studies"].includes(s.measure))) {
+      return selectedSubject(s).map((subject) => {
+        const rows = mapRows(s, subject), good = rows.filter((r) => valid(r.value) && valid(r.n) && valid(r.N) && r.N > 0);
+        const n = sum(good.map((r) => r.n)), N = sum(good.map((r) => r.N));
+        const matched = rows.find((r) => valid(r.state));
+        const context = s.grade === "all" ? "all tested grades" : "grade/course " + s.grade;
+        return kpi(subjectNames[subject] + " proficiency", rate(N > 0 ? 100*n/N : null), `${countText(N > 0 ? n : null, N > 0 ? N : null, "reportable tests")}; ${good.length} of ${rows.length} report; ${context}`, s, "2025", "learning?" + query(s)) + (s.reference && s.grade !== "all" ? kpi("Missouri " + subjectNames[subject], rate(matched?.state), `${context}; same student group; no all-grade substitution`, s, "2025", "learning?" + query(s), "Missouri") : "");
+      }).join("");
+    }
     if (topic === "students")
       return (
         enrollmentTile(s) +
@@ -501,7 +528,9 @@ window.Analytics = (() => {
     if (s.year !== "2025") p.set("year", s.year);
     if (s.measure !== "both") p.set("measure", s.measure);
     if (!s.reference) p.set("missouri", "off");
-    if (s.grade !== "3") p.set("grade", s.grade);
+    if (s.grade !== "all") p.set("grade", s.grade);
+    if (s.history_period === "earlier") p.set("history_period", "earlier");
+    if (s.scale === "focused") p.set("scale", "focused");
     if (s.sort !== "name") p.set("sort", s.sort);
     if (s.bridge !== "bridge") p.set("view", s.bridge);
     for (const key of ["group", "city", "search", "program", "fiscal_year"]) {
@@ -533,11 +562,13 @@ window.Analytics = (() => {
         ? names[params.get("measure")]
           ? params.get("measure")
           : "black"
-        : ["both", "reading", "math"].includes(params.get("measure"))
+        : ["both", "reading", "math", ...(topic === "learning" ? ["science", "social-studies"] : [])].includes(params.get("measure"))
           ? params.get("measure")
           : "both";
     s.reference = params.get("missouri") !== "off";
-    s.grade = params.get("grade") ?? "3";
+    s.grade = params.get("grade") ?? "all";
+    s.history_period = params.get("history_period") === "earlier" ? "earlier" : "sponsored";
+    s.scale = params.get("scale") === "focused" ? "focused" : "full";
     s.distribution = params.get("distribution") === "math" ? "math" : "reading";
     s.sort = params.get("sort") === "value" ? "value" : "name";
     s.bridge = params.get("view") === "trend" ? "trend" : "bridge";
@@ -626,8 +657,8 @@ window.Analytics = (() => {
       ),
       units = currentUnits(s),
       years = Array.from(
-        { length: Number(s.year) - 2007 + 1 },
-        (_, i) => 2007 + i,
+        { length: Number(s.year) - Math.min(Number(s.year), ...source.map((r) => r.year)) + 1 },
+        (_, i) => Math.min(Number(s.year), ...source.map((r) => r.year)) + i,
       ),
       coverage = years.map(
         (y) =>
@@ -646,7 +677,8 @@ window.Analytics = (() => {
             n: m?.numerator,
             N: m?.denominator,
             year: y,
-            coverage: `${coverage[y - 2007]} of ${units.length} ${levelName(labelLevel(s)).toLowerCase()} report`,
+            phase: SponsorshipHistory.phase({lea: u.lea, year: y}),
+            coverage: `${coverage[years.indexOf(y)]} of ${units.length} ${levelName(labelLevel(s)).toLowerCase()} report`,
           };
         });
       return {
@@ -659,6 +691,11 @@ window.Analytics = (() => {
         lea: u.lea,
         backgroundColor: color(u.lea, u.building) + "",
         borderColor: color(u.lea, u.building),
+        segment: {
+          borderColor: (ctx) => Number(years[ctx.p0DataIndex]) < SponsorshipHistory.start(u.lea) ? "#8b929b" : color(u.lea, u.building),
+          borderDash: (ctx) => Number(years[ctx.p0DataIndex]) < SponsorshipHistory.start(u.lea) ? [5, 4] : [],
+        },
+        pointBackgroundColor: years.map((y) => y < SponsorshipHistory.start(u.lea) ? "#8b929b" : color(u.lea, u.building)),
         pointStyle: schoolMarker(u.lea),
         pointRadius: area ? 0 : 2,
         borderWidth: 2,
@@ -671,17 +708,18 @@ window.Analytics = (() => {
       id,
       title:
         metric === "enrollment"
-          ? `Enrollment over time, 2007–${s.year}`
-          : `${names[metric]} over time, 2007–${s.year}`,
-      year: `2007–${s.year}`,
+          ? `Enrollment over time, ${years[0]}–${s.year}`
+          : `${names[metric]} over time, ${years[0]}–${s.year}`,
+      year: `${years[0]}–${s.year}`,
       summary: area
         ? "Area shows years when every selected school reports; earlier published values remain in the table."
-        : "Missing years stay gaps. Years before joining SLU are context.",
+        : SponsorshipHistory.note,
       type: "line",
       labels: years,
       datasets,
       stacked: area,
       percent: metric !== "enrollment",
+      axisMax: metric !== "enrollment" && s.scale === "focused" ? Math.min(100, Math.max(5, Math.ceil(Math.max(0, ...datasets.flatMap((d) => d.data).filter(valid), ...(ref ? [ref.value] : [])) / 5) * 5)) : 100,
       refs: ref ? [ref] : [],
       joins: true,
       legend: units.length <= 6,
@@ -690,6 +728,7 @@ window.Analytics = (() => {
           "School",
           ...(s.level === "school-buildings" ? ["School building"] : []),
           "Year",
+          "Sponsorship period",
           names[metric],
           "Numerator",
           "Denominator",
@@ -698,6 +737,7 @@ window.Analytics = (() => {
           link(r.lea),
           ...(s.level === "school-buildings" ? [resultName(r)] : []),
           r.year,
+          SponsorshipHistory.phase(r),
           cell(
             r.metrics[metric]?.value,
             r.metrics[metric]?.statuses?.value,
@@ -711,12 +751,18 @@ window.Analytics = (() => {
     };
   }
   function mapRows(s, subject) {
+    if (s.grade && s.grade !== "all") {
+      return order(currentUnits(s).map((u) => {
+        const r = (cache.get("learning")?.grades ?? []).find((r) => r.lea === u.lea && r.building === u.building && r.subject === subject && String(r.grade) === s.grade && Dashboard.matchesGroup(r, s.group));
+        return {...u, value:r?.school_pct ?? null, n:r?.school_numerator ?? null, N:r?.school_denominator ?? null, status:r?.statuses?.school_pct ?? "not_supplied", state:r?.state_pct, stateN:r?.state_denominator, stateNumerator:r?.state_numerator};
+      }), s);
+    }
     return order(
       currentUnits(s).map((u) => {
         const r = (
           (s.group && s.group !== "Total"
             ? cache.get("learning")?.assessments
-            : data.three_levels.map_rows) ?? []
+            : (subjects.includes(subject) ? data.three_levels.map_rows : cache.get("learning")?.assessments)) ?? []
         ).find(
           (r) =>
             r.lea === u.lea &&
@@ -746,7 +792,8 @@ window.Analytics = (() => {
   }
   function mapPanel(s, subject, id) {
     const rows = mapRows(s, subject),
-      state = data.state_map.find(
+      matched = rows.find((r) => valid(r.state)),
+      state = s.grade !== "all" ? (matched ? {value:matched.state, numerator:matched.stateNumerator, denominator:matched.stateN} : null) : data.state_map.find(
         (r) => r.subject === subject && Dashboard.matchesGroup(r, s.group),
       );
     return {
@@ -772,7 +819,7 @@ window.Analytics = (() => {
           ? [
               {
                 value: state.value,
-                label: `Missouri ${subjectNames[subject]} · all tested grades`,
+                label: `Missouri ${subjectNames[subject]} · ${s.grade !== "all" ? "grade " + s.grade + " · " + s.group.split("::").at(-1) : "all tested grades"}`,
                 n: state.numerator,
                 N: state.denominator,
                 year: 2025,
@@ -808,7 +855,7 @@ window.Analytics = (() => {
     });
     return {
       ...primary,
-      title: "Reading and math proficiency, 2025",
+      title: `${selected.map((subject) => subjectNames[subject]).join(" and ")} proficiency, 2025 · ${s.grade === "all" ? "All Available Grades" : "Grade/course " + s.grade}`,
       summary:
         "Compare published Proficient or Advanced results. Missing results have no bar; see the table for their reporting status.",
       datasets: parts,
@@ -992,13 +1039,14 @@ window.Analytics = (() => {
       id: "groups",
       title: `${names[s.measure]} by ${s.level === "schools" ? "school" : "school building"}, ${s.year}`,
       year: s.year,
-      summary: `${rows.filter((r) => valid(r.value)).length} of ${rows.length} report this measure.`,
+      summary: `${rows.filter((r) => valid(r.value)).length} of ${rows.length} report this measure. ${SponsorshipHistory.note}`,
       labels: rows.map((r) => r.name),
       datasets: [
         series(
           names[s.measure],
           rows.map((r) => r.value),
           rows,
+          {backgroundColor: rows.map((r) => Number(s.year) < SponsorshipHistory.start(r.lea) ? "#8b929b" : color(r.lea, r.building))},
         ),
       ],
       refs: ref ? [ref] : [],
@@ -1023,7 +1071,7 @@ window.Analytics = (() => {
     const u = units[0];
     model.title = "Lunch eligibility, English learners and IEP over time";
     model.summary =
-      "Three reported measures for the selected school; unavailable years stay gaps.";
+      "Three reported measures for the selected school; unavailable years stay gaps. " + SponsorshipHistory.note;
     model.datasets = ["frl", "el", "iep"].map((metric, i) => ({
       label: names[metric],
       data: model.labels.map(
@@ -1031,6 +1079,10 @@ window.Analytics = (() => {
       ),
       borderColor: color(u.lea),
       backgroundColor: color(u.lea),
+      segment: {
+        borderColor: (ctx) => model.labels[ctx.p0DataIndex] < SponsorshipHistory.start(u.lea) ? "#8b929b" : color(u.lea),
+        borderDash: (ctx) => model.labels[ctx.p0DataIndex] < SponsorshipHistory.start(u.lea) ? [5,4] : [[],[7,4],[2,4]][i],
+      },
       borderDash: [[], [7, 4], [2, 4]][i],
       pointStyle: markers[i],
       spanGaps: false,
@@ -1038,6 +1090,7 @@ window.Analytics = (() => {
       meta: model.labels.map((year) => ({
         ...u,
         year,
+        phase: SponsorshipHistory.phase({lea:u.lea, year}),
         n: source.find((r) => r.year === year)?.metrics[metric]?.numerator,
         N: source.find((r) => r.year === year)?.metrics[metric]?.denominator,
       })),
@@ -1051,12 +1104,14 @@ window.Analytics = (() => {
       })
       .filter(Boolean);
     model.legend = true;
+    model.axisMax = s.scale === "focused" ? Math.min(100,Math.max(5,Math.ceil(Math.max(0,...model.datasets.flatMap((d)=>d.data).filter(valid),...model.refs.map((r)=>r.value))/5)*5)) : 100;
     model.table = publicTable(
-      ["Year", "Lunch %", "English learners %", "IEP %"],
+      ["Year", "Sponsorship period", "Lunch %", "English learners %", "IEP %"],
       model.labels.map((year) => {
         const r = source.find((r) => r.year === year);
         return [
           year,
+          SponsorshipHistory.phase({lea:u.lea,year}),
           ...["frl", "el", "iep"].map((m) =>
             cell(r?.metrics[m]?.value, r?.metrics[m]?.statuses?.value),
           ),
@@ -1243,6 +1298,7 @@ window.Analytics = (() => {
     };
   }
   function gradePanel(s) {
+    if (s.grade === "all") return {...proficiency(s), id:"grade-comparison", title:"Grade/course comparison", summary:"Choose an individual Grade in the primary filter bar for a comparison with Missouri for the same year, subject, grade and student group. All Available Grades uses published aggregate results; grade records are not added together."};
     const chosen = selectedSubject(s),
       all = cache.get("learning")?.grades ?? [];
     const units = order(
@@ -1296,7 +1352,7 @@ window.Analytics = (() => {
       id: "grade-comparison",
       title: `${chosen.length === 2 ? "Reading and math" : subjectNames[chosen[0]]} by the same grade, 2025`,
       summary:
-        "Missouri matches subject, grade and all-student group. Unpublished counts remain nonnumeric.",
+        `Missouri matches 2025, subject, grade ${s.grade} and ${s.group.split("::").at(-1)} student group. Unpublished counts remain nonnumeric.`,
       controls: "",
       labels: units.map((r) => r.name),
       datasets: bySubject.map(({ subject, rows }, i) =>
@@ -1365,7 +1421,7 @@ window.Analytics = (() => {
     );
   }
   function performance(s) {
-    const chosen = [s.distribution === "math" ? subjects[1] : subjects[0]],
+    const chosen = [s.measure === "both" ? (s.distribution === "math" ? subjects[1] : subjects[0]) : selectedSubject(s)[0]],
       units = mapRows(s, chosen[0]),
       keys = ["BELOW_BASIC", "BASIC", "PROFICIENT", "ADVANCED"],
       labels = ["Below Basic", "Basic", "Proficient", "Advanced"];
@@ -1385,10 +1441,10 @@ window.Analytics = (() => {
       keys.reduce((n, k) => n + r[k], 0) === r.REPORTABLE;
     return {
       id: "performance",
-      controls: `<label class="distribution-control">Distribution subject<select data-performance-subject aria-label="Achievement distribution subject"><option value="reading"${s.distribution !== "math" ? " selected" : ""}>Reading</option><option value="math"${s.distribution === "math" ? " selected" : ""}>Math</option></select></label>`,
+      controls: s.measure === "both" ? `<label class="distribution-control">Distribution subject<select data-performance-subject aria-label="Achievement distribution subject"><option value="reading"${s.distribution !== "math" ? " selected" : ""}>Reading</option><option value="math"${s.distribution === "math" ? " selected" : ""}>Math</option></select></label>` : "",
       title: `${chosen.length === 2 ? "Reading and math" : subjectNames[chosen[0]]} performance levels, 2025`,
       summary:
-        "Each subject’s bar requires all four published levels. No suppressed level is recovered.",
+        s.grade !== "all" ? `Grade/course ${s.grade}: individual achievement-level counts are not available in the supplied grade results. Proficiency remains available above where published. No aggregate distribution is substituted.` : "Each bar requires all four published levels. Missing bars mean Not published: one or more levels are unavailable, withheld or incomplete. No suppressed level is recovered.",
       labels: units.map((u) => u.name),
       datasets: bySubject.flatMap(({ subject, rows }) =>
         keys.map((k, i) => ({
@@ -1592,7 +1648,7 @@ window.Analytics = (() => {
       cache.set(topic, {});
       return {};
     }
-    const response = await fetch(`canvas-${topic}.json?v=public-clean-1`);
+    const response = await fetch(`canvas-${topic}.json?v=stakeholder-20261210`);
     if (!response.ok) throw Error("Could not load this view");
     const value = await response.json();
     cache.set(topic, value);
@@ -1663,6 +1719,7 @@ window.Analytics = (() => {
       e.preventDefault();
       setState(topic, defaultState(topic));
     });
+    Dashboard.observeFrame(host.querySelector("[data-canvas]"));
     host.querySelectorAll("select,input").forEach((input) =>
       input.addEventListener("change", () => {
         if (input.matches("[data-performance-subject]")) {
@@ -1709,7 +1766,6 @@ window.Analytics = (() => {
         ?.setAttribute("open", ""),
     );
     panels.forEach((model) => draw(model, s));
-    Dashboard.observeFrame(host.querySelector("[data-canvas]"));
     lastRenderMs = window.performance.now() - start;
     $("loadStatus").hidden = true;
     host.dataset.renderMs = String(Math.round(lastRenderMs));
@@ -1915,7 +1971,7 @@ window.Analytics = (() => {
                       context.dataIndex
                     ] ?? {},
                   v = context.raw;
-                return `${context.dataset.label}: ${fmt(v)}${m.percent ? "%" : ""} · ${levelName(r.level ?? m.level ?? labelLevel(s))} · ${r.year ?? m.year ?? "2025"} · ${countText(r.n, r.N, r.unit ?? "students")}${r.coverage ? " · " + r.coverage : ""}`;
+                return `${context.dataset.label}: ${fmt(v)}${m.percent ? "%" : ""} · ${levelName(r.level ?? m.level ?? labelLevel(s))} · ${r.year ?? m.year ?? "2025"} · ${countText(r.n, r.N, r.unit ?? "students")}${r.phase ? " | " + r.phase : ""}${r.coverage ? " · " + r.coverage : ""}`;
               },
             },
           },
@@ -1930,10 +1986,10 @@ window.Analytics = (() => {
               y: {
                 stacked: !!m.stacked,
                 beginAtZero: true,
-                ...(m.percent ? { max: 100 } : {}),
+                ...(m.percent ? { max: m.axisMax ?? 100 } : {}),
                 title: {
                   display: true,
-                  text: m.percent ? "Percent (%)" : "Students",
+                  text: m.percent ? `Percent (%)${m.axisMax < 100 ? " - focused scale 0-" + m.axisMax + "%" : ""}` : "Students",
                 },
                 ticks: { font: { size: 12 } },
                 grid: { color: "#edf0f3" },
@@ -1943,7 +1999,7 @@ window.Analytics = (() => {
               x: {
                 stacked: !!m.stacked,
                 beginAtZero: true,
-                ...(m.percent ? { max: 100 } : {}),
+                ...(m.percent ? { max: m.axisMax ?? 100 } : {}),
                 title: {
                   display: true,
                   text: m.percent

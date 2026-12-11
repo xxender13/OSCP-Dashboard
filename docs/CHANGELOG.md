@@ -1,3 +1,14 @@
+# Stakeholder feedback resolution
+
+December 10, 2026.
+
+- Default historical views to each network's documented sponsorship year; retain an optional gray/dashed earlier-history view and disclose transition-year uncertainty.
+- Restore Grade and Student group to the primary Academic Outcomes filters; support every source grade/course and all four subjects with exact-grade Missouri comparisons.
+- Apply the requested scholarship category labels while preserving amounts, approximate counts, periods and null disbursements; keep individual requests separate.
+- Centralize public building names, correct Mary's supplied copy, fix Growth sorting controls and Community Impact chart containment/scrolling, and add labeled demographic focus scales.
+- Preserve all public numerical fields, original workbooks and reviewed enrollment reports; expand regressions and retain before/after evidence in docs/stakeholder-feedback/.
+- See [complete register](stakeholder-feedback-resolution.md) for all 26 consolidated items and four documented limitations.
+
 # Public presentation cleanup
 
 December 6, 2026.

@@ -8,8 +8,8 @@ The Scholarships & Sponsorships navigation item opens the existing support dashb
 
 | Support | Amount / estimate | Beneficiaries | Period | Basis |
 | --- | --- | --- | --- | --- |
-| SLU School of Education tuition scholarships | ~$25,000 | 10 undergraduate and graduate students | Academic year 2026-27 | Committed partial/full tuition support |
-| iSCORE Educational Program | $5,000 | 20 sponsored charter school students | Per fiscal year | Reported student support and annual program costs |
+| SLU SOE Tuition Scholarships | ~$25,000 | 10 undergraduate and graduate students | Academic year 2026-27 | Committed partial/full tuition support |
+| Outreach Program Scholarships (iSCORE) | $5,000 | 20 sponsored charter school students | Per fiscal year | Reported student support and annual program costs |
 | Community sponsorships/donations | ~$100,000 | Approximately 15 community organizations | Per fiscal year | Reported organization-level support |
 
 Tuition and community sponsorship amounts remain approximate; iSCORE is reported as $5,000 per fiscal year without an approximation marker. The community organization count is approximate. Student counts are retained as supplied. The annual summaries do not name a specific fiscal year. A commitment or reported support amount does not establish a payment. Every record therefore retains a null disbursed amount; no recipients, organizations, award dates or payment transactions are invented.
@@ -37,3 +37,7 @@ Latest source update received December 5, 2026: the community sponsorship summar
 ## Public note projection
 
 Original verification notes remain in the structured input and generated internal support evidence. Published records use concise interpretation notes and an OSCP source description. Funding values, beneficiary counts, periods, approximation flags and commitment/support status are unchanged.
+
+December 10 stakeholder resolution: public titles are SLU SOE Tuition Scholarships, Outreach Program Scholarships (only iSCORE), and Community Sponsorships. Category-specific source notes and metric dialogs retain commitment/support wording. The revised community estimate and approximate organization count include the newly added support and recipient. The individual additional amount requires reconciliation and is not separately published. Raw supplied titles and historical figures remain internal provenance.
+
+Source revision evidence is retained in `data/scholarships/source_updates.json`, outside the public bundle. It explicitly labels the superseded annual estimate, the conflicting individual descriptions and the current summary; none of its historical entries feeds dashboard calculations.

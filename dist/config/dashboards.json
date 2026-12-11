@@ -7,7 +7,7 @@
       "name": "Missouri",
       "icon": "◇",
       "colour": "grey",
-      "meaning": "Statewide figure, for comparison only.",
+      "meaning": "Statewide figure, for comparison only",
       "count_source": "state"
     },
     {
@@ -15,7 +15,7 @@
       "name": "Schools",
       "icon": "●",
       "colour": "blue",
-      "meaning": "The {schools} charter schools SLU sponsors.",
+      "meaning": "The {schools} charter schools SLU sponsors",
       "count_source": "schools.length"
     },
     {
@@ -23,7 +23,7 @@
       "name": "School buildings",
       "icon": "▦",
       "colour": "teal",
-      "meaning": "The {school_buildings} individual buildings those schools run.",
+      "meaning": "The {school_buildings} individual buildings those schools run",
       "count_source": "directory.length"
     },
     {
@@ -31,7 +31,7 @@
       "name": "OSCP sponsorships and programs",
       "icon": "◆",
       "colour": "gold",
-      "meaning": "What OSCP provides: scholarships, events, partnerships, support.",
+      "meaning": "What OSCP provides: scholarships, events, partnerships, support",
       "count_source": "programs"
     }
   ],
@@ -314,8 +314,8 @@
         },
         {
           "id": "grade",
-          "label": "Grade/course",
-          "help": "Applies to the exact-grade comparison panel; other panels show all tested grades.",
+          "label": "Grade",
+          "help": "Choose All Available Grades or an individual grade/course. Charts and Missouri comparisons follow this choice.",
           "level_applicability": [
             "schools",
             "school-buildings"
@@ -570,7 +570,7 @@
         },
         {
           "id": "grade",
-          "label": "Grade/course",
+          "label": "Grade",
           "help": "Use the exact reported grade or course.",
           "level_applicability": [
             "schools",

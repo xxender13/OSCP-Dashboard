@@ -1,0 +1,47 @@
+{
+  "passed": true,
+  "widths": [
+    320,
+    375,
+    390,
+    768,
+    1024,
+    1440,
+    1920
+  ],
+  "presentation": [
+    1920,
+    1080
+  ],
+  "checks": [
+    "stakeholder history: six networks, both periods and levels",
+    "visible grade selector: 12 codes, four subjects, every student group, exact Missouri matching",
+    "Growth keyboard filters and local Community Impact scrolling",
+    "configured dashboards including enrollment updates",
+    "metric dialogs: Escape, backdrop, focus trap and restoration",
+    "logo loading and lossless asset packaging",
+    "14-row academic charts and four-category legends",
+    "searchable sortable table alternatives",
+    "support sub-tabs and keyboard/history",
+    "readable KPI rows and larger charts",
+    "reviewed partial enrollment, missing submissions and CSV",
+    "public sponsorship data and filters",
+    "one header/footer and one whole-view print/export action",
+    "clean public JSON and PDF views",
+    "engagement ranges, plans and CSV",
+    "SLU homepage, four dashboard cards, grouped navigation and legacy scorecard",
+    "config filter/panel parity",
+    "MAP coverage labels",
+    "student group and course choices",
+    "source suppression",
+    "shared URL filters",
+    "school search and legacy routes",
+    "geometry and chart containment",
+    "dropdowns and anchors",
+    "CSV/PNG exports",
+    "one-dashboard presentation",
+    "landscape PDFs; separate scholarship and support sections",
+    "embed height",
+    "self-hosted fallback"
+  ]
+}

@@ -33,7 +33,7 @@ window.EnrollmentUpdates = (() => {
     title,
     summary,
     model,
-    empty = "Awaiting updated enrollment for this selection.",
+    empty = "Awaiting updated enrollment for this selection",
   ) {
     models.set(id, model);
     return `<article class="enrollment-chart" id="${id}"><div class="section-heading"><h3>${esc(title)}</h3><span>${meta("2026–27")}</span></div><p class="chart-summary">${esc(summary)}</p>${model.datasets.length ? `<div class="enrollment-plot"><canvas id="plot-${id}" role="img" aria-label="${esc(title)}. ${esc(summary)}"></canvas></div><details class="chart-values"><summary>Read chart values</summary>${model.datasets.map((d) => `<h4>${esc(d.label)}</h4>${list(model.labels, d.data)}`).join("")}</details>` : `<p class="enrollment-empty">${esc(empty)}</p>`}</article>`;
@@ -125,17 +125,17 @@ window.EnrollmentUpdates = (() => {
     const statuses = selectedRows
       .map(
         (r) =>
-          `<article class="enrollment-school ${r.submission ? "is-submitted" : "is-missing"}" data-enrollment-school="${r.school_id}" style="--school-color:${color(r.school_id)}"><h3>${esc(r.school)}</h3><p class="submission-label">${esc(r.status)}</p>${r.submission ? `<strong>${number(r.submission.k12)} <small>K–12</small></strong><p>${number(r.submission.preschool)} grade-level preschool students, separate from K–12.</p><p class="source-date">${esc(period(r.submission))}</p>` : "<p>An updated count is not yet available.</p>"}</article>`,
+          `<article class="enrollment-school ${r.submission ? "is-submitted" : "is-missing"}" data-enrollment-school="${r.school_id}" style="--school-color:${color(r.school_id)}"><h3>${esc(r.school)}</h3><p class="submission-label">${esc(r.status)}</p>${r.submission ? `<strong>${number(r.submission.k12)} <small>K–12</small></strong><p>${number(r.submission.preschool)} grade-level preschool students, separate from K–12</p><p class="source-date">${esc(period(r.submission))}</p>` : "<p>An updated count is not yet available.</p>"}</article>`,
       )
       .join("");
     document.getElementById("panel-" + topic).innerHTML =
-      `<div class="analytic-canvas dashboard-frame enrollment-frame" id="canvas-${topic}" data-canvas="${topic}">${Dashboard.titleBar(topic)}${Dashboard.levelKey()}<form class="canvas-filters enrollment-filters"><label class="filter-field" data-config-filter="school">School<select name="school"><option value="all">All six schools</option>${packet.schools.map((r) => `<option value="${r.school_id}"${r === selected ? " selected" : ""}>${esc(r.school)}</option>`).join("")}</select></label><button type="reset">Reset</button><button type="button" data-enrollment-csv>Download CSV</button></form><div class="enrollment-notice"><strong>Partial coverage: ${packet.reporting_schools} of ${packet.total_schools} schools.</strong><p>${esc(packet.coverage_note)} No year-over-year change is calculated.</p></div><div class="kpi-strip">${tile(selected ? "Selected school K–12" : "Latest submitted K–12", total === null ? "Awaiting updated enrollment" : number(total), "Preschool excluded; submitted schools only.", "2026–27 partial")}${tile("Schools reporting", `${packet.reporting_schools} of ${packet.total_schools}`, "Missing submissions are not zero.", "2026–27")}${tile("Earlier K–12 baseline", number(packet.baseline.k12), "All six schools; kept separate.", "2025–26 preliminary")}</div><div class="enrollment-chart-grid">${panel("enrollment-submissions", "K–12 enrollment by school", "Only submitted schools have bars. Reporting dates and definitions differ.", schoolModel)}${panel("enrollment-coverage", "Submission coverage", "All six schools: this donut counts reports, not students. Coverage is unchanged by the school filter.", coverageModel)}${panel("enrollment-grades", "K–12 students by grade", "Preschool is excluded. Unreported grades remain gaps; reporting periods are shown in bar tooltips.", gradeModel)}${panel(
+      `<div class="analytic-canvas dashboard-frame enrollment-frame" id="canvas-${topic}" data-canvas="${topic}">${Dashboard.titleBar(topic)}${Dashboard.levelKey()}<form class="canvas-filters enrollment-filters"><label class="filter-field" data-config-filter="school">School<select name="school"><option value="all">All six schools</option>${packet.schools.map((r) => `<option value="${r.school_id}"${r === selected ? " selected" : ""}>${esc(r.school)}</option>`).join("")}</select></label><button type="reset">Reset</button><button type="button" data-enrollment-csv>Download CSV</button></form><div class="enrollment-notice"><strong>Partial coverage: ${packet.reporting_schools} of ${packet.total_schools} schools.</strong><p>${esc(packet.coverage_note)} No year-over-year change is calculated.</p></div><div class="kpi-strip">${tile(selected ? "Selected school K–12" : "Latest submitted K–12", total === null ? "Awaiting updated enrollment" : number(total), "Preschool excluded; submitted schools only", "2026–27 partial")}${tile("Schools reporting", `${packet.reporting_schools} of ${packet.total_schools}`, "Missing submissions are not zero.", "2026–27")}${tile("Earlier K–12 baseline", number(packet.baseline.k12), "All six schools; kept separate", "2025–26 preliminary")}</div><div class="enrollment-chart-grid">${panel("enrollment-submissions", "K–12 enrollment by school", "Only submitted schools have bars. Reporting dates and definitions differ.", schoolModel)}${panel("enrollment-coverage", "Submission coverage", "All six schools: this donut counts reports, not students. Coverage is unchanged by the school filter.", coverageModel)}${panel("enrollment-grades", "K–12 students by grade", "Preschool is excluded. Unreported grades remain gaps; reporting periods are shown in bar tooltips.", gradeModel)}${panel(
         "enrollment-demographics",
         "K–12 race and ethnicity",
         demographicSchools.length
-          ? `Published counts for ${demographicSchools.map((r) => r.school).join(", ")} only. Preschool is excluded.${
+          ? `Published counts for ${demographicSchools.map((r) => r.school).join(", ")} only with preschool excluded${
               submitted.some((r) => !r.demographics_k12)
-                ? ` No demographic counts were provided by ${submitted
+                ? `. No demographic counts were provided by ${submitted
                     .filter((r) => !r.demographics_k12)
                     .map((r) => r.school)
                     .join(", ")}.`
@@ -345,7 +345,7 @@ window.EnrollmentUpdates = (() => {
   return {
     load: () =>
       loading ??
-      (loading = fetch("enrollment-updates.json?v=public-clean-1")
+      (loading = fetch("enrollment-updates.json?v=stakeholder-20261210")
         .then((r) => {
           if (!r.ok) throw Error("Could not load enrollment updates");
           return r.json();

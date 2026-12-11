@@ -1,0 +1,42 @@
+{
+  "purpose": "Internal source revision evidence; excluded from the public website and all funding calculations",
+  "source": "Candi",
+  "funding_category": "Community Sponsorships",
+  "reporting_period": "Per fiscal year; a specific fiscal year is not supplied",
+  "revisions": [
+    {
+      "role": "Superseded annual summary",
+      "amount": 85000,
+      "amount_approximate": true,
+      "beneficiary_count": 15,
+      "beneficiary_count_approximate": true,
+      "status": "Historical reported support estimate; not a current total or verified payment"
+    },
+    {
+      "role": "Original description of additional individual sponsorship",
+      "amount": 25000,
+      "status": "Requires reconciliation with later individual-amount clarification; do not publish as a separate confirmed award"
+    },
+    {
+      "role": "Later clarification of additional individual sponsorship",
+      "amount": 2500,
+      "status": "Requires reconciliation with original individual-amount description; do not publish as a separate confirmed award"
+    },
+    {
+      "role": "Current stakeholder-confirmed annual summary",
+      "amount": 100000,
+      "amount_approximate": true,
+      "beneficiary_count": 15,
+      "beneficiary_count_approximate": true,
+      "status": "Reported overall support estimate; not verified expenditure",
+      "includes_new_support_and_recipient": true,
+      "disbursed_amount": null
+    }
+  ],
+  "review_notes": [
+    "Use the explicit approximate $100,000 overall estimate, not an arithmetic addition to the earlier approximate $85,000 estimate.",
+    "Add neither individual amount nor another recipient to the current approximately 15 organizations.",
+    "No individual organization identity, award date or payment transaction was supplied.",
+    "The Gala request workbook is a separate source and has not been reconciled to the annual summary."
+  ]
+}
