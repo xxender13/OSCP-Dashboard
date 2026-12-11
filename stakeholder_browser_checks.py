@@ -32,7 +32,8 @@ def check_stakeholder(js, route_to, change, click, viewport, screenshot, geometr
                 if grade != 'all':
                     assert js("Analytics.models.get('reading').datasets.every(d=>d.meta.every(r=>{const source=Analytics.cache.get('learning').grades.find(a=>a.lea===r.lea&&a.building===r.building&&a.subject===({reading:'Eng. Language Arts',math:'Mathematics',science:'Science','social-studies':'Social Studies'})[Analytics.state.learning.measure]&&a.grade===Analytics.state.learning.grade&&Dashboard.matchesGroup(a,Analytics.state.learning.group));return (r.value??null)===(source?.school_pct??null)&&(r.state??null)===(source?.state_pct??null)}))")
                     assert js("Analytics.models.get('reading').refs.every(r=>r.label.includes('grade '+Analytics.state.learning.grade))")
-                    assert js("Analytics.models.get('performance').datasets.every(d=>d.data.every(v=>v===null))")
+                    assert js("Analytics.models.get('grade-comparison').datasets.every((d,i)=>d.meta.every((r,j)=>r.status===Analytics.models.get('reading').datasets[i].meta[j].status))")
+                    assert js("Analytics.models.get('performance').datasets.every((d,i)=>d.data.every((v,j)=>{const r=d.meta[j];return v===null || (r.REPORTABLE>0&&Math.abs(v-100*r[['BELOW_BASIC','BASIC','PROFICIENT','ADVANCED'][i]]/r.REPORTABLE)<1e-9)}))")
         # Every actual student group, including completely withheld combinations.
         groups = js("[...document.querySelector('#canvas-learning [name=group]').options].map(o=>o.value)")
         for group in groups:

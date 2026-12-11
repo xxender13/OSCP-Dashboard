@@ -27,7 +27,7 @@ def run():
         fields['ctl00$ContentPlaceHolder1$btnPublic']='View Public Applications'
         page = session.post(page.url,data=fields,timeout=45);page.raise_for_status()
     assert '/MCDS/' in page.url, 'Public entry did not reach MCDS'
-    students=session.get('https://apps.dese.mo.gov/MCDS/home.aspx?categoryid=2&view=2',timeout=45);students.raise_for_status()
+    students=session.get('https://apps.dese.mo.gov/MCDS/Home.aspx?categoryid=2&view=2',timeout=45);students.raise_for_status()
     links=[urljoin(page.url,t['href']) for markup in (page.text,students.text) for t in BeautifulSoup(markup,'html.parser').select('a[href]')]
     specs=[
         ('2025 State Content Area and Grade All and Disag.xlsx','dese_map_2025_state_grade.xlsx'),

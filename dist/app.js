@@ -18,14 +18,7 @@ const $ = (id) => document.getElementById(id),
       ? v.toLocaleString("en-US", { maximumFractionDigits: 2 })
       : "Not published",
   pct = (v) => (valid(v) ? fmt(v) + "%" : "Not published");
-const missing = (v, s, suffix = "") =>
-  valid(v)
-    ? fmt(v) + suffix
-    : s === "withheld"
-      ? "Not published"
-      : s === "not_applicable"
-        ? "Not tested"
-        : "Not available";
+const missing = (v, s, suffix = "") => valid(v) ? fmt(v) + suffix : ReportingStatus.label(s);
 let dashboardConfig;
 let topics = [
   ["overview", "Overview"],
@@ -651,7 +644,7 @@ function about() {
       card(
         "sources",
         "Where the data comes from",
-        '<p>Missouri Department of Elementary and Secondary Education (DESE).</p><ul><li><a href="https://dese.mo.gov/missouri-school-improvement-program">School performance and growth</a></li><li><a href="https://apps.dese.mo.gov/MCDS/home.aspx">Missouri education data</a></li><li><a href="https://dese.mo.gov/quality-schools/charter-schools">Charter school information and directory</a></li></ul>',
+        '<p>Missouri Department of Elementary and Secondary Education (DESE).</p><ul><li><a href="https://dese.mo.gov/quality-schools/mo-school-improvement-program" target="_blank" rel="noopener noreferrer">Missouri School Improvement Program / APR Information (opens in a new tab)</a></li><li><a href="https://apps.dese.mo.gov/MCDS/Home.aspx" target="_blank" rel="noopener noreferrer">Missouri DESE Data Portal (opens in a new tab)</a></li><li><a href="https://dese.mo.gov/quality-schools/charter-schools">Charter school information and directory</a></li></ul><p>DESE may redirect the Data Portal to its login page. Choose View Public Applications for publicly available reports.</p>',
       ) +
       card(
         "reading-guide",
@@ -916,6 +909,7 @@ const oldRoutes = {
   reach: "students/enrollment",
 };
 async function route() {
+  window.Premium?.navigationClose();
   const [rawPath, queryString = ""] = location.hash.slice(1).split("?");
   let hash = decodeURIComponent(rawPath);
   if (/^programs\//i.test(hash))
@@ -974,12 +968,14 @@ async function route() {
         "measure",
         { lunch: "frl", english: "el", special: "iep" }[section],
       );
+    if (topic === "students" && section === "enrollment") { filterParams.set("measure", "enrollment"); filterParams.set("view", "trend"); }
     await Analytics.mount(topic, filterParams);
     if (active !== topic) return;
     if (innerWidth < 900)
       $("tab-" + topic).scrollIntoView({ inline: "center", block: "nearest" });
-    if (section && section !== "enrollment") {
+    if (section) {
       const aliases = {
+        enrollment: "bridge",
         compare: "grade-comparison",
         lunch: "groups",
         english: "groups",
@@ -990,9 +986,10 @@ async function route() {
         target.closest("details")?.setAttribute("open", "");
         target.classList.add("highlight");
         target.focus({ preventScroll: true });
+        target.scrollIntoView({block:"start"});
       }
     }
-    if (location.hash && !presenting)
+    if (location.hash && !presenting && !section)
       document.querySelector(".tabs").scrollIntoView({ block: "start" });
     return;
   }
@@ -1011,15 +1008,9 @@ async function route() {
             section.replace(/-/g, " "))
         : "");
   if (topic === "schools" && section?.startsWith("school-building-")) {
-    const filters = $("directoryFilters");
-    if (filters) {
-      filters.elements.query.value = "";
-      filters.elements.city.value = "all";
-    }
-    $("directoryTable").innerHTML = table(
-      ["School", "School building", "Grades", "Address"],
-      directoryRows(),
-    );
+    const [, , lea, building] = section.split("-");
+    Premium.openBuilding(lea, building, document.getElementById(section));
+    return;
   }
   const target = section && topic !== "explore" ? $(section) : null;
   if (!section && hash && !presenting) {
@@ -1121,7 +1112,7 @@ async function loadExplorer() {
   if (!packetPromise)
     packetPromise = Promise.all(
       ["core", "demographics", "map"].map(async (n) => {
-        const r = await fetch(`explorer-${n}.json?v=stakeholder-20261210`);
+        const r = await fetch(`explorer-${n}.json?v=remediation-20261210`);
         if (!r.ok) throw Error("Could not load report");
         return r.json();
       }),
@@ -1649,8 +1640,8 @@ function showError(e) {
 async function boot() {
   try {
     const [r, c] = await Promise.all([
-      fetch("summary.json?v=stakeholder-20261210"),
-      fetch("config/dashboards.json?v=stakeholder-20261210"),
+      fetch("summary.json?v=remediation-20261210"),
+      fetch("config/dashboards.json?v=remediation-20261210"),
     ]);
     if (!r.ok) throw Error("Could not load dashboard");
     data = await r.json();

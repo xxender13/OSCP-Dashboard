@@ -107,6 +107,29 @@ window.Premium = (() => {
     dialog.showModal();
     dialog.querySelector(".dialog-close").focus();
   }
+  function openBuilding(lea, building, trigger) {
+    const directory = data.directory.find((r) => r.lea === lea && r.building === building);
+    if (!directory) return;
+    returnFocus = trigger ?? document.activeElement;
+    const network = data.schools.find((r) => r["DESE LEA"] === lea);
+    const record = data.buildings.find((r) => r["DESE LEA"] === lea && r["Building code"] === building);
+    const field = (label, value) => `<dt>${safe(label)}</dt><dd>${safe(value)}</dd>`;
+    const assessments = ["Eng. Language Arts", "Mathematics"].map((subject) => {
+      const r = data.three_levels.map_rows.find((r) => r.lea === lea && r.building === building && r.subject === subject);
+      return field(subject + " proficiency (2025)", valid(r?.PA_PCT) ? fmt(r.PA_PCT) + "%" : ReportingStatus.label(r?.status ?? record?.statuses?.[subject === "Mathematics" ? "MAP Math P+A %" : "MAP ELA P+A %"]));
+    }).join("");
+    dialog.innerHTML = `<div class="metric-dialog-body"><button type="button" class="dialog-close" aria-label="Close building details">×</button><p class="portal-eyebrow">School-building details</p><h2 id="metric-dialog-title">${safe(directory.name)}</h2><dl>${field("Charter network",network?.School)}${field("DESE building identifier",lea + " / " + building)}${field("Location",directory.street + ", " + directory.city)}${field("Directory reporting date",directory.as_of)}${field("Grades",directory.grades)}${field("K–12 enrollment (2025–26 preliminary)",valid(record?.["K–12 prelim"]) ? fmt(record["K–12 prelim"]) : "Not available")}${assessments}</dl><p>Enrollment and assessment periods differ. Building records can share a street address. Missing results are not zero.</p><a class="premium-primary" href="#learning?level=school-buildings&school=${lea}" data-dialog-dashboard>Compare this network's building assessments</a><a class="dialog-methodology" href="#growth?level=school-buildings&school=${lea}" data-dialog-dashboard>View building growth results</a></div>`;
+    dialog.showModal();
+    dialog.querySelector(".dialog-close").focus();
+  }
+  document.addEventListener("click", (event) => {
+    const anchor = event.target.closest('a[href^="#schools/school-building-"]');
+    if (!anchor) return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    const match = anchor.getAttribute("href").match(/school-building-(\d+)-(\d+)/);
+    if (match) openBuilding(match[1],match[2],anchor);
+  }, true);
   dialog.addEventListener("cancel", (event) => {
     event.preventDefault();
     close();
@@ -270,5 +293,6 @@ window.Premium = (() => {
     }),
   );
   decorate();
-  return { open, close, decorate };
+  function navigationClose() { clearTimeout(closingTimer); if (dialog.open) dialog.close(); dialog.classList.remove("closing"); }
+  return { open, openBuilding, navigationClose, close, decorate };
 })();

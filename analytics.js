@@ -1,5 +1,19 @@
 "use strict";
 
+window.ReportingStatus = {
+  labels: {before_sponsorship:"Before SLU sponsorship", withheld:"Suppressed", suppressed:"Suppressed", not_published:"Not published", not_supplied:"Not available", not_available:"Not available", not_eligible:"Not eligible", not_applicable:"Not applicable", not_tested:"Not tested", submission_due:"Awaiting updated submission"},
+  label(status) { return this.labels[status] ?? "Not published"; },
+  assessment(record, fallback = "not_supplied") {
+    if (!record) return fallback;
+    if (record.REPORTABLE === 0) return "not_eligible";
+    if (["PROFICIENT","ADVANCED"].some((key) => record.statuses?.[key] === "withheld")) return "withheld";
+    return record.status ?? record.statuses?.PA_PCT ?? fallback;
+  },
+  historical(lea, year, state, sourceStatus) {
+    return state.history_period !== "earlier" && Number(year) < SponsorshipHistory.start(lea) ? "before_sponsorship" : sourceStatus;
+  },
+};
+
 // Calendar-year observations use the documented portfolio joining year.
 // Exact within-academic-year transition dates are not available.
 window.SponsorshipHistory = {
@@ -141,12 +155,7 @@ window.Analytics = (() => {
         data.schools.findIndex((s) => s["DESE LEA"] === lea),
       )
     ];
-  const gap = (status) =>
-    status === "not_applicable"
-      ? "Not tested"
-      : status === "not_supplied"
-        ? "Not available"
-        : "Not published";
+  const gap = (status) => ReportingStatus.label(status);
   const cell = (value, status, suffix = "%") =>
     valid(value) ? fmt(value) + suffix : gap(status);
   const countText = (n, N, unit = "students") =>
@@ -226,6 +235,10 @@ window.Analytics = (() => {
         }) + "%"
       : "Not published";
   function kpi(label, value, detail, s, year, route = "", level = null) {
+    if (active === "students" && s.history_period !== "earlier" && currentUnits(s).every((u) => Number(s.year) < SponsorshipHistory.start(u.lea))) {
+      value = ReportingStatus.label("before_sponsorship");
+      detail = "Excluded by the selected sponsorship period; retained source records are available with Include Earlier History.";
+    }
     const paired = label === "Reportable tests";
     const displayed = paired
       ? String(value)
@@ -274,11 +287,14 @@ window.Analytics = (() => {
       n = k.numerator;
       N = k.denominator;
     }
+    const missingStatus = units.length === 1 && published.length === 0
+      ? ReportingStatus.historical(units[0].lea,s.year,s,values[0]?.statuses?.value ?? "not_supplied") : null;
     return kpi(
       names[metric],
-      valid(value) ? rate(value) : `${published.length} of ${units.length}`,
+      valid(value) ? rate(value) : missingStatus ? gap(missingStatus) : `${published.length} of ${units.length}`,
       valid(value)
         ? countText(n, N)
+        : missingStatus ? gap(missingStatus) + "; no value is imputed"
         : metric === "iep" && complete
           ? "Single-school percentages"
           : `${levelName(labelLevel(s))} report`,
@@ -606,7 +622,7 @@ window.Analytics = (() => {
     const legend = m.legend
       ? `<ul class="mobile-chart-legend">${m.datasets.map((d) => `<li><i style="background:${colorAt(d, 0)}"></i>${esc(d.label)}</li>`).join("")}</ul>`
       : "";
-    return `<div class="mobile-chart" aria-label="${esc(m.title)}">${legend}<p class="mobile-scale">${m.percent ? "Scale: 0 to 100%" : "Scale: 0 to " + fmt(maximum)}. Full values and reporting status are available in the table.</p>${m.labels.map((label, i) => `<article class="mobile-chart-row"><h4>${m.datasets[0]?.meta?.[i]?.lea ? `<button type="button" class="mobile-chart-label" data-mobile-school="${esc(m.datasets[0].meta[i].lea)}" title="Filter this dashboard to ${esc(label)}">${esc(label)}</button>` : esc(label)}</h4>${m.stacked ? `<div class="mobile-stacked" ${m.datasets.every((d) => !valid(d.data[i])) ? "hidden" : ""} role="img" aria-label="${esc(m.datasets.map((d) => d.label + ": " + (valid(d.data[i]) ? fmt(d.data[i]) + (m.percent ? "%" : "") : gap(d.meta?.[i]?.status))).join("; "))}">${m.datasets.map((d) => (valid(d.data[i]) ? `<span style="width:${(d.data[i] / maximum) * 100}%;background:${colorAt(d, i)}" title="${esc(d.label)}: ${fmt(d.data[i])}${m.percent ? "%" : ""}"></span>` : "")).join("")}</div>${m.datasets.every((d) => !valid(d.data[i])) ? '<p class="mobile-unavailable">See reporting status in the table</p>' : ""}` : m.datasets.map((d) => `<div class="mobile-series"><span>${esc(d.label)}</span>${valid(d.data[i]) ? `<div class="mobile-bar-track"><span style="width:${(d.data[i] / maximum) * 100}%;background:${colorAt(d, i)}"></span></div><strong>${fmt(d.data[i])}${m.percent ? "%" : ""}</strong>` : `<small>${esc(gap(d.meta?.[i]?.status))}</small>`}</div>`).join("")}</article>`).join("")}</div>`;
+    return `<div class="mobile-chart" aria-label="${esc(m.title)}">${legend}<p class="mobile-scale">${m.percent ? "Scale: 0 to 100%" : "Scale: 0 to " + fmt(maximum)}. Full values and reporting status are available in the table.</p>${m.labels.map((label, i) => `<article class="mobile-chart-row"><h4>${m.datasets[0]?.meta?.[i]?.lea ? `<button type="button" class="mobile-chart-label" data-mobile-school="${esc(m.datasets[0].meta[i].lea)}" title="Filter this dashboard to ${esc(label)}">${esc(label)}</button>` : esc(label)}</h4>${m.stacked ? `<div class="mobile-stacked" ${m.datasets.every((d) => !valid(d.data[i])) ? "hidden" : ""} role="img" aria-label="${esc(m.datasets.map((d) => d.label + ": " + (valid(d.data[i]) ? fmt(d.data[i]) + (m.percent ? "%" : "") : gap(d.meta?.[i]?.status))).join("; "))}">${m.datasets.map((d) => (valid(d.data[i]) ? `<span style="width:${(d.data[i] / maximum) * 100}%;background:${colorAt(d, i)}" title="${esc(d.label)}: ${fmt(d.data[i])}${m.percent ? "%" : ""}"></span>` : "")).join("")}</div>${m.datasets.every((d) => !valid(d.data[i])) ? `<p class="mobile-unavailable">${esc(gap(m.datasets[0]?.meta?.[i]?.status))}</p>` : ""}` : m.datasets.map((d) => `<div class="mobile-series"><span>${esc(d.label)}</span>${valid(d.data[i]) ? `<div class="mobile-bar-track"><span style="width:${(d.data[i] / maximum) * 100}%;background:${colorAt(d, i)}"></span></div><strong>${fmt(d.data[i])}${m.percent ? "%" : ""}</strong>` : `<small>${esc(gap(d.meta?.[i]?.status))}</small>`}</div>`).join("")}</article>`).join("")}</div>`;
   }
   function panel(model, s) {
     models.set(model.id, model);
@@ -754,7 +770,8 @@ window.Analytics = (() => {
     if (s.grade && s.grade !== "all") {
       return order(currentUnits(s).map((u) => {
         const r = (cache.get("learning")?.grades ?? []).find((r) => r.lea === u.lea && r.building === u.building && r.subject === subject && String(r.grade) === s.grade && Dashboard.matchesGroup(r, s.group));
-        return {...u, value:r?.school_pct ?? null, n:r?.school_numerator ?? null, N:r?.school_denominator ?? null, status:r?.statuses?.school_pct ?? "not_supplied", state:r?.state_pct, stateN:r?.state_denominator, stateNumerator:r?.state_numerator};
+        const distribution = (cache.get("learning")?.distributions ?? []).find((r) => r.lea === u.lea && r.building === u.building && r.subject === subject && String(r.grade) === s.grade && Dashboard.matchesGroup(r, s.group));
+        return {...u, ...distribution, value:r?.school_pct ?? null, n:r?.school_numerator ?? null, N:r?.school_denominator ?? null, status:ReportingStatus.assessment(distribution, r?.statuses?.school_pct ?? (u.statuses?.[subject === subjects[0] ? "MAP ELA P+A %" : "MAP Math P+A %"] === "not_applicable" ? "not_applicable" : "not_supplied")), state:r?.state_pct, stateN:r?.state_denominator, stateNumerator:r?.state_numerator};
       }), s);
     }
     return order(
@@ -780,11 +797,7 @@ window.Analytics = (() => {
               ? r.PROFICIENT + r.ADVANCED
               : null,
           N: r?.REPORTABLE ?? null,
-          status:
-            r?.status ??
-            u.statuses?.[
-              subject === subjects[0] ? "MAP ELA P+A %" : "MAP Math P+A %"
-            ],
+          status: ReportingStatus.assessment(r, u.statuses?.[subject === subjects[0] ? "MAP ELA P+A %" : "MAP Math P+A %"] === "not_applicable" ? "not_applicable" : "not_supplied"),
         };
       }),
       s,
@@ -1029,7 +1042,7 @@ window.Analytics = (() => {
             value: m?.value ?? null,
             n: m?.numerator,
             N: m?.denominator,
-            status: m?.statuses?.value,
+            status: ReportingStatus.historical(u.lea, s.year, s, m?.statuses?.value),
           };
         }),
         s,
@@ -1113,7 +1126,7 @@ window.Analytics = (() => {
           year,
           SponsorshipHistory.phase({lea:u.lea,year}),
           ...["frl", "el", "iep"].map((m) =>
-            cell(r?.metrics[m]?.value, r?.metrics[m]?.statuses?.value),
+            cell(r?.metrics[m]?.value, ReportingStatus.historical(u.lea, year, s, r?.metrics[m]?.statuses?.value)),
           ),
         ];
       }),
@@ -1160,7 +1173,8 @@ window.Analytics = (() => {
             .find((r) => r.lea === u.lea && r.building === u.building)
             ?.race.find((c) => c.label === category)?.value ?? null,
       ),
-      backgroundColor: units.map((u) => shade(u.lea, i * 0.7)),
+      backgroundColor: units.map((u) => Number(s.year) < SponsorshipHistory.start(u.lea) ? "#9ca3ad" : shade(u.lea, i * 0.7)),
+      borderDash: [4, 3],
       borderColor: i < 6 ? "white" : "#243448",
       borderWidth: i + 1,
       meta: units.map((u) => {
@@ -1170,6 +1184,8 @@ window.Analytics = (() => {
         return {
           ...u,
           year: s.year,
+          phase: SponsorshipHistory.phase({lea:u.lea, year:s.year}),
+          status: ReportingStatus.historical(u.lea, s.year, s, metric?.statuses?.value),
           n: metric?.numerator,
           N: metric?.denominator,
         };
@@ -1180,28 +1196,30 @@ window.Analytics = (() => {
       title: `Race and ethnicity by ${s.level === "schools" ? "school" : "school building"}, ${s.year}`,
       year: s.year,
       summary:
-        "Published percentages are not normalized to 100%. Unfilled space is not a calculated category.",
+        "Published percentages are not normalized to 100%. Unfilled space is not a calculated category. " + SponsorshipHistory.note,
       labels: units.map((r) => r.name),
       datasets,
       stacked: true,
       percent: true,
       legend: true,
       table: publicTable(
-        [levelName(labelLevel(s)), ...categories],
+        [levelName(labelLevel(s)), "Sponsorship period", ...categories],
         [
           ...units.map((u) => [
             resultName(u),
+            SponsorshipHistory.phase({lea:u.lea,year:s.year}),
             ...categories.map((c) => {
               const r = source
                 .find((r) => r.lea === u.lea && r.building === u.building)
                 ?.race.find((r) => r.label === c);
-              return cell(r?.value, r?.status);
+              return cell(r?.value, ReportingStatus.historical(u.lea, s.year, s, r?.status));
             }),
           ]),
           ...(s.reference
             ? [
                 [
                   `<span class="level grey">Missouri · 2024–25</span>`,
+                  "Statewide comparison",
                   ...categories.map((c) =>
                     pct(
                       data.benchmarks[c.toLowerCase().replace(/ /g, "_")]
@@ -1223,7 +1241,7 @@ window.Analytics = (() => {
             (c) => !valid(r?.race.find((r) => r.label === c)?.value),
           );
           return gaps.length
-            ? `<p>${resultName(u)}: ${esc(gaps.join(", "))} — Not published</p>`
+            ? `<p>${resultName(u)}: ${esc(gaps.map((c) => c + ": " + gap(ReportingStatus.historical(u.lea, s.year, s, r?.race.find((x) => x.label === c)?.status))).join("; "))}</p>`
             : "";
         })
         .join("")}</details>`,
@@ -1317,31 +1335,8 @@ window.Analytics = (() => {
       s,
     );
     const bySubject = chosen.map((subject) => {
-      const source = pick(s, all).filter(
-        (r) =>
-          r.level === (s.level === "schools" ? "Charter" : "Building") &&
-          r.subject === subject &&
-          Dashboard.matchesGroup(r, s.group) &&
-          String(r.grade) === s.grade,
-      );
-      return {
-        subject,
-        rows: units.map((u) => {
-          const r = source.find(
-            (r) => r.lea === u.lea && r.building === u.building,
-          );
-          return {
-            ...u,
-            value: r?.school_pct ?? null,
-            n: r?.school_numerator,
-            N: r?.school_denominator,
-            status: r?.statuses?.school_pct,
-            state: r?.state_pct,
-            stateN: r?.state_denominator,
-            stateNumerator: r?.state_numerator,
-          };
-        }),
-      };
+      const source = mapRows(s, subject);
+      return {subject, rows: units.map((u) => source.find((r) => r.lea === u.lea && r.building === u.building))};
     });
     const grades = [
       ...new Set(
@@ -1444,7 +1439,7 @@ window.Analytics = (() => {
       controls: s.measure === "both" ? `<label class="distribution-control">Distribution subject<select data-performance-subject aria-label="Achievement distribution subject"><option value="reading"${s.distribution !== "math" ? " selected" : ""}>Reading</option><option value="math"${s.distribution === "math" ? " selected" : ""}>Math</option></select></label>` : "",
       title: `${chosen.length === 2 ? "Reading and math" : subjectNames[chosen[0]]} performance levels, 2025`,
       summary:
-        s.grade !== "all" ? `Grade/course ${s.grade}: individual achievement-level counts are not available in the supplied grade results. Proficiency remains available above where published. No aggregate distribution is substituted.` : "Each bar requires all four published levels. Missing bars mean Not published: one or more levels are unavailable, withheld or incomplete. No suppressed level is recovered.",
+        `Grade/course: ${s.grade === "all" ? "All Available Grades" : s.grade}. Each bar requires four published achievement counts that sum to the same reportable-test denominator. Percentages use each count divided by that denominator. Missing or suppressed levels are not recovered; no all-grade result is substituted.`,
       labels: units.map((u) => u.name),
       datasets: bySubject.flatMap(({ subject, rows }) =>
         keys.map((k, i) => ({
@@ -1457,21 +1452,21 @@ window.Analytics = (() => {
           borderColor: "white",
           borderWidth: 1 + i,
           pointStyle: markers[i],
-          meta: rows.map((r) => ({ ...r, n: r[k], N: r.REPORTABLE })),
+          meta: rows.map((r) => ({ ...r, n: r[k], N: r.REPORTABLE,
+            status: !complete(r) && keys.some((key) => r.statuses?.[key] === "withheld") ? "withheld" : r.status })),
         })),
       ),
       stacked: true,
       legend: true,
       percent: true,
       table: publicTable(
-        [levelName(labelLevel(s)), "Subject", ...labels],
+        [levelName(labelLevel(s)), "Subject", "Reportable tests", ...labels.flatMap((label)=>[label+" count",label+" %"])],
         bySubject.flatMap(({ subject, rows }) =>
           rows.map((r) => [
             resultName(r),
             subjectNames[subject],
-            ...keys.map((k) =>
-              complete(r) ? pct(r[k + "_PCT"]) : "Not published",
-            ),
+            cell(r.REPORTABLE,r.statuses?.REPORTABLE ?? r.status,""),
+            ...keys.flatMap((k) => [cell(r[k],r.statuses?.[k] ?? r.status,""),cell(r[k+"_PCT"],r.statuses?.[k+"_PCT"] ?? r.statuses?.[k] ?? r.status)]),
           ]),
         ),
       ),
@@ -1648,7 +1643,7 @@ window.Analytics = (() => {
       cache.set(topic, {});
       return {};
     }
-    const response = await fetch(`canvas-${topic}.json?v=stakeholder-20261210`);
+    const response = await fetch(`canvas-${topic}.json?v=remediation-20261210`);
     if (!response.ok) throw Error("Could not load this view");
     const value = await response.json();
     cache.set(topic, value);
@@ -1711,7 +1706,7 @@ window.Analytics = (() => {
         Dashboard.definition(topic).nav_label,
         Dashboard.definition(topic).question,
       ];
-    host.innerHTML = `<div class="analytic-canvas" id="canvas-${topic}" data-canvas="${topic}"><div class="canvas-title"><div><h2>${title}</h2><p>${subtitle}</p></div></div>${Dashboard.levelKey()}${filters(topic, s)}<div class="kpi-strip" aria-label="${topic} key figures">${kpis(topic, s)}</div><div class="analytic-grid">${panels.map((m) => (topic === "learning" && ["math", "grade-comparison", "performance"].includes(m.id) ? `<details class="advanced-analysis"${m.id === "performance" && s.distribution === "math" ? " open" : ""}><summary>${m.id === "performance" ? "Achievement-level distributions" : m.id === "math" ? "Math detail" : "Grade and course comparisons"}<span>Advanced view</span></summary>${panel(m, s)}</details>` : panel(m, s))).join("")}</div><div class="definitions-band" id="${topic === "growth" ? "target" : topic + "-definitions"}"><p>${definitions(topic)}</p><details><summary>How to read this</summary><p>Not published means a numerical result is not published. Not tested means the measure does not apply to the tested grades. Not available means no value is available in this view. No value is imputed or recovered by subtraction. Missouri stays separate from schools and school buildings.</p></details></div>${Dashboard.actions(topic)}</div>${topic === "overview" ? `<details class="canvas-context"><summary>Five things to know, school scorecard and city split</summary>${extraOverview}</details>` : ""}`;
+    host.innerHTML = `<div class="analytic-canvas" id="canvas-${topic}" data-canvas="${topic}"><div class="canvas-title"><div><h2>${title}</h2><p>${subtitle}</p></div></div>${Dashboard.levelKey()}${filters(topic, s)}<div class="kpi-strip" aria-label="${topic} key figures">${kpis(topic, s)}</div><div class="analytic-grid">${panels.map((m) => (topic === "learning" && ["math", "grade-comparison", "performance"].includes(m.id) ? `<details class="advanced-analysis"${m.id === "performance" && s.distribution === "math" ? " open" : ""}><summary>${m.id === "performance" ? "Achievement-level distributions" : m.id === "math" ? "Math detail" : "Grade and course comparisons"}<span>Advanced view</span></summary>${panel(m, s)}</details>` : panel(m, s))).join("")}</div><div class="definitions-band" id="${topic === "growth" ? "target" : topic + "-definitions"}"><p>${definitions(topic)}</p><details><summary>How to read this</summary><p>Before SLU sponsorship identifies a record excluded by the selected portfolio period. Suppressed means the source withholds the value. Not published means no numerical result is published; Not available means the needed record is unavailable. Not eligible and Not applicable identify populations outside the measure. Awaiting updated submission means a new report has not been received. Not tested means no tested grades apply. No value is imputed or recovered by subtraction. Missouri stays separate from schools and school buildings.</p></details></div>${Dashboard.actions(topic)}</div>${topic === "overview" ? `<details class="canvas-context"><summary>Five things to know, school scorecard and city split</summary>${extraOverview}</details>` : ""}`;
     host
       .querySelector("form")
       .addEventListener("submit", (e) => e.preventDefault());

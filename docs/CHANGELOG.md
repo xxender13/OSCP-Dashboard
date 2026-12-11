@@ -1,3 +1,13 @@
+# Final verification remediation
+
+December 10, 2026.
+
+- Corrected all five post-implementation failures: historical composition styling, policy-exclusion labels, original grade achievement distributions, useful building details and official DESE links.
+- Added a separate source-backed grade distribution packet; retained all original numerical fields and the existing numerical-baseline regression.
+- Centralized public status labels, restored meaningful legacy enrollment navigation, and added asserted export/table and building-dialog acceptance checks.
+- Preserved all source workbooks, current Candi figures, rolling submissions, community definitions and SLU branding.
+- Four source/stakeholder questions remain explicitly unverified; see the [85-item verification report](final-verification-report.md).
+
 # Stakeholder feedback resolution
 
 December 10, 2026.

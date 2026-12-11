@@ -134,6 +134,7 @@ def apply_independent_findings(payload,tables):
     # Retain every available new-source subgroup instead of silently limiting
     # it to groups present in the older all-required-content export.
     slices=[]
+    achievement_levels=[]
     network_names={s['DESE LEA']:s['School'] for s in payload['schools']}
     building_names={(r['lea'],r['building']):r['name'] for r in payload['directory']}
     for grade in source['grade_records']:
@@ -151,6 +152,22 @@ def apply_independent_findings(payload,tables):
         item['above_state']=item['school_pct']>item['state_pct'] if observed and expected else None
         item['missingness']={} if observed and expected else {'comparison':{'reason':'missing_grade_components','detail':'Exact subject, group and grade require both published Proficient/Advanced counts and positive Reportable. Missing counts are not reconstructed.'}}
         slices.append(item)
+        # Keep the original proficiency contract unchanged. Achievement counts
+        # have their own packet, keyed by the same exact population.
+        counts = {key: numeric(grade.get(key)) for key in
+                  ('REPORTABLE','BELOW_BASIC','BASIC','PROFICIENT','ADVANCED')}
+        achievement = {key: item[key] for key in
+                       ('lea','building','level','name','subject','category','group','grade','year')}
+        achievement.update(counts)
+        achievement['statuses'] = {key: ('withheld' if grade.get(key) == '*' else
+                                         'reported' if value is not None else 'not_supplied')
+                                   for key, value in counts.items()}
+        for key in ('BELOW_BASIC','BASIC','PROFICIENT','ADVANCED'):
+            achievement[key+'_PCT'] = (100*counts[key]/counts['REPORTABLE']
+                if counts[key] is not None and counts['REPORTABLE'] is not None and counts['REPORTABLE'] > 0 else None)
+            achievement['statuses'][key+'_PCT'] = achievement['statuses'][key] if achievement[key+'_PCT'] is None else 'reported'
+        achievement_levels.append(achievement)
+    payload['grade_achievement_levels'] = achievement_levels
     assert len(slices)==sum(r['level']!='State' for r in source['grade_records'])
     summaries={}
     for subject in ('Eng. Language Arts','Mathematics'):

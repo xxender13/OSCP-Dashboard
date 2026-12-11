@@ -5,7 +5,7 @@ import re
 import unittest
 
 ROOT=Path(__file__).resolve().parent
-FORBIDDEN=re.compile(r'candi|ryan|harshil|abigail|owner|todo|awaiting(?! updated enrollment)|pending|confirmed_by|gala|tracker|audit|qa|supplied source|missing-data|open item|needs clarification|4,081',re.I)
+FORBIDDEN=re.compile(r'candi|ryan|harshil|abigail|owner|todo|awaiting(?! updated (?:enrollment|submission))|pending|confirmed_by|gala|tracker|audit|qa|supplied source|missing-data|open item|needs clarification|4,081',re.I)
 
 class PublicContentTests(unittest.TestCase):
     def test_no_extraction_evidence_in_any_public_packet(self):

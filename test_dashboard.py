@@ -97,7 +97,7 @@ def run():
                 raise AssertionError((expression,js("document.getElementById('loadStatus').textContent"),errors))
             def viewport(w,h=900):cdp('Emulation.setDeviceMetricsOverride',{'width':w,'height':h,'deviceScaleFactor':1,'mobile':False})
             def navigate(path=''):
-                cdp('Page.navigate',{'url':url+path});time.sleep(.2);until("!!window.Dashboard && !!document.getElementById('canvas-'+active) && document.getElementById('loadStatus').hidden")
+                cdp('Page.navigate',{'url':url+path});time.sleep(.2);until("!!window.Dashboard && typeof active!=='undefined' && !!document.getElementById('canvas-'+active) && document.getElementById('loadStatus').hidden")
             def route_to(path):
                 js('location.hash='+json.dumps(path));time.sleep(.18);until("document.getElementById('loadStatus').hidden && !!document.getElementById('canvas-'+active)")
             def change(selector,value,event='change'):
@@ -126,6 +126,8 @@ def run():
             assert not any('explorer-' in r or 'canvas-' in r for r in requested if r.split('?')[0].endswith('.json'))
             from stakeholder_browser_checks import check_stakeholder
             check_stakeholder(js, route_to, change, click, viewport, screenshot, geometry, cdp)
+            from remediation_browser_checks import check_remediation
+            check_remediation(js, route_to, change, click, viewport, screenshot, cdp, until)
             route_to('home')
             for group,target in [('enrollment-schools','enrollment-updates'),('student-demographics','students'),('academic-outcomes','learning'),('community-impact','sponsorships')]:
                 route_to('home');click('#canvas-home [data-portal-dashboard='+group+']');assert js('active')==target

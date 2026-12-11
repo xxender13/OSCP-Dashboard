@@ -1,0 +1,54 @@
+{
+  "python_tests": 75,
+  "javascript_files": 14,
+  "full_browser_suite": "PASS",
+  "acceptance": {
+    "passed": true,
+    "export_table_instances": 128,
+    "building_dialogs": 14,
+    "widths": [
+      320,
+      375,
+      768,
+      1024,
+      1440,
+      1920
+    ],
+    "checks": [
+      "history phase and policy exclusions",
+      "original grade counts and denominators",
+      "keyboard/mobile building details",
+      "legacy enrollment focus",
+      "official external link labels",
+      "every visible panel export/table instance and every whole-view export/print"
+    ]
+  },
+  "official_links": [
+    {
+      "url": "https://apps.dese.mo.gov/MCDS/Home.aspx",
+      "status": 200,
+      "final_url": "https://apps.dese.mo.gov/WebLogin/Login.aspx?ReturnUrl=%2fMCDS%2fHome.aspx",
+      "intended_content": true
+    },
+    {
+      "url": "https://dese.mo.gov/quality-schools/mo-school-improvement-program",
+      "status": 200,
+      "final_url": "https://dese.mo.gov/quality-schools/mo-school-improvement-program",
+      "intended_content": true
+    },
+    {
+      "url": "https://dese.mo.gov/quality-schools/charter-schools",
+      "status": 200,
+      "final_url": "https://dese.mo.gov/quality-schools/charter-schools",
+      "intended_content": true
+    }
+  ],
+  "original_workbooks": 11,
+  "additional_grade_reference_workbooks": 3,
+  "reviewed_enrollment_sources": 2,
+  "baseline_preserved": true,
+  "original_data_packets_numeric_fields_unchanged": 9,
+  "source_grade_slices": 2082,
+  "complete_four_level_populations": 403,
+  "live_deployment": "PENDING"
+}
