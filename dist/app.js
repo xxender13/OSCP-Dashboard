@@ -1112,7 +1112,7 @@ async function loadExplorer() {
   if (!packetPromise)
     packetPromise = Promise.all(
       ["core", "demographics", "map"].map(async (n) => {
-        const r = await fetch(`explorer-${n}.json?v=remediation-20261210`);
+        const r = await fetch(`explorer-${n}.json?v=remediation-20261210-r2`);
         if (!r.ok) throw Error("Could not load report");
         return r.json();
       }),
@@ -1640,8 +1640,8 @@ function showError(e) {
 async function boot() {
   try {
     const [r, c] = await Promise.all([
-      fetch("summary.json?v=remediation-20261210"),
-      fetch("config/dashboards.json?v=remediation-20261210"),
+      fetch("summary.json?v=remediation-20261210-r2"),
+      fetch("config/dashboards.json?v=remediation-20261210-r2"),
     ]);
     if (!r.ok) throw Error("Could not load dashboard");
     data = await r.json();

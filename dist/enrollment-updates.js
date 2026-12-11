@@ -345,7 +345,7 @@ window.EnrollmentUpdates = (() => {
   return {
     load: () =>
       loading ??
-      (loading = fetch("enrollment-updates.json?v=remediation-20261210")
+      (loading = fetch("enrollment-updates.json?v=remediation-20261210-r2")
         .then((r) => {
           if (!r.ok) throw Error("Could not load enrollment updates");
           return r.json();

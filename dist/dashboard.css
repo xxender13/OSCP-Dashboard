@@ -1338,3 +1338,6 @@ header {
     }
   }
 }
+
+/* Status explanations wrap within the same KPI card as numeric values. */
+.mini-kpi strong.status-text { font-size: 1.1rem; line-height: 1.35; white-space: normal; overflow-wrap: anywhere; }

@@ -50,5 +50,12 @@
   "original_data_packets_numeric_fields_unchanged": 9,
   "source_grade_slices": 2082,
   "complete_four_level_populations": 403,
-  "live_deployment": "PENDING"
+  "live_deployment": "PENDING",
+  "historical_exclusion_followup": {
+    "numerator_and_denominator_statuses": "PASS",
+    "empty_chart_policy_explanation": "PASS",
+    "status_card_text_wrapping": "PASS",
+    "browser_regression": "remediation_browser_checks.py: check_remediation",
+    "inspected_capture": "remediation-screenshots/repaired-policy-status.png"
+  }
 }

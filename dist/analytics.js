@@ -200,8 +200,8 @@ window.Analytics = (() => {
           ? [r.building ? resultName(r) : "Not available"]
           : []),
         cell(r[field], r.status, suffix),
-        numberText(r.n),
-        numberText(r.N),
+        cell(r.n, r.status, ""),
+        cell(r.N, r.status, ""),
       ]),
     );
   }
@@ -249,7 +249,7 @@ window.Analytics = (() => {
           )
           .join("")
       : esc(value);
-    return `<a class="mini-kpi" href="#${route || active}"><strong${paired ? ' class="paired-count"' : ""}>${displayed}</strong><span>${esc(label)}</span><small>${esc(detail)}</small><span>${tag(level ?? labelLevel(s))} <span class="year-chip">${esc(year)}</span></span></a>`;
+    return `<a class="mini-kpi" href="#${route || active}"><strong${paired ? ' class="paired-count"' : value === ReportingStatus.label("before_sponsorship") ? ' class="status-text"' : ""}>${displayed}</strong><span>${esc(label)}</span><small>${esc(detail)}</small><span>${tag(level ?? labelLevel(s))} <span class="year-chip">${esc(year)}</span></span></a>`;
   }
   function summaryTile(metric, s, topic = "students") {
     const units = currentUnits(s),
@@ -625,10 +625,13 @@ window.Analytics = (() => {
     return `<div class="mobile-chart" aria-label="${esc(m.title)}">${legend}<p class="mobile-scale">${m.percent ? "Scale: 0 to 100%" : "Scale: 0 to " + fmt(maximum)}. Full values and reporting status are available in the table.</p>${m.labels.map((label, i) => `<article class="mobile-chart-row"><h4>${m.datasets[0]?.meta?.[i]?.lea ? `<button type="button" class="mobile-chart-label" data-mobile-school="${esc(m.datasets[0].meta[i].lea)}" title="Filter this dashboard to ${esc(label)}">${esc(label)}</button>` : esc(label)}</h4>${m.stacked ? `<div class="mobile-stacked" ${m.datasets.every((d) => !valid(d.data[i])) ? "hidden" : ""} role="img" aria-label="${esc(m.datasets.map((d) => d.label + ": " + (valid(d.data[i]) ? fmt(d.data[i]) + (m.percent ? "%" : "") : gap(d.meta?.[i]?.status))).join("; "))}">${m.datasets.map((d) => (valid(d.data[i]) ? `<span style="width:${(d.data[i] / maximum) * 100}%;background:${colorAt(d, i)}" title="${esc(d.label)}: ${fmt(d.data[i])}${m.percent ? "%" : ""}"></span>` : "")).join("")}</div>${m.datasets.every((d) => !valid(d.data[i])) ? `<p class="mobile-unavailable">${esc(gap(m.datasets[0]?.meta?.[i]?.status))}</p>` : ""}` : m.datasets.map((d) => `<div class="mobile-series"><span>${esc(d.label)}</span>${valid(d.data[i]) ? `<div class="mobile-bar-track"><span style="width:${(d.data[i] / maximum) * 100}%;background:${colorAt(d, i)}"></span></div><strong>${fmt(d.data[i])}${m.percent ? "%" : ""}</strong>` : `<small>${esc(gap(d.meta?.[i]?.status))}</small>`}</div>`).join("")}</article>`).join("")}</div>`;
   }
   function panel(model, s) {
+    if (active === "students" && s.history_period !== "earlier" && currentUnits(s).every((u) => Number(s.year) < SponsorshipHistory.start(u.lea))) {
+      model.emptyMessage = "Before SLU sponsorship. Include Earlier History to view retained source observations.";
+    }
     models.set(model.id, model);
     const level = model.level ?? labelLevel(s),
       year = model.year ?? "2025";
-    return `<article class="analytic-panel" id="${model.id}" tabindex="-1" aria-labelledby="${model.id}-title" data-panel><div class="panel-title"><h3 id="${model.id}-title">${esc(model.title)}</h3><span>${tag(level)} <span class="year-chip">${esc(year)}</span></span><details class="panel-menu" data-export-ignore><summary aria-label="Options for ${esc(model.title)}">⋯</summary><div><button data-panel-png="${model.id}">Download PNG</button><button data-panel-csv="${model.id}">Download CSV</button><button data-panel-table="${model.id}" aria-controls="${model.id}-table">View as table</button></div></details></div>${model.controls ?? ""}<p class="chart-summary">${esc(model.summary)}</p><div class="analytic-plot" ${!model.datasets?.some((d) => d.data.some((v) => valid(v))) ? "hidden" : ""}><canvas id="plot-${model.id}" role="img" aria-labelledby="${model.id}-title" aria-describedby="${model.id}-caption"></canvas></div>${mobileChart(model)}${model.html ?? ""}${model.refs?.length ? `<p class="reference-note">${model.refs.map((r) => `${esc(r.label)}: ${fmt(r.value)}% (${r.year ?? 2025}).`).join(" ")}</p>` : ""}${model.datasets?.some((d) => d.data.some((v) => !valid(v))) ? `<details class="availability-note"><summary>About unavailable results</summary><p>Missing results are omitted from bars, never drawn as zero. The accessible table identifies each unpublished or untested result and retains the full school names.</p></details>` : ""}${model.referenceNote ? `<p class="reference-note">${esc(model.referenceNote)}</p>` : ""}${!model.datasets?.some((d) => d.data.some((v) => valid(v))) && !model.html ? '<div class="empty-panel">No published results for this selection</div>' : ""}<div class="panel-caption" id="${model.id}-caption">${tag(level)} · ${esc(year)} · Source: Missouri DESE · ${esc(model.coverage ?? "Reporting counts in table")}</div><details class="panel-table" id="${model.id}-table"><summary>View as table</summary>${model.table ?? ""}<p class="gap-key">Not published · Not tested · Not available</p></details></article>`;
+    return `<article class="analytic-panel" id="${model.id}" tabindex="-1" aria-labelledby="${model.id}-title" data-panel><div class="panel-title"><h3 id="${model.id}-title">${esc(model.title)}</h3><span>${tag(level)} <span class="year-chip">${esc(year)}</span></span><details class="panel-menu" data-export-ignore><summary aria-label="Options for ${esc(model.title)}">⋯</summary><div><button data-panel-png="${model.id}">Download PNG</button><button data-panel-csv="${model.id}">Download CSV</button><button data-panel-table="${model.id}" aria-controls="${model.id}-table">View as table</button></div></details></div>${model.controls ?? ""}<p class="chart-summary">${esc(model.summary)}</p><div class="analytic-plot" ${!model.datasets?.some((d) => d.data.some((v) => valid(v))) ? "hidden" : ""}><canvas id="plot-${model.id}" role="img" aria-labelledby="${model.id}-title" aria-describedby="${model.id}-caption"></canvas></div>${mobileChart(model)}${model.html ?? ""}${model.refs?.length ? `<p class="reference-note">${model.refs.map((r) => `${esc(r.label)}: ${fmt(r.value)}% (${r.year ?? 2025}).`).join(" ")}</p>` : ""}${model.datasets?.some((d) => d.data.some((v) => !valid(v))) ? `<details class="availability-note"><summary>About unavailable results</summary><p>Missing results are omitted from bars, never drawn as zero. The accessible table identifies each unpublished or untested result and retains the full school names.</p></details>` : ""}${model.referenceNote ? `<p class="reference-note">${esc(model.referenceNote)}</p>` : ""}${!model.datasets?.some((d) => d.data.some((v) => valid(v))) && !model.html ? `<div class="empty-panel">${esc(model.emptyMessage ?? "No published results for this selection")}</div>` : ""}<div class="panel-caption" id="${model.id}-caption">${tag(level)} · ${esc(year)} · Source: Missouri DESE · ${esc(model.coverage ?? "Reporting counts in table")}</div><details class="panel-table" id="${model.id}-table"><summary>View as table</summary>${model.table ?? ""}<p class="gap-key">Not published · Not tested · Not available</p></details></article>`;
   }
   function currentEnrollment(s) {
     const rows = order(
@@ -1643,7 +1646,7 @@ window.Analytics = (() => {
       cache.set(topic, {});
       return {};
     }
-    const response = await fetch(`canvas-${topic}.json?v=remediation-20261210`);
+    const response = await fetch(`canvas-${topic}.json?v=remediation-20261210-r2`);
     if (!response.ok) throw Error("Could not load this view");
     const value = await response.json();
     cache.set(topic, value);
