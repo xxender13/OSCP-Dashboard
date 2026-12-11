@@ -268,22 +268,22 @@ function directoryRows(q = "", city = "all") {
         (city === "all" || b.city === city) &&
         normalize(b.name + " " + school(b.lea).School).includes(normalize(q)),
     )
-    .sort((a, b) => school(a.lea).School.localeCompare(school(b.lea).School))
+    .sort((a, b) => PublicDisplay.compareSchools(a, b))
     .map((b) => [
       link(b.lea),
       `<a id="school-building-${b.lea}-${b.building}" href="#schools/school-building-${b.lea}-${b.building}">${esc(b.name)}</a>`,
       esc(b.grades),
-      esc(b.street + ", " + b.city),
+      esc(b.display_address),
     ]);
 }
 function schools() {
-  const profiles = data.schools
+  const profiles = data.schools.slice().sort((a,b)=>PublicDisplay.compareSchools(a,b))
     .map((s) => {
       const p = data.three_levels.profiles.find((p) => p.lea === s["DESE LEA"]);
       return card(
         "profile-" + p.lea,
         s.School,
-        `<dl><dt>City</dt><dd>${p.city}</dd><dt>Opened</dt><dd>${esc(s["Opened school year"])}</dd><dt>Joined SLU</dt><dd>${p.joined}</dd><dt>Grades</dt><dd>${esc(p.grades.join(", "))}</dd><dt>School buildings</dt><dd>${p.building_count}</dd><dt>K–12 students enrolled</dt><dd>${fmt(s["2025–26 K–12"])}</dd></dl>`,
+        `<dl><dt>City</dt><dd>${p.city}</dd><dt>Opened</dt><dd>${esc(s["Opened school year"])}</dd><dt>Joined SLU</dt><dd>${p.joined}</dd><dt>Grades</dt><dd>${esc(p.grades.join(", "))}</dd><dt>School buildings</dt><dd>${p.building_count}</dd><dt>Students enrolled</dt><dd>${fmt(s["2025–26 K–12"])}</dd></dl>`,
         "School",
         "2025–26 preliminary",
         "1 of 6 reported",
@@ -639,7 +639,7 @@ function about() {
       card(
         "years",
         "Data years",
-        "<p>Enrollment: 2025–26 preliminary. Student groups, MAP and growth: 2025. Missouri student-group context: 2024–25. Directory: June 30, 2026. Enrollment history: 2007–2025</p>",
+        "<p>Enrollment: 2025–26 preliminary. Student groups, MAP and growth: 2025. Missouri student-group context: 2024–25. Directory: June 30, 2026. Enrollment history: 2007–2025. Rolling 2026–27 enrollment submissions cover reporting schools only and remain separate from the 2025–26 baseline.</p>",
       ) +
       card(
         "sources",
@@ -661,7 +661,7 @@ function about() {
       card(
         "cite",
         "How to cite",
-        "<p>Saint Louis University, Office of Sponsored Charter Partnerships. School & Community Impact Portal. Missouri DESE data; include the measure, reporting level, source year and access date.</p>",
+        "<p>Saint Louis University, Office of School and Community Partnerships. School & Community Impact Portal. Missouri DESE data; include the measure, reporting level, source year and access date.</p>",
       ),
   );
 }
@@ -1112,7 +1112,7 @@ async function loadExplorer() {
   if (!packetPromise)
     packetPromise = Promise.all(
       ["core", "demographics", "map"].map(async (n) => {
-        const r = await fetch(`explorer-${n}.json?v=remediation-20261210-r2`);
+        const r = await fetch(`explorer-${n}.json?v=public-20261210-r3`);
         if (!r.ok) throw Error("Could not load report");
         return r.json();
       }),
@@ -1264,7 +1264,7 @@ function updateReport() {
         link(r.lea),
         `<a href="#schools/school-building-${r.lea}-${r.building}">${esc(r.name)}</a>`,
         esc(r.grades),
-        esc(r.street + ", " + r.city),
+        esc(r.display_address),
       ]);
   } else if (reportActive === "growth") {
     const r = data.growth.filter((r) => chosen(r) && r.subject === s.subject);
@@ -1640,8 +1640,8 @@ function showError(e) {
 async function boot() {
   try {
     const [r, c] = await Promise.all([
-      fetch("summary.json?v=remediation-20261210-r2"),
-      fetch("config/dashboards.json?v=remediation-20261210-r2"),
+      fetch("summary.json?v=public-20261210-r3"),
+      fetch("config/dashboards.json?v=public-20261210-r3"),
     ]);
     if (!r.ok) throw Error("Could not load dashboard");
     data = await r.json();

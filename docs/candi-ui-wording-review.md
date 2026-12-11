@@ -1,0 +1,80 @@
+# Candi UI and wording review
+
+December 10, 2026 (America/Chicago). Previous release: `4ebea00`.
+
+Reviewed **16 requirement groups** from the current request: **8 wording corrections, 3 UI corrections, 4 previously implemented quality requirements revalidated, 1 source-review limitation**. Fifteen groups are Resolved; one is Resolved with limitation. These are grouped requirements, not an invented count of unseen screenshot annotations.
+
+The provided `OSCP Dashboard.pdf` is Mary's 36-page text review. Its text was extracted, no PDF annotation objects were present, and its first page was raster-inspected. Separate Candi annotated screenshots were not attached or found among the supplied sources. Screenshot references below therefore identify the exact sections of the user's current instructions. All explicit actionable corrections in those instructions were applied. Additional unseen highlighted phrases cannot be certified; their original screenshots are the evidence needed.
+
+## Change register
+
+| ID / category | Screenshot/comment reference | Original text or behavior | Correction | Data source | Files modified | Test evidence | Status |
+|---|---|---|---|---|---|---|---|
+| C01 / Wording | Section 2: approved office name | Office of Sponsored Charter Partnerships | Office of School and Community Partnerships, Saint Louis University | Stakeholder confirmation | index.html; explorer.html; portal.js; app.js; config/dashboards.json; README.md; branding/social-preview.html | test_office_identity_and_funding_card; check_candi; PDF checks | Resolved |
+| C02 / UI | Section 3: add $100,000 funding card | Three homepage cards | Four aligned responsive cards; ~$100,000 annual sponsorships, approximately 15 organizations, fiscal-year estimate; useful detail dialog | Confirmed community sponsorship summary | portal.js; portal.css; premium.js | check_candi across six widths; PDF funding checks | Resolved |
+| C03 / Wording | Section 4: alphabetize using T in The | The Biome was second in source lists | Central stable network ordering: Lafayette, City Garden, Frontier, Genesis, Hope, The Biome School; explicit value ranking retained | Stakeholder-approved default order; DESE identifiers | public_display.py; public-display.js; analytics.js; app.js; public_package.py; enrollment_updates.py | test_network_order_and_source_preservation; test_public_school_order_and_grades; check_candi | Resolved |
+| C04 / Wording | Section 5: remove leading grade zeros | 06-08; 09-12; K-05; PK-05; PK-08; 01-08; PK-K | 6–8; 9–12; K–5; PK–5; PK–8; 1–8; PK–K; multiple ranges formatted independently | Original directory grade spans | public_display.py; public-display.js; public_package.py | test_grade_display; test_javascript_formatter_and_order; browser directory/CSV; PDF checks | Resolved |
+| C05 / Wording | Section 6: capitalize City Garden acronyms | Expanded EAEC/ECEC display labels | City Garden Montessori EAEC (115911/6956); City Garden Montessori ECEC (115911/6955); separate records retained | Stakeholder labels and official directory IDs | display_names.py | test_city_garden_and_network_names; directory/CSV/dialog/PDF checks | Resolved |
+| C06 / Wording | Section 7: add MO and verified ZIPs | Street and city only | Complete street, city, MO ZIP+4 on all 14 records; no reassignment or guessed ZIP | Original directory workbook SCHZIP; dated June 2026 directory for Hope conflict | public_display.py; app.js; dashboard.js; premium.js | test_all_directory_addresses_against_original_sources; check_candi; PDF checks | Resolved |
+| C07 / UI | Section 8: consistent school profile labels/spacing | K–12 students enrolled; inconsistent grade text/order | City; Opened; Joined SLU; Grades; School buildings; Students enrolled. All six profiles retain dates, counts and baseline notes | Verified six-network profiles and baseline | app.js; public_display.py | check_candi all profile labels, order and six widths; original numerical hash | Resolved |
+| C08 / Source limitation | Section 9: every red-highlighted phrase | Separate Candi annotated screenshots not attached | All explicit corrections in this request applied; unseen red highlights cannot be independently inventoried | User-provided text; Mary review PDF text (36 pages, no annotation objects), raster page 1 inspected | docs/candi-ui-wording-review.md | Available text reviewed; separate original Candi screenshots needed for any additional highlights | Resolved with limitation |
+| C09 / Wording | Section 10: homepage wording and five work categories | Previous office name in About OSCP | Approved office identity; hero meaning, four dashboard links, five initiative categories and cautious source descriptions preserved | Stakeholder-approved identity and existing verified content | portal.js; config/dashboards.json | Homepage screenshots; check_candi; original dashboard navigation tests | Resolved |
+| C10 / Revalidated | Section 11: baseline values and presentation | Verified baseline already implemented | Original 6/14/3953; 32.07%; 61.06%; 46.95%; 49.69%; 7/13 and 5/13 retained; school order consistent | Independent data audit and KPI definitions | public display ordering; existing dashboard.js/analytics.js | Existing baseline browser assertions; numerical hash; baseline screenshots/PDF | Resolved |
+| C11 / Wording | Section 12: About definitions/years/citation | Former office name in citation; rolling period omitted from years paragraph | Approved institutional citation; measure/year/level/access-date guidance; rolling 2026–27 explicitly separate; source links preserved | Official DESE and reviewed submissions | app.js; index.html; explorer.html | check_candi About; official URL HTTP verification; PDF citation check | Resolved |
+| C12 / Wording | Section 13: funding labels and definitions | Confirmed program figures already implemented | 10 students/~$25,000 committed AY 2026–27; iSCORE Outreach 20/$5,000 FY; ~15/~$100,000 FY. No duplicate addition or summed expenditure | Confirmed stakeholder support summary, separate from tracker | portal.js; premium.js; existing support data unchanged | Existing funding tests; exact numeric/status packet comparison; homepage/community/PDF checks | Resolved |
+| C13 / Revalidated | Section 14: contrast, spacing and mobile view | Existing light SLU portal | White cards, SLU blue headings, readable labels retained under dark preference; responsive four-card layout checked | Rendered browser and current approved artwork | portal.css; existing premium.css | check_candi six widths and dark preference; inspected desktop/mobile screenshots | Resolved |
+| C14 / UI | Section 14: print/PDF | Print title-bar subtitles were dark against blue | Print-specific white subtitle text; four homepage metrics, approved names, formatted grades and verified addresses retained in PDFs | Actual generated Chrome PDFs | dashboard.css; portal.css; candi_browser_checks.py; test_dashboard.py | Full PDF generation/page-count checks; check_candi_pdfs; inspected raster captures | Resolved |
+| C15 / Revalidated | Section 14: presentation mode | Existing presentation controls | Presentation behavior and current identity retained; no extra animation or duplicate actions | Current portal presentation architecture | existing presentation controls and shared labels | Full browser presentation checks; inspected presentation screenshots | Resolved |
+| C16 / Revalidated | Sections 15–16: preserve earlier corrections/data | Previously validated reporting features | Historical sponsorship toggles, visible grade selector, source-backed distributions, 14 building dialogs, charts/exports and separate rolling enrollment retained | Original sources, reviewed submissions, independent snapshot | Shared presentation layer and targeted tests; original sources untouched | 82 Python tests; 16 JS checks; full browser including prior remediation; 11 original workbook integrity checks | Resolved |
+
+## Source verification and unchanged data
+
+- The approved identity is **Office of School and Community Partnerships, Saint Louis University**. Current public HTML, configuration, page titles/metadata, footer, About, citations, dialogs, print and presentation use it. The sharing image was re-rendered from HTML with the approved wording. Both official SVGs remain byte-for-byte unchanged; no university artwork was edited.
+- All **11 original Excel workbooks** pass the existing byte-integrity verification. All three additional assessment reference hashes and both reviewed enrollment originals remain unchanged.
+- The original numerical baseline test retains its original expected hash. Numeric values, population keys, statuses and nulls across all nine pre-existing public data packets match `4ebea00` after normalizing only the requested presentation order. Source-to-public grade tests now join exact population keys rather than relying on list positions; every numerator, denominator, status and percentage is still checked.
+- **6 networks, 14 DESE building records and 12 street addresses** remain distinct. Preliminary 2025–26 K–12 enrollment is **3,953**; rolling 2026–27 is **1,629 across 2 of 6**, with four awaiting submissions. Demographics, MAP and APR values/denominators are unchanged. Growth target attainment describes eligible buildings, not students improving.
+- SLU SOE: **10 / ~$25,000 committed / AY 2026–27**. Outreach Program Scholarships applies only to **iSCORE: 20 / $5,000 per fiscal year**. Community: **~15 organizations / ~$100,000 per fiscal year**, already including the added sponsorship. No combined annual expenditure, extra addition, invented payment or Gala reconciliation.
+- Existing engagement participation definitions, planned/reported categories, historical sponsorship periods, grade selector, matched Missouri comparisons and source-backed achievement distributions are retained.
+
+## All 14 directory addresses
+
+ZIP codes are checked against `SCHZIP` in the original DESE directory workbook. Hope's current location/ZIP is supported by the dated June 2026 official directory, which already overrode the older location in the verified pipeline. ZIP+4 is preserved where supplied. This verifies reported directory values, not an independent USPS delivery determination.
+
+| DESE network / building | Public building name | Public address | Evidence |
+|---|---|---|---|
+| 048914/1920 | AcadÃ©mie Lafayette Armour IHS | 201 East Armour Boulevard, Kansas City, MO 64113-1205 | Original DESE directory SCHZIP and building identifier |
+| 048914/1910 | AcadÃ©mie Lafayette Armour IMS | 201 E Armour Blvd, Kansas City, MO 64111-1205 | Original DESE directory SCHZIP and building identifier |
+| 048914/6941 | AcadÃ©mie Lafayette Cherry Elementary | 3421 Cherry St, Kansas City, MO 64109-2269 | Original DESE directory SCHZIP and building identifier |
+| 048914/6940 | AcadÃ©mie Lafayette Oak Elementary | 6903 Oak Street, Kansas City, MO 64113-2530 | Original DESE directory SCHZIP and building identifier |
+| 115911/6956 | City Garden Montessori EAEC | 4209 Folsom, St. Louis, MO 63110-2206 | Original DESE directory SCHZIP and building identifier |
+| 115911/6955 | City Garden Montessori ECEC | 1618 Tower Grove Avenue, St. Louis, MO 63110-3715 | Original DESE directory SCHZIP and building identifier |
+| 048922/3940 | Frontier School of Excellence â€” Middle | 5605 Troost Avenue, Kansas City, MO 64110-2823 | Original DESE directory SCHZIP and building identifier |
+| 048922/1920 | Frontier School of Excellence â€” Upper | 5605 Troost Avenue, Kansas City, MO 64110-2823 | Original DESE directory SCHZIP and building identifier |
+| 048922/3935 | Frontier School of Innovation â€” Middle | 1575 Universal Dr., Kansas City, MO 64120-1302 | Original DESE directory SCHZIP and building identifier |
+| 048922/6975 | Frontier School of Innovation â€” Elementary | 6700 Corporate Drive, Kansas City, MO 64120-1302 | Original DESE directory SCHZIP and building identifier |
+| 048922/1985 | Frontier STEM High School | 6455 E Commerce Ave., Kansas City, MO 64120-2164 | Original DESE directory SCHZIP and building identifier |
+| 048905/1945 | Genesis School | 3800 E 44th St., Kansas City, MO 64130-2168 | Original DESE directory SCHZIP and building identifier |
+| 048925/6985 | Hope Leadership Academy | 2800 E. Linwood Boulevard, Kansas City, MO 64128-1544 | Dated June 2026 DESE directory |
+| 115926/6905 | The Biome School | 4471 Olive Street, St. Louis, MO 63108-1807 | Original DESE directory SCHZIP and building identifier |
+
+The authoritative supplied directory reports different ZIPs for Armour IMS (`64111-1205`) and Armour IHS (`64113-1205`) despite the shared normalized street address. This documented source conflict is preserved by building identifier; the example ZIP in the request was not copied to both. The directory's Folsom secondary-address duplication is not assigned to ECEC. EAEC remains **6956 / 4209 Folsom**; ECEC remains **6955 / 1618 Tower Grove Avenue**.
+
+## Validation and visual evidence
+
+- `python build.py --report`: passed. Existing warning about the two unavailable older enrollment workbooks remains documented in the previous audit; no data was invented.
+- `python -m unittest discover`: **82 passed**. New tests cover the office identity, homepage funding, Python/JS school ordering, grade formatting (including preserving the assessment array), City Garden labels, every address/ZIP against source, and approved public school lists.
+- `node --check`: **16 source/deployed JavaScript files passed**.
+- `python test_dashboard.py`: full existing suite plus `check_candi`; all earlier stakeholder and remediation checks remain included. Six widths: **320, 375, 768, 1024, 1440, 1920**. All 14 building dialogs and 128 panel export/table actions retain asserted postconditions.
+- `check_candi_pdfs`: actual Chrome home/schools/About/baseline PDFs checked for approved identity, funding, fiscal period, EAEC/ECEC, ZIPs and grade labels. Existing PDF page-count/content, presentation, PNG/CSV, keyboard/focus, navigation, filters, embed and fallback checks pass.
+- Dark preference was emulated in Chrome; the established light SLU design remains readable. Desktop/mobile screenshots, presentation captures and rasterized PDF pages were opened and inspected. Source logos were inspected through their rendered output, not modified.
+- Both official DESE links return HTTP **200**: [Missouri DESE Data Portal](https://apps.dese.mo.gov/MCDS/Home.aspx) redirects to the official login/public-applications chooser; [Missouri School Improvement Program](https://dese.mo.gov/quality-schools/mo-school-improvement-program) remains the intended MSIP/APR page.
+
+Before screenshots: [candi-review-screenshots/before](candi-review-screenshots/before/). After screenshots and inspected PDFs: [candi-review-screenshots/after](candi-review-screenshots/after/). Additional full-dashboard captures remain in [dashboard-screenshots](dashboard-screenshots/). Local execution logs are in `qa/candi-review/`; durable release evidence is [candi-review-evidence.json](candi-review-evidence.json).
+
+## Deployment and remaining limitations
+
+The unrelated pre-existing internal dataset was restored byte-for-byte and excluded from commits. Original workbooks and approved SVGs remain untouched. Source and generated presentation packets change together; neither older reporting periods nor verified calculations are overwritten.
+
+Local validation passed. GitHub Pages release verification is pending the authorized code push; deployment is not yet claimed complete.
+
+Remaining source limitations: separate Candi screenshot originals are needed to verify any additional red highlights; the source-reported Armour ZIP discrepancy is disclosed above. Earlier exact historical sponsorship dates, individual added sponsorship amount reconciliation, absent older enrollment originals and Mary Ongoing Programs wording remain documented in the prior final verification report. This presentation release does not fabricate resolutions to those source questions.

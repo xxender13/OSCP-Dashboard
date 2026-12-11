@@ -11,8 +11,8 @@ DISPLAY_NAMES = {
     'Academie Lafayette Armour IMS': 'Académie Lafayette Armour IMS',
     'Academie Lafayette Cherry Elem': 'Académie Lafayette Cherry Elementary',
     'Academie Lafayette Oak Elem': 'Académie Lafayette Oak Elementary',
-    'City Garden Montessori Eaec': 'City Garden Montessori Elementary and Adolescent Education Center',
-    'City Garden Montessori Ecec': 'City Garden Montessori Early Childhood Education Center',
+    'City Garden Montessori Eaec': 'City Garden Montessori EAEC',
+    'City Garden Montessori Ecec': 'City Garden Montessori ECEC',
     'Frontier Schl Of Excellence-M': 'Frontier School of Excellence — Middle',
     'Frontier Schl Of Excellence-U': 'Frontier School of Excellence — Upper',
     'Frontier Schl Of Innovation-M': 'Frontier School of Innovation — Middle',
@@ -28,7 +28,8 @@ def _key(value):
 
 _NAMES = {_key(k): v for k, v in DISPLAY_NAMES.items()}
 _NAMES.update({_key(v): v for v in DISPLAY_NAMES.values()})
-_NAMES.update({_key(v): v for v in ('Genesis School Inc.', 'Hope Leadership Academy', 'The Biome')})
+_NAMES.update({_key('City Garden Montessori Elementary and Adolescent Education Center'): 'City Garden Montessori EAEC', _key('City Garden Montessori Early Childhood Education Center'): 'City Garden Montessori ECEC', _key('The Biome'): 'The Biome School', _key('Genesis School Inc.'): 'Genesis School'})
+_NAMES.update({_key(v): v for v in ('Hope Leadership Academy', 'The Biome School', 'Genesis School')})
 
 
 def display_names(value):

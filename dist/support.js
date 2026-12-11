@@ -697,7 +697,7 @@ window.Support = (() => {
   return {
     load: () =>
       loading ??
-      (loading = fetch("support-data.json?v=remediation-20261210-r2")
+      (loading = fetch("support-data.json?v=public-20261210-r3")
         .then((r) => {
           if (!r.ok) throw Error("Could not load support data");
           return r.json();

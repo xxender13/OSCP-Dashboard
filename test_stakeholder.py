@@ -36,7 +36,12 @@ for(const school of data.schools) for(const year of [school['SLU sponsor since']
         rows = self.packet('canvas-learning.json')['grades']
         self.assertEqual({r['grade'] for r in rows}, {'3','4','5','6','7','8','A1','A2','B1','E1','E2','GV'})
         self.assertEqual({r['subject'] for r in rows}, {'Eng. Language Arts','Mathematics','Science','Social Studies'})
-        for row, before in zip(rows, original['matched_map']['grade_slices']):
+        identity = lambda r: tuple(str(r.get(k)) for k in ('lea','building','grade','subject','category','group'))
+        original_by_key = {identity(r):r for r in original['matched_map']['grade_slices']}
+        self.assertEqual(len(original_by_key), len(original['matched_map']['grade_slices']))
+        self.assertEqual({identity(r) for r in rows}, set(original_by_key))
+        for row in rows:
+            before = original_by_key[identity(row)]
             for key in ('lea','building','level','year','subject','grade','category','group',
                         'school_pct','school_numerator','school_denominator',
                         'state_pct','state_numerator','state_denominator','statuses'):

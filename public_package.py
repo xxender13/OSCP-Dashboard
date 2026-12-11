@@ -1,7 +1,7 @@
 """Allowlisted public packets; calculations remain in the existing pipeline."""
 import json
 import re
-from display_names import display_names
+from public_display import public_display
 from pathlib import Path
 
 PRIVATE = re.compile(r'candi|ryan|harshil|abigail|owner|todo|awaiting(?! updated (?:enrollment|submission))|pending|confirmed_by|gala|tracker|audit|qa|supplied source|missing-data|open item|needs clarification|4,081', re.I)
@@ -49,7 +49,7 @@ def package(payload, root):
     packets['canvas-students.json'] = {'history':history['records']}
     packets['canvas-learning.json'] = {'grades':payload['matched_map']['grade_slices'],'assessments':payload['assessments'], 'distributions':payload['grade_achievement_levels']}
     for name, packet in packets.items():
-        encoded = json.dumps(display_names(public(packet)),ensure_ascii=False,separators=(',',':')).encode()
+        encoded = json.dumps(public_display(public(packet)),ensure_ascii=False,separators=(',',':')).encode()
         if name=='summary.json':
             assert len(encoded)<400000
         (dist/name).write_bytes(encoded)

@@ -120,7 +120,7 @@ def run():
             assert js("document.getElementById('home-intro').innerText")==js('dashboardConfig.intro')
             assert len(js('dashboardConfig.intro').split())<=60
             assert js("document.querySelectorAll('#canvas-home [data-portal-dashboard]').length")==4
-            assert js("document.querySelectorAll('#canvas-home .portal-glance article').length")==3
+            assert js("document.querySelectorAll('#canvas-home .portal-glance article').length")==4
             assert js("document.querySelectorAll('#canvas-home canvas,#canvas-home table').length")==0
             assert '3,953' in js("document.getElementById('canvas-home').innerText")
             assert not any('explorer-' in r or 'canvas-' in r for r in requested if r.split('?')[0].endswith('.json'))
@@ -128,11 +128,13 @@ def run():
             check_stakeholder(js, route_to, change, click, viewport, screenshot, geometry, cdp)
             from remediation_browser_checks import check_remediation
             check_remediation(js, route_to, change, click, viewport, screenshot, cdp, until)
+            from candi_browser_checks import check_candi
+            check_candi(js, route_to, click, viewport, screenshot, cdp)
             route_to('home')
             for group,target in [('enrollment-schools','enrollment-updates'),('student-demographics','students'),('academic-outcomes','learning'),('community-impact','sponsorships')]:
                 route_to('home');click('#canvas-home [data-portal-dashboard='+group+']');assert js('active')==target
                 if group=='community-impact':assert not js("document.querySelector('[data-support-view=engagement]').hidden")
-            for index,target in enumerate(['#schools','#schools/directory','#baseline-overview']):
+            for index,target in enumerate(['#schools','#schools/directory','#baseline-overview','#sponsorships?view=community']):
                 route_to('home');click('.portal-glance article:nth-child('+str(index+1)+') .metric-detail-trigger')
                 assert js("document.querySelector('[data-dialog-dashboard]').getAttribute('href')")==target
                 click('.dialog-close')
@@ -520,6 +522,8 @@ def run():
                 if topic=='schools':
                     assert '3,247' in printed and '706' in printed,(topic,'city totals clipped')
                 if topic not in ['home','dashboards']:assert js('(Dashboard.definition('+json.dumps(topic)+').title??Dashboard.definition('+json.dumps(topic)+').nav_label)') in printed,(topic,printed[:150])
+            from candi_browser_checks import check_candi_pdfs
+            check_candi_pdfs(shots)
             js('delete document.body.dataset.printCanvas');cdp('Emulation.setEmulatedMedia',{'media':'screen'})
             navigate('?embed=1');assert js("getComputedStyle(document.querySelector('header')).display")=='none'
             message=js("new Promise(resolve=>{let f=document.createElement('iframe');f.id='embed-test';window.addEventListener('message',function receive(e){if(e.source===f.contentWindow){window.removeEventListener('message',receive);resolve(e.data)}});f.src=location.origin+location.pathname+'?embed=1';document.body.appendChild(f);setTimeout(()=>resolve(null),5000)})")

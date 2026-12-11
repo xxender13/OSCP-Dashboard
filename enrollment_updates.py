@@ -341,6 +341,8 @@ def package_updates(payload, root=ROOT):
     annotate(packet)
     validate_nulls(packet)
     from public_package import PRIVATE
+    from public_display import public_display
+    packet = public_display(packet)
     encoded = json.dumps(packet, ensure_ascii=False, separators=(',', ':'))
     if PRIVATE.search(encoded):
         raise ValueError('Private text in enrollment packet')

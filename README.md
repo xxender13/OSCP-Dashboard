@@ -1,6 +1,6 @@
 # School & Community Impact Portal
 
-Saint Louis University - Office of Sponsored Charter Partnerships
+Saint Louis University - Office of School and Community Partnerships
 
 Explore six sponsored charter schools, their 14 school buildings at 12 street addresses, and reported student results. Missouri is a separate comparison. These descriptive figures do not establish an effect of SLU sponsorship.
 
@@ -47,3 +47,5 @@ The 2026-27 enrollment dashboard uses charts and status cards instead of tables:
 Stakeholder resolution: history defaults to each network's documented SLU sponsorship start, with an optional gray/dashed earlier-history view. Academic Outcomes has primary Grade and Student group controls, All Available Grades, twelve grade/course codes, and Reading, Mathematics, Science and Social Studies. Individual grades use exact-year/subject/grade/group Missouri values; unavailable achievement-level distributions are explained. [Change register and validation](docs/stakeholder-feedback-resolution.md).
 
 Final remediation: source-backed grade achievement distributions now carry original category counts and reportable denominators separately from the preserved proficiency packet. Historical composition and missing-value labels retain sponsorship phase; building links open accessible detail dialogs. Official DESE portal/APR links and the full 85-item release status are documented in [final verification](docs/final-verification-report.md).
+
+Candi public wording update: the approved office name is **Office of School and Community Partnerships, Saint Louis University**. The homepage includes the separate annual community sponsorship estimate; school lists, grade spans, City Garden acronyms and source-backed directory addresses use consistent public presentation. See the [review register and evidence](docs/candi-ui-wording-review.md).

@@ -28,7 +28,12 @@ class AnalyticDataTests(unittest.TestCase):
         public=json.loads((ROOT/'dist/canvas-learning.json').read_text(encoding='utf8'))
         validate_nulls(public)
         self.assertEqual(len(public['grades']),len(original))
-        for row,before in zip(public['grades'],original):
+        identity = lambda r: tuple(str(r.get(k)) for k in ('lea','building','grade','subject','category','group'))
+        original_by_key = {identity(r):r for r in original}
+        self.assertEqual(len(original_by_key), len(original))
+        self.assertEqual({identity(r) for r in public['grades']}, set(original_by_key))
+        for row in public['grades']:
+            before = original_by_key[identity(row)]
             for field in ('lea','building','grade','subject','school_pct','state_pct','school_numerator','school_denominator','statuses'):
                 self.assertEqual(row.get(field),before.get(field))
 

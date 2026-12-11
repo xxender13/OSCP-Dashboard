@@ -49,15 +49,16 @@ window.Premium = (() => {
       card.querySelector(".year-chip")?.textContent ??
       card.querySelector("p")?.textContent ??
       "See source reporting period";
+    const communitySummary = card.closest(".portal-glance") && [...card.parentElement.children].indexOf(card) === 3;
     const source =
-      record?.source ??
+      record?.source ?? (communitySummary ? "OSCP reported community sponsorship summary" : null) ??
       (card.closest("#canvas-enrollment-updates")
         ? "School-submitted enrollment reports"
         : card.closest("#canvas-sponsorships")
           ? "OSCP reported program and community information"
           : "Missouri DESE; portal source notes");
     const methodology =
-      record?.interpretation ??
+      record?.interpretation ?? (communitySummary ? "Approximate sponsorships and donations per fiscal year supporting approximately 15 organizations. Includes the added sponsorship; not confirmed payments. Separate from tuition commitments and iSCORE program support." : null) ??
       (card.closest("#canvas-enrollment-updates")
         ? "Rolling submissions cover reporting schools only. Preschool is separate from K–12. The 2025–26 baseline remains a separate reporting period."
         : card.closest("#canvas-sponsorships")
@@ -65,7 +66,7 @@ window.Premium = (() => {
           : "Published populations and reporting years differ. Missing values remain unavailable, never zero. Missouri is a separate comparison; pooled assessment figures cover published tests only.");
     const target =
       (card.closest(".portal-glance")
-        ? ["#schools", "#schools/directory", "#baseline-overview"][
+        ? ["#schools", "#schools/directory", "#baseline-overview", "#sponsorships?view=community"][
             [...card.parentElement.children].indexOf(card)
           ]
         : null) ??
@@ -118,7 +119,7 @@ window.Premium = (() => {
       const r = data.three_levels.map_rows.find((r) => r.lea === lea && r.building === building && r.subject === subject);
       return field(subject + " proficiency (2025)", valid(r?.PA_PCT) ? fmt(r.PA_PCT) + "%" : ReportingStatus.label(r?.status ?? record?.statuses?.[subject === "Mathematics" ? "MAP Math P+A %" : "MAP ELA P+A %"]));
     }).join("");
-    dialog.innerHTML = `<div class="metric-dialog-body"><button type="button" class="dialog-close" aria-label="Close building details">×</button><p class="portal-eyebrow">School-building details</p><h2 id="metric-dialog-title">${safe(directory.name)}</h2><dl>${field("Charter network",network?.School)}${field("DESE building identifier",lea + " / " + building)}${field("Location",directory.street + ", " + directory.city)}${field("Directory reporting date",directory.as_of)}${field("Grades",directory.grades)}${field("K–12 enrollment (2025–26 preliminary)",valid(record?.["K–12 prelim"]) ? fmt(record["K–12 prelim"]) : "Not available")}${assessments}</dl><p>Enrollment and assessment periods differ. Building records can share a street address. Missing results are not zero.</p><a class="premium-primary" href="#learning?level=school-buildings&school=${lea}" data-dialog-dashboard>Compare this network's building assessments</a><a class="dialog-methodology" href="#growth?level=school-buildings&school=${lea}" data-dialog-dashboard>View building growth results</a></div>`;
+    dialog.innerHTML = `<div class="metric-dialog-body"><button type="button" class="dialog-close" aria-label="Close building details">×</button><p class="portal-eyebrow">School-building details</p><h2 id="metric-dialog-title">${safe(directory.name)}</h2><dl>${field("Charter network",network?.School)}${field("DESE building identifier",lea + " / " + building)}${field("Location",directory.display_address)}${field("Directory reporting date",directory.as_of)}${field("Grades",directory.grades)}${field("K–12 enrollment (2025–26 preliminary)",valid(record?.["K–12 prelim"]) ? fmt(record["K–12 prelim"]) : "Not available")}${assessments}</dl><p>Enrollment and assessment periods differ. Building records can share a street address. Missing results are not zero.</p><a class="premium-primary" href="#learning?level=school-buildings&school=${lea}" data-dialog-dashboard>Compare this network's building assessments</a><a class="dialog-methodology" href="#growth?level=school-buildings&school=${lea}" data-dialog-dashboard>View building growth results</a></div>`;
     dialog.showModal();
     dialog.querySelector(".dialog-close").focus();
   }

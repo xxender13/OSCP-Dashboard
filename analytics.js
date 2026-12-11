@@ -91,7 +91,7 @@ window.Analytics = (() => {
     latestToken = 0,
     lastRenderMs = 0;
   const schoolList = () =>
-    data.schools.slice().sort((a, b) => a.School.localeCompare(b.School));
+    data.schools.slice().sort((a, b) => PublicDisplay.compareSchools(a, b));
   const defaultState = (topic) => ({
     level: "schools",
     school: "all",
@@ -127,7 +127,7 @@ window.Analytics = (() => {
       .filter((r) => s.school === "all" || r.lea === s.school)
       .sort(
         (a, b) =>
-          school(a.lea).School.localeCompare(school(b.lea).School) ||
+          PublicDisplay.compareSchools(a, b) ||
           a.name.localeCompare(b.name),
       );
   const pick = (s, rows) =>
@@ -223,7 +223,7 @@ window.Analytics = (() => {
         s.sort === "value"
           ? (valid(b[field]) ? b[field] : -Infinity) -
             (valid(a[field]) ? a[field] : -Infinity)
-          : school(a.lea).School.localeCompare(school(b.lea).School) ||
+          : PublicDisplay.compareSchools(a, b) ||
             a.name.localeCompare(b.name),
       );
   }
@@ -1479,7 +1479,7 @@ window.Analytics = (() => {
   function heat(s) {
     const buildings = pick(s, data.directory).sort(
       (a, b) =>
-        school(a.lea).School.localeCompare(school(b.lea).School) ||
+        PublicDisplay.compareSchools(a, b) ||
         a.name.localeCompare(b.name),
     );
     const html = publicTable(
@@ -1646,7 +1646,7 @@ window.Analytics = (() => {
       cache.set(topic, {});
       return {};
     }
-    const response = await fetch(`canvas-${topic}.json?v=remediation-20261210-r2`);
+    const response = await fetch(`canvas-${topic}.json?v=public-20261210-r3`);
     if (!response.ok) throw Error("Could not load this view");
     const value = await response.json();
     cache.set(topic, value);

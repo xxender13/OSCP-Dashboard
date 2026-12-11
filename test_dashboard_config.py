@@ -16,7 +16,7 @@ class DashboardConfigurationTests(unittest.TestCase):
         self.assertLessEqual(len(config['intro'].split()),60)
         self.assertEqual(config['intro'],"Explore SLU's sponsored charter schools, student outcomes, educational initiatives, and community partnerships through interactive data.")
         self.assertEqual([g['id'] for g in config['portal']['groups']], ['enrollment-schools','student-demographics','academic-outcomes','community-impact'])
-        self.assertEqual(config['portal']['office'], 'Office of Sponsored Charter Partnerships')
+        self.assertEqual(config['portal']['office'], 'Office of School and Community Partnerships')
 
     def test_ui_reads_the_shared_configuration(self):
         app=(ROOT/'app.js').read_text(encoding='utf8');ui=(ROOT/'dashboard.js').read_text(encoding='utf8')

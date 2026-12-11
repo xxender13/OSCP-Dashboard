@@ -24,7 +24,12 @@ class FinalRemediationTests(unittest.TestCase):
         raw = [r for r in source['grade_records'] if r['level'] != 'State']
         self.assertEqual(len(rows), len(raw))
         complete = 0
-        for row, before in zip(rows, raw):
+        # Public presentation groups networks alphabetically; compare exact population keys.
+        raw_key = lambda r: (str(r['lea']),str(r['building']),str(r['GRADE_LEVEL']),r['CONTENT_AREA'],r['CATEGORY'],r['TYPE'])
+        source_by_key = {raw_key(r): r for r in raw}
+        self.assertEqual(len(source_by_key), len(raw))
+        for row in rows:
+            before = source_by_key[(str(row['lea']),str(row['building']),str(row['grade']),row['subject'],row['category'],row['group'])]
             for key, sourcekey in [('lea','lea'),('building','building'),('grade','GRADE_LEVEL'),('subject','CONTENT_AREA'),('category','CATEGORY'),('group','TYPE')]:
                 self.assertEqual(str(row[key]), str(before[sourcekey]))
             for key in ('REPORTABLE','BELOW_BASIC','BASIC','PROFICIENT','ADVANCED'):

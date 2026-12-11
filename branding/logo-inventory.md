@@ -41,3 +41,7 @@ The transparent RGBA `logos/png/slu-soe-master.png` identifies Saint Louis Unive
 The user explicitly selected `logos/primary/slu-soe-primary-blue.svg` as the OSCP logo. It now replaces the School of Education PNG in every public logo placement and the social preview. The SVG is copied byte-for-byte and displayed on white without editing its artwork or embedded wording. Earlier selection notes above describe the superseded release.
 
 The primary white SVG is now explicitly authorized for the existing blue hero and sharing composition. The navbar retains the primary blue SVG on plain white; no colored navbar logo box is used. Both SVGs are published unchanged.
+
+## Current approved office identity (December 10, 2026)
+
+The stakeholder now confirms Office of School and Community Partnerships, Saint Louis University. The selected blue and white primary SVGs already contain that approved identity and remain byte-for-byte unchanged. Earlier office-name and PNG-selection notes above describe superseded releases. Current HTML, citations, metadata, print and presentation use the approved name.

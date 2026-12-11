@@ -423,7 +423,7 @@ window.Dashboard = (() => {
             link(b.lea),
             `<a id="school-building-${b.lea}-${b.building}" href="#schools/school-building-${b.lea}-${b.building}">${esc(b.name)}</a>`,
             esc(b.grades),
-            esc(b.street + ", " + b.city),
+            esc(b.display_address),
           ]),
         )
       : "<p>No published results for this selection</p>";
