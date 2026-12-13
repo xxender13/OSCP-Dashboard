@@ -1,5 +1,14 @@
 # Stakeholder feedback tracker
 
+## Final publication authorization — December 13, 2026
+
+The repository owner explicitly approved committing, pushing main and deploying this release to GitHub Pages. Final pre-push validation was executed again: build exit 0; 86 Python tests; 16 JavaScript syntax checks; complete browser suite including 2,448 assessment cases, 128 action instances, 14 building dialogs, seven responsive widths, CSV/PNG/PDF, presentation/dark/fallback and actual RR-01 PDF glyph validation. All passed. The 11 original workbooks, original enrollment sources, 15 SVGs, nine JSON packets and complete 34-file public package remain unchanged; unrelated local work is preserved.
+
+This authorization supersedes the earlier approval-related HOLD. LP01/LP02/LP03, B08/X01, the $25,000/$2,500 discrepancy and missing older enrollment workbooks remain disclosed and unchanged. These limitations are accepted for today's release. This is a pre-push validation/authorization record; deployment success must be established by the GitHub Pages workflow and live-asset verification, not inferred from approval.
+
+The validated implementation ends at `3be921a0bd4e9003f5e923f7ab3040632d0b62fe`; this publication adds only documentation of approval and repeats validation. The release contains 74 distinct changed files from remote baseline `1a56a95c7254fafd064488e856294660234d8307`. Exact list: `qa/final-publication/release-files.json`; final execution logs: `qa/final-publication/`. Public package bytes match the validated implementation. The final response records the pushed commit and deployment workflow URL.
+
+
 December 13, 2026. This is the single current tracker, promoted from the existing stakeholder-feedback-resolution.md register. The old path is a compatibility link; the original 26-item history is preserved below.
 
 Total: **105** | Completed: **103** | Partially completed: **0** | Outstanding: **0** | Blocked: **2** | Completed: **98.10%**
