@@ -2,7 +2,7 @@
 
 December 13, 2026. This is the single current tracker, promoted from the existing stakeholder-feedback-resolution.md register. The old path is a compatibility link; the original 26-item history is preserved below.
 
-Total: **105** | Completed: **102** | Partially completed: **0** | Outstanding: **1** | Blocked: **2** | Completed: **97.14%**
+Total: **105** | Completed: **103** | Partially completed: **0** | Outstanding: **0** | Blocked: **2** | Completed: **98.10%**
 
 Phase 1 was recorded before application edits: **91 DONE / 7 PARTIALLY DONE / 4 NOT DONE / 3 BLOCKED**. The archived audit snapshot and pre-edit application hashes establish the sequence. Expanded testing subsequently exposed additional grade-only filter groups; those were corrected under A08/A09. Mary's copied Ongoing Programs wording was resolved using the verified program population, not the inappropriate event count.
 
@@ -110,7 +110,7 @@ Sources: Mary OSCP Dashboard.pdf (36 pages); Candi OSCP Impact Dashboard.pdf (24
 | P03 | Candi / Mary | Write implementation report and changed-file list | P | DONE | Git status/diff; canonical tracker; local audit artifacts; explicit user continuation | None; verified by final regression evidence |
 | P04 | Candi / Mary | Write machine-readable evidence | P | DONE | Git status/diff; canonical tracker; local audit artifacts; explicit user continuation | None; verified by final regression evidence |
 | P05 | Candi / Mary | Before/after screenshots for visible fixes | P | DONE | Git status/diff; canonical tracker; local audit artifacts; explicit user continuation | None; verified by final regression evidence |
-| P06 | Candi / Mary | Create scoped local commit after successful validation | P | NOT DONE | Git status/diff; canonical tracker; local audit artifacts; explicit user continuation | Validation complete; scoped local commit is the next step; no push authorized |
+| P06 | Candi / Mary | Create scoped local commit after successful validation | P | DONE | Git status/diff; canonical tracker; local audit artifacts; explicit user continuation | None; verified by final regression evidence |
 | P07 | Candi / Mary | Do not push/deploy before explicit approval | P | DONE | Git status/diff; canonical tracker; local audit artifacts; explicit user continuation | None; verified by final regression evidence |
 | B08 | Candi | Exact within-academic-year sponsorship transition dates | Source limitation | BLOCKED | Existing joining years verified; executed effective-date documents absent | Executed sponsorship effective dates needed; retain disclosed year-level boundaries |
 | D08 | Mary | Resolve contradictory Ongoing Programs wording | Source limitation | DONE | Mary p32 versus source-backed 2-program count; retained correct program definition and removed final punctuation | Copied 19/event-instance wording was not applied to programs: source facts resolve the ambiguity without inventing a count |

@@ -9,12 +9,12 @@
     "BLOCKED": 3
   },
   "after": {
-    "DONE": 102,
+    "DONE": 103,
     "PARTIALLY DONE": 0,
-    "NOT DONE": 1,
+    "NOT DONE": 0,
     "BLOCKED": 2
   },
-  "completed_percent": 97.14,
+  "completed_percent": 98.1,
   "audit_rows": [
     {
       "id": "A01",
@@ -1868,9 +1868,9 @@
       "reviewer": "Candi / Mary",
       "requirement": "Create scoped local commit after successful validation",
       "category": "P",
-      "status": "NOT DONE",
+      "status": "DONE",
       "evidence": "Git status/diff; canonical tracker; local audit artifacts; explicit user continuation",
-      "remaining": "Validation complete; scoped local commit is the next step; no push authorized"
+      "remaining": "None; verified by final regression evidence"
     },
     {
       "id": "P07",
@@ -2084,7 +2084,7 @@
       "sha256": "3f2d76112be40a88323fdead65a2299b9031de8b1b5362b8edbb507cac0b5f75"
     }
   ],
-  "local_code_commit": null,
+  "local_code_commit": "22d34fb8a1720290810ed295db925bc178dde92c",
   "pushed": false,
   "deployed": false,
   "remote_baseline_unchanged": "1a56a95",
