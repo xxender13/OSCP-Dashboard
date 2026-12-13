@@ -1,0 +1,635 @@
+{
+  "rendered_cases": [
+    {
+      "passed": true,
+      "pdf": "C:\\Users\\harsh\\OneDrive\\Desktop\\OSCP\\qa\\configured-dashboards\\learning-print.pdf",
+      "page": 1,
+      "dpi": 216,
+      "label_count": 6,
+      "full_names": [
+        "Académie Lafayette",
+        "City Garden Montessori",
+        "Frontier Schools",
+        "Genesis School",
+        "Hope Leadership Academy",
+        "The Biome School"
+      ],
+      "label_and_bar_geometry": "passed",
+      "rendered_glyph_checks": [
+        {
+          "text": "Académie Lafayette",
+          "opaque_glyph_samples": 290,
+          "matching_pdf_pixels": 290,
+          "ratio": 1.0,
+          "canvas_bounds": [
+            59.111328125,
+            54.46875,
+            215.1591796875,
+            72.46875
+          ]
+        },
+        {
+          "text": "City Garden Montessori",
+          "opaque_glyph_samples": 314,
+          "matching_pdf_pixels": 314,
+          "ratio": 1.0,
+          "canvas_bounds": [
+            28.5849609375,
+            77.46875,
+            215.212890625,
+            95.46875
+          ]
+        },
+        {
+          "text": "Frontier Schools",
+          "opaque_glyph_samples": 213,
+          "matching_pdf_pixels": 213,
+          "ratio": 1.0,
+          "canvas_bounds": [
+            88.5771484375,
+            100.46875,
+            215.9345703125,
+            114.46875
+          ]
+        },
+        {
+          "text": "Genesis School",
+          "opaque_glyph_samples": 211,
+          "matching_pdf_pixels": 211,
+          "ratio": 1.0,
+          "canvas_bounds": [
+            96.12890625,
+            123.46875,
+            215.212890625,
+            137.46875
+          ]
+        },
+        {
+          "text": "Hope Leadership Academy",
+          "opaque_glyph_samples": 344,
+          "matching_pdf_pixels": 344,
+          "ratio": 1.0,
+          "canvas_bounds": [
+            4,
+            146.46875,
+            215.8623046875,
+            164.46875
+          ]
+        },
+        {
+          "text": "The Biome School",
+          "opaque_glyph_samples": 217,
+          "matching_pdf_pixels": 217,
+          "ratio": 1.0,
+          "canvas_bounds": [
+            73.0224609375,
+            169.46875,
+            215.212890625,
+            183.46875
+          ]
+        }
+      ]
+    },
+    {
+      "passed": true,
+      "pdf": "C:\\Users\\harsh\\OneDrive\\Desktop\\OSCP\\qa\\configured-dashboards\\learning-school-buildings-3-print.pdf",
+      "page": 1,
+      "dpi": 216,
+      "label_count": 14,
+      "full_names": [
+        "Académie Lafayette Armour IHS",
+        "Académie Lafayette Armour IMS",
+        "Académie Lafayette Cherry Elementary",
+        "Académie Lafayette Oak Elementary",
+        "City Garden Montessori EAEC",
+        "City Garden Montessori ECEC",
+        "Frontier School of Excellence — Middle",
+        "Frontier School of Excellence — Upper",
+        "Frontier School of Innovation — Elementary",
+        "Frontier School of Innovation — Middle",
+        "Frontier STEM High School",
+        "Genesis School",
+        "Hope Leadership Academy",
+        "The Biome School"
+      ],
+      "label_and_bar_geometry": "passed",
+      "rendered_glyph_checks": [
+        {
+          "text": "Académie Lafayette Armour IHS",
+          "opaque_glyph_samples": 142,
+          "matching_pdf_pixels": 142,
+          "ratio": 1.0,
+          "canvas_bounds": [
+            64.888671875,
+            57.06964111328125,
+            234.05859375,
+            69.06964111328125
+          ]
+        },
+        {
+          "text": "Académie Lafayette Armour IMS",
+          "opaque_glyph_samples": 132,
+          "matching_pdf_pixels": 132,
+          "ratio": 1.0,
+          "canvas_bounds": [
+            62.6328125,
+            78.58393096923828,
+            234.05859375,
+            90.58393096923828
+          ]
+        },
+        {
+          "text": "Académie Lafayette Cherry Elementary",
+          "opaque_glyph_samples": 178,
+          "matching_pdf_pixels": 178,
+          "ratio": 1.0,
+          "canvas_bounds": [
+            29.767578125,
+            100.09821319580078,
+            235.626953125,
+            112.09821319580078
+          ]
+        },
+        {
+          "text": "Académie Lafayette Oak Elementary",
+          "opaque_glyph_samples": 177,
+          "matching_pdf_pixels": 177,
+          "ratio": 1.0,
+          "canvas_bounds": [
+            43.296875,
+            121.61250305175781,
+            235.626953125,
+            133.6125030517578
+          ]
+        },
+        {
+          "text": "City Garden Montessori EAEC",
+          "opaque_glyph_samples": 131,
+          "matching_pdf_pixels": 131,
+          "ratio": 1.0,
+          "canvas_bounds": [
+            79.177734375,
+            143.1267852783203,
+            235.00390625,
+            155.1267852783203
+          ]
+        },
+        {
+          "text": "City Garden Montessori ECEC",
+          "opaque_glyph_samples": 128,
+          "matching_pdf_pixels": 128,
+          "ratio": 1.0,
+          "canvas_bounds": [
+            79.48828125,
+            164.6410675048828,
+            235.00390625,
+            176.6410675048828
+          ]
+        },
+        {
+          "text": "Frontier School of Excellence — Middle",
+          "opaque_glyph_samples": 166,
+          "matching_pdf_pixels": 166,
+          "ratio": 1.0,
+          "canvas_bounds": [
+            27.169921875,
+            186.1553497314453,
+            235.158203125,
+            195.1553497314453
+          ]
+        },
+        {
+          "text": "Frontier School of Excellence — Upper",
+          "opaque_glyph_samples": 162,
+          "matching_pdf_pixels": 162,
+          "ratio": 1.0,
+          "canvas_bounds": [
+            31.365234375,
+            207.66964721679688,
+            235.26171875,
+            219.66964721679688
+          ]
+        },
+        {
+          "text": "Frontier School of Innovation — Elementary",
+          "opaque_glyph_samples": 173,
+          "matching_pdf_pixels": 173,
+          "ratio": 1.0,
+          "canvas_bounds": [
+            3,
+            229.18392944335938,
+            235.626953125,
+            241.18392944335938
+          ]
+        },
+        {
+          "text": "Frontier School of Innovation — Middle",
+          "opaque_glyph_samples": 142,
+          "matching_pdf_pixels": 142,
+          "ratio": 1.0,
+          "canvas_bounds": [
+            24.80859375,
+            250.69821166992188,
+            235.158203125,
+            259.6982116699219
+          ]
+        },
+        {
+          "text": "Frontier STEM High School",
+          "opaque_glyph_samples": 106,
+          "matching_pdf_pixels": 106,
+          "ratio": 1.0,
+          "canvas_bounds": [
+            92.830078125,
+            272.2124938964844,
+            234.52734375,
+            284.2124938964844
+          ]
+        },
+        {
+          "text": "Genesis School",
+          "opaque_glyph_samples": 78,
+          "matching_pdf_pixels": 78,
+          "ratio": 1.0,
+          "canvas_bounds": [
+            154.8046875,
+            293.7267761230469,
+            234.52734375,
+            302.7267761230469
+          ]
+        },
+        {
+          "text": "Hope Leadership Academy",
+          "opaque_glyph_samples": 121,
+          "matching_pdf_pixels": 121,
+          "ratio": 1.0,
+          "canvas_bounds": [
+            92.71875,
+            315.2410583496094,
+            235.626953125,
+            327.2410583496094
+          ]
+        },
+        {
+          "text": "The Biome School",
+          "opaque_glyph_samples": 78,
+          "matching_pdf_pixels": 78,
+          "ratio": 1.0,
+          "canvas_bounds": [
+            138.400390625,
+            336.75537109375,
+            234.52734375,
+            345.75537109375
+          ]
+        }
+      ]
+    },
+    {
+      "passed": true,
+      "pdf": "C:\\Users\\harsh\\OneDrive\\Desktop\\OSCP\\qa\\configured-dashboards\\learning-school-buildings-all-print.pdf",
+      "page": 1,
+      "dpi": 216,
+      "label_count": 14,
+      "full_names": [
+        "Académie Lafayette Armour IHS",
+        "Académie Lafayette Armour IMS",
+        "Académie Lafayette Cherry Elementary",
+        "Académie Lafayette Oak Elementary",
+        "City Garden Montessori EAEC",
+        "City Garden Montessori ECEC",
+        "Frontier School of Excellence — Middle",
+        "Frontier School of Excellence — Upper",
+        "Frontier School of Innovation — Elementary",
+        "Frontier School of Innovation — Middle",
+        "Frontier STEM High School",
+        "Genesis School",
+        "Hope Leadership Academy",
+        "The Biome School"
+      ],
+      "label_and_bar_geometry": "passed",
+      "rendered_glyph_checks": [
+        {
+          "text": "Académie Lafayette Armour IHS",
+          "opaque_glyph_samples": 142,
+          "matching_pdf_pixels": 142,
+          "ratio": 1.0,
+          "canvas_bounds": [
+            64.888671875,
+            57.06964111328125,
+            234.05859375,
+            69.06964111328125
+          ]
+        },
+        {
+          "text": "Académie Lafayette Armour IMS",
+          "opaque_glyph_samples": 132,
+          "matching_pdf_pixels": 132,
+          "ratio": 1.0,
+          "canvas_bounds": [
+            62.6328125,
+            78.58393096923828,
+            234.05859375,
+            90.58393096923828
+          ]
+        },
+        {
+          "text": "Académie Lafayette Cherry Elementary",
+          "opaque_glyph_samples": 178,
+          "matching_pdf_pixels": 178,
+          "ratio": 1.0,
+          "canvas_bounds": [
+            29.767578125,
+            100.09821319580078,
+            235.626953125,
+            112.09821319580078
+          ]
+        },
+        {
+          "text": "Académie Lafayette Oak Elementary",
+          "opaque_glyph_samples": 177,
+          "matching_pdf_pixels": 177,
+          "ratio": 1.0,
+          "canvas_bounds": [
+            43.296875,
+            121.61250305175781,
+            235.626953125,
+            133.6125030517578
+          ]
+        },
+        {
+          "text": "City Garden Montessori EAEC",
+          "opaque_glyph_samples": 131,
+          "matching_pdf_pixels": 131,
+          "ratio": 1.0,
+          "canvas_bounds": [
+            79.177734375,
+            143.1267852783203,
+            235.00390625,
+            155.1267852783203
+          ]
+        },
+        {
+          "text": "City Garden Montessori ECEC",
+          "opaque_glyph_samples": 128,
+          "matching_pdf_pixels": 128,
+          "ratio": 1.0,
+          "canvas_bounds": [
+            79.48828125,
+            164.6410675048828,
+            235.00390625,
+            176.6410675048828
+          ]
+        },
+        {
+          "text": "Frontier School of Excellence — Middle",
+          "opaque_glyph_samples": 166,
+          "matching_pdf_pixels": 166,
+          "ratio": 1.0,
+          "canvas_bounds": [
+            27.169921875,
+            186.1553497314453,
+            235.158203125,
+            195.1553497314453
+          ]
+        },
+        {
+          "text": "Frontier School of Excellence — Upper",
+          "opaque_glyph_samples": 162,
+          "matching_pdf_pixels": 162,
+          "ratio": 1.0,
+          "canvas_bounds": [
+            31.365234375,
+            207.66964721679688,
+            235.26171875,
+            219.66964721679688
+          ]
+        },
+        {
+          "text": "Frontier School of Innovation — Elementary",
+          "opaque_glyph_samples": 173,
+          "matching_pdf_pixels": 173,
+          "ratio": 1.0,
+          "canvas_bounds": [
+            3,
+            229.18392944335938,
+            235.626953125,
+            241.18392944335938
+          ]
+        },
+        {
+          "text": "Frontier School of Innovation — Middle",
+          "opaque_glyph_samples": 142,
+          "matching_pdf_pixels": 142,
+          "ratio": 1.0,
+          "canvas_bounds": [
+            24.80859375,
+            250.69821166992188,
+            235.158203125,
+            259.6982116699219
+          ]
+        },
+        {
+          "text": "Frontier STEM High School",
+          "opaque_glyph_samples": 106,
+          "matching_pdf_pixels": 106,
+          "ratio": 1.0,
+          "canvas_bounds": [
+            92.830078125,
+            272.2124938964844,
+            234.52734375,
+            284.2124938964844
+          ]
+        },
+        {
+          "text": "Genesis School",
+          "opaque_glyph_samples": 78,
+          "matching_pdf_pixels": 78,
+          "ratio": 1.0,
+          "canvas_bounds": [
+            154.8046875,
+            293.7267761230469,
+            234.52734375,
+            302.7267761230469
+          ]
+        },
+        {
+          "text": "Hope Leadership Academy",
+          "opaque_glyph_samples": 121,
+          "matching_pdf_pixels": 121,
+          "ratio": 1.0,
+          "canvas_bounds": [
+            92.71875,
+            315.2410583496094,
+            235.626953125,
+            327.2410583496094
+          ]
+        },
+        {
+          "text": "The Biome School",
+          "opaque_glyph_samples": 78,
+          "matching_pdf_pixels": 78,
+          "ratio": 1.0,
+          "canvas_bounds": [
+            138.400390625,
+            336.75537109375,
+            234.52734375,
+            345.75537109375
+          ]
+        }
+      ]
+    },
+    {
+      "passed": true,
+      "pdf": "C:\\Users\\harsh\\OneDrive\\Desktop\\OSCP\\qa\\configured-dashboards\\learning-schools-3-print.pdf",
+      "page": 1,
+      "dpi": 216,
+      "label_count": 6,
+      "full_names": [
+        "Académie Lafayette",
+        "City Garden Montessori",
+        "Frontier Schools",
+        "Genesis School",
+        "Hope Leadership Academy",
+        "The Biome School"
+      ],
+      "label_and_bar_geometry": "passed",
+      "rendered_glyph_checks": [
+        {
+          "text": "Académie Lafayette",
+          "opaque_glyph_samples": 290,
+          "matching_pdf_pixels": 290,
+          "ratio": 1.0,
+          "canvas_bounds": [
+            59.111328125,
+            54.46875,
+            215.1591796875,
+            72.46875
+          ]
+        },
+        {
+          "text": "City Garden Montessori",
+          "opaque_glyph_samples": 314,
+          "matching_pdf_pixels": 314,
+          "ratio": 1.0,
+          "canvas_bounds": [
+            28.5849609375,
+            77.46875,
+            215.212890625,
+            95.46875
+          ]
+        },
+        {
+          "text": "Frontier Schools",
+          "opaque_glyph_samples": 213,
+          "matching_pdf_pixels": 213,
+          "ratio": 1.0,
+          "canvas_bounds": [
+            88.5771484375,
+            100.46875,
+            215.9345703125,
+            114.46875
+          ]
+        },
+        {
+          "text": "Genesis School",
+          "opaque_glyph_samples": 211,
+          "matching_pdf_pixels": 211,
+          "ratio": 1.0,
+          "canvas_bounds": [
+            96.12890625,
+            123.46875,
+            215.212890625,
+            137.46875
+          ]
+        },
+        {
+          "text": "Hope Leadership Academy",
+          "opaque_glyph_samples": 344,
+          "matching_pdf_pixels": 344,
+          "ratio": 1.0,
+          "canvas_bounds": [
+            4,
+            146.46875,
+            215.8623046875,
+            164.46875
+          ]
+        },
+        {
+          "text": "The Biome School",
+          "opaque_glyph_samples": 217,
+          "matching_pdf_pixels": 217,
+          "ratio": 1.0,
+          "canvas_bounds": [
+            73.0224609375,
+            169.46875,
+            215.212890625,
+            183.46875
+          ]
+        }
+      ]
+    }
+  ],
+  "negative_control": {
+    "passed": true,
+    "expected_failure": "('PDF lost/clipped glyph pixels', 'Hope Leadership Academy', 0.6918604651162791)",
+    "negative_control_pdf": "C:\\Users\\harsh\\OneDrive\\Desktop\\OSCP\\qa\\configured-dashboards\\learning-print-negative-control.pdf",
+    "text_content_preserved": true
+  },
+  "other_exports_comparison": [
+    {
+      "dashboard": "home",
+      "same_pages": true,
+      "same_raster": true
+    },
+    {
+      "dashboard": "dashboards",
+      "same_pages": true,
+      "same_raster": true
+    },
+    {
+      "dashboard": "schools",
+      "same_pages": true,
+      "same_raster": true
+    },
+    {
+      "dashboard": "baseline-overview",
+      "same_pages": true,
+      "same_raster": true
+    },
+    {
+      "dashboard": "students",
+      "same_pages": true,
+      "same_raster": true
+    },
+    {
+      "dashboard": "enrollment-updates",
+      "same_pages": true,
+      "same_raster": true
+    },
+    {
+      "dashboard": "growth",
+      "same_pages": true,
+      "same_raster": true
+    },
+    {
+      "dashboard": "sponsorships",
+      "same_pages": true,
+      "same_raster": true
+    },
+    {
+      "dashboard": "explore",
+      "same_pages": true,
+      "same_raster": true
+    },
+    {
+      "dashboard": "about",
+      "same_pages": true,
+      "same_raster": true
+    }
+  ],
+  "screenshots": {
+    "docs\\rr01-screenshots\\after-buildings-grade3.png": "4ae81f74ebd69c0d1b1ad11f83f6959eabffbbb41a2b00cf74a8c655aa721c60",
+    "docs\\rr01-screenshots\\after.png": "0896b612b42dfe8e9df353d84a7b731b6244be2ab64360d44bb37b799d316034",
+    "docs\\rr01-screenshots\\before.png": "716950f1fce78fb578270709265f463a561ebacf6a258eb79564d1d5ce7fa160"
+  }
+}

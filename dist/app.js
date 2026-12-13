@@ -1589,15 +1589,49 @@ function setup() {
     await Analytics.preparePresentation();
     print();
   };
+  const printChartState = new WeakMap();
   addEventListener("beforeprint", () => {
-    const previous = active;
     Analytics.chartMap.forEach((chart) => {
+      if (!printChartState.has(chart)) {
+        printChartState.set(chart, {
+          responsive: chart.options.responsive,
+          xFont: chart.options.scales.x.ticks.font.size,
+          yFont: chart.options.scales.y.ticks.font.size,
+          autoSkip: chart.options.scales.y.ticks.autoSkip,
+          maxTicksLimit: chart.options.scales.y.ticks.maxTicksLimit,
+          callback: chart.options.scales.y.ticks.callback,
+        });
+      }
+      // Keep other dashboards' established PDF dimensions unchanged.
+      const academic = chart.oscpTopic === "learning";
+      const horizontal = academic && chart.options.indexAxis === "y";
+      const rows = academic ? chart.data.labels.length : 0;
       chart.options.responsive = false;
-      chart.options.scales.x.ticks.font.size = 18;
-      chart.options.scales.y.ticks.font.size = 18;
-      chart.resize(640, 280);
+      chart.options.scales.x.ticks.font.size = rows > 8 ? 12 : 18;
+      chart.options.scales.y.ticks.font.size = rows > 8 ? 12 : 18;
+      if (horizontal) {
+        // Presentation tick sampling can omit the longest label from fitting.
+        // Print must measure every label, including after presentation mode.
+        chart.options.scales.y.ticks.autoSkip = false;
+        chart.options.scales.y.ticks.maxTicksLimit = rows;
+        chart.options.scales.y.ticks.callback = function (value) {
+          const lines = [];
+          let line = "";
+          for (const word of String(this.getLabelForValue(value)).split(/\s+/)) {
+            if (line && (line + " " + word).length > (rows > 8 ? 56 : 28)) {
+              lines.push(line);
+              line = word;
+            } else line += (line ? " " : "") + word;
+          }
+          return [...lines, line];
+        };
+      }
+      chart.resize(
+        horizontal && rows > 8 ? 960 : 640,
+        horizontal && rows > 8 ? rows * 24 + 100 : 280,
+      );
+      chart.update("none");
     });
-    active = previous;
   });
   addEventListener("beforeprint", () =>
     document.querySelectorAll("details").forEach((d) => {
@@ -1612,10 +1646,17 @@ function setup() {
   );
   addEventListener("afterprint", () =>
     Analytics.chartMap.forEach((chart) => {
-      chart.options.responsive = true;
-      chart.options.scales.x.ticks.font.size = 12;
-      chart.options.scales.y.ticks.font.size = 12;
+      const saved = printChartState.get(chart);
+      if (!saved) return;
+      chart.options.responsive = saved.responsive;
+      chart.options.scales.x.ticks.font.size = saved.xFont;
+      chart.options.scales.y.ticks.font.size = saved.yFont;
+      chart.options.scales.y.ticks.autoSkip = saved.autoSkip;
+      chart.options.scales.y.ticks.maxTicksLimit = saved.maxTicksLimit;
+      chart.options.scales.y.ticks.callback = saved.callback;
+      printChartState.delete(chart);
       chart.resize();
+      chart.update("none");
     }),
   );
   const params = new URLSearchParams(location.search);

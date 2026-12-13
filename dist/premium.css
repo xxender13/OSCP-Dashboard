@@ -835,6 +835,22 @@ a.home-kpi::after {
   .mobile-line-legend {
     display: none !important;
   }
+  /* One primary Academic Outcomes chart per landscape report. Secondary
+     screen panels otherwise compete for the same fixed-height print area. */
+  #canvas-learning .analytic-grid {
+    display: block;
+  }
+  #canvas-learning .kpi-strip {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+  }
+  #canvas-learning .analytic-grid > :not(#reading) {
+    display: none !important;
+  }
+  #canvas-learning #reading {
+    height: 125mm;
+  }
 }
 
 .table-mode > .mobile-chart,

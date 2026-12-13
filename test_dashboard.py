@@ -503,6 +503,8 @@ def run():
             # Landscape PDFs contain one complete dashboard per page.
             viewport(1440);js('Analytics.preparePresentation()')
             cdp('Emulation.setEmulatedMedia',{'media':'print'})
+            from pdf_visual_checks import install_print_probe, validate_rendered_pdf, verify_raster_negative_control
+            install_print_probe(js)
             for topic in destinations:
                 js('document.body.dataset.printCanvas='+json.dumps(topic))
                 if topic=='sponsorships':
@@ -510,6 +512,12 @@ def run():
                     check_feedback_print(js)
                 output=base64.b64decode(cdp('Page.printToPDF',{'landscape':True,'printBackground':True,'preferCSSPageSize':True})['data'])
                 (shots/(topic+'-print.pdf')).write_bytes(output);document=PdfReader(io.BytesIO(output));assert len(document.pages)==(4 if topic=='sponsorships' else 2 if topic=='home' else 1),(topic,len(document.pages))
+                if topic=='learning':
+                    probe=js('window.oscpPdfProbe')
+                    (shots/'learning-print-glyphs.json').write_text(json.dumps(probe,ensure_ascii=False,indent=2),encoding='utf-8')
+                    validate_rendered_pdf(shots/'learning-print.pdf',probe,shots/'learning-print-raster')
+                    negative=verify_raster_negative_control(shots/'learning-print.pdf',probe,shots/'learning-print-negative-control')
+                    (shots/'learning-print-negative-control.json').write_text(json.dumps(negative,indent=2))
                 printed=' '.join(p.extract_text() for p in document.pages)
                 assert len(printed)>100,(topic,'blank or incomplete PDF')
                 if topic=='home':
@@ -529,6 +537,21 @@ def run():
                 if topic not in ['home','dashboards']:assert js('(Dashboard.definition('+json.dumps(topic)+').title??Dashboard.definition('+json.dumps(topic)+').nav_label)') in printed,(topic,printed[:150])
             from candi_browser_checks import check_candi_pdfs
             check_candi_pdfs(shots)
+            # Full names and wrapped long building names must survive real PDF
+            # painting, including after the presentation/print sequence above.
+            for level,grade in [('schools','3'),('school-buildings','all'),('school-buildings','3')]:
+                cdp('Emulation.setEmulatedMedia',{'media':'screen'})
+                route_to('learning?level='+level+'&grade='+grade)
+                js("window.originalPrintOptions=[...Analytics.chartMap.values()].map(c=>({c,responsive:c.options.responsive,x:c.options.scales.x.ticks.font.size,y:c.options.scales.y.ticks.font.size,skip:c.options.scales.y.ticks.autoSkip,limit:c.options.scales.y.ticks.maxTicksLimit,callback:c.options.scales.y.ticks.callback}));true")
+                cdp('Emulation.setEmulatedMedia',{'media':'print'})
+                js("document.body.dataset.printCanvas='learning'")
+                output=base64.b64decode(cdp('Page.printToPDF',{'landscape':True,'printBackground':True,'preferCSSPageSize':True})['data'])
+                name='learning-'+level+'-'+grade+'-print'
+                (shots/(name+'.pdf')).write_bytes(output)
+                probe=js('window.oscpPdfProbe')
+                validate_rendered_pdf(shots/(name+'.pdf'),probe,shots/(name+'-raster'))
+                assert js("originalPrintOptions.every(({c,responsive,x,y,skip,limit,callback})=>c.options.responsive===responsive&&c.options.scales.x.ticks.font.size===x&&c.options.scales.y.ticks.font.size===y&&c.options.scales.y.ticks.autoSkip===skip&&c.options.scales.y.ticks.maxTicksLimit===limit&&c.options.scales.y.ticks.callback===callback)"), 'Print changed interactive chart options'
+            print('Rendered Academic Outcomes PDFs passed: six full network names, all 14 full building names, grade 3 and aggregate; glyph pixels, bounds, row/bar alignment and print-option restoration; raster negative control rejected')
             js('delete document.body.dataset.printCanvas');cdp('Emulation.setEmulatedMedia',{'media':'screen'})
             navigate('?embed=1');assert js("getComputedStyle(document.querySelector('header')).display")=='none'
             message=js("new Promise(resolve=>{let f=document.createElement('iframe');f.id='embed-test';window.addEventListener('message',function receive(e){if(e.source===f.contentWindow){window.removeEventListener('message',receive);resolve(e.data)}});f.src=location.origin+location.pathname+'?embed=1';document.body.appendChild(f);setTimeout(()=>resolve(null),5000)})")

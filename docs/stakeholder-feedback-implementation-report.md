@@ -2,7 +2,7 @@
 
 December 13, 2026. Local review only: **not pushed or deployed**.
 
-Reviewed **105 requirements**. Current status: **103 DONE, 0 PARTIALLY DONE, 0 NOT DONE, 2 BLOCKED (98.10% complete)**. Phase 1 snapshot: 91/7/4/3. Partials and blockers are never counted completed.
+Reviewed **105 requirements**. Current status after RR-01 validation: **103 DONE, 0 PARTIALLY DONE, 0 NOT DONE, 2 BLOCKED (98.10% complete)**. Phase 1 snapshot: 91/7/4/3. Partials and blockers are never counted completed.
 
 ## Already implemented and reverified
 
@@ -116,3 +116,32 @@ Before/after and inspected PDF captures: [stakeholder-feedback-screenshots](stak
 Validated local code commit: `22d34fb8a1720290810ed295db925bc178dde92c`. A final evidence-only commit records this result.
 
 The existing live deployment remains at baseline `1a56a95` (deployed code `e9d0d0c`); all 34 baseline public files were checked. These changes are local and await explicit deployment approval. No push, force-push, deployment or external communication was performed. Unrelated untracked architecture/inspection documents and the pre-existing internal dataset are preserved.
+
+## Earlier release-readiness audit — December 13, 2026 (before RR-01 correction)
+
+**HOLD for RR-01.** Of the original 103 DONE claims, 102 retain current evidence. Q19 is now PARTIALLY DONE: `qa/configured-dashboards/learning-print.pdf` clips the left edge of school labels. Actual raster inspection, not the successful automated PDF assertions, establishes this defect. No application fix is claimed. See [final release-readiness report](final-release-readiness-report.md) and `release_readiness` in the [evidence JSON](stakeholder-feedback-evidence.json).
+
+Fresh execution: 82 Python tests, 16 JavaScript syntax checks, complete browser suite (2,448 exact-population cases; 128 action instances; 14 building dialogs), responsive checks including 320/375/768/1024/1440/1920, CSV/PNG/PDF export assertions, and build all passed. Manual PDF visual acceptance failed under Q19. Freshly built 34-file package is byte-identical to the pre-build package. All 11 original workbooks, 15 tracked SVG assets and nine public JSON packets are unchanged; existing KPIs and unrelated work remain intact.
+
+B08 needs executed sponsorship dates; X01 needs SLU embedding authorization. The individual **$25,000 versus $2,500** sponsorship discrepancy remains unreconciled in `data/scholarships/source_updates.json`; current approximately $100,000/FY and approximately 15 organizations already include the addition. Missing older originals: `District-Charter Preliminary Enrollment.xlsx` and `Building Preliminary Enrollment.xlsx`. No source or date has been invented.
+
+All four published official source URLs returned HTTP 200; DESE MCDS redirects to its official login/public-application chooser. Live 34 files match origin/main `1a56a95`; local HEAD remains `ce35aef` (two commits ahead). The audited local implementation is not yet deployed. No commit, push, merge, publication or deployment was performed during this audit.
+
+This audit changes only these four documentation files; the earlier changed-file list above describes the previous implementation, not this audit:
+
+- `docs/stakeholder-feedback-tracker.md`
+- `docs/stakeholder-feedback-implementation-report.md`
+- `docs/stakeholder-feedback-evidence.json`
+- `docs/final-release-readiness-report.md`
+
+Fresh screenshots: `qa/final-release-readiness/screenshots/`; manually inspected PDF rasters: `qa/final-release-readiness/pdf-inspection/`. QA artifacts are intentionally local and ignored; their hashes are recorded in the evidence JSON. No before/after UI correction screenshots apply because this audit did not change UI code.
+
+## RR-01 correction and final validation — December 13, 2026
+
+**RR-01 resolved; deployment remains HOLD pending explicit approval.** Presentation tick sampling fitted only two short labels; printing enlarged text without measuring Hope/Frontier. The Academic Outcomes print handler now fits every full label, applies row-aware dimensions and restores all original options. Print CSS retains one primary Reading/Math chart and fits the KPI count. Interactive charts and other dashboards retain their existing layouts.
+
+`pdf_visual_checks.py` validates complete school/building names, painted glyph bounds, label/bar alignment and lack of row collisions against an actual 216-DPI PDF raster. Four cases passed with 100% matching sampled glyph pixels. An intentionally obscured Hope name fails even though its complete text still extracts. Four negative geometry tests were added. All **86 Python tests**, **16 JS checks**, the full **2,448-case** browser matrix, **128** action instances, **14** dialogs, seven widths, CSV/PNG/PDF, dark preference, navigation, presentation, fallback and build passed. Final test logs: `qa/rr01/`.
+
+Before/after images and persistent results: [rr01-screenshots](rr01-screenshots/). Ten other PDF exports are pixel-identical to pre-fix exports. Older Growth table/point crowding, Students historical legend crowding and Enrollment print chart crowding remain disclosed; these are not new regressions and were not silently marked corrected. See the [current release-readiness report](final-release-readiness-report.md) for their scope and the exact 15-file list. Q19 is DONE for the requested RR-01 acceptance, not an assertion that all legacy print layouts are flawless.
+
+All 11 workbooks, original enrollment sources, 15 SVGs, nine public JSON packets, validated funding/KPIs and unrelated work remain intact. B08/X01 remain BLOCKED. The $25,000/$2,500 discrepancy and both missing older enrollment originals remain documented. No push, merge, publication or deployment occurred.
