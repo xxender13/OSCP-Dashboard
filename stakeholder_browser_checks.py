@@ -39,7 +39,7 @@ def check_stakeholder(js, route_to, change, click, viewport, screenshot, geometr
         for group in groups:
             route_to('learning?level='+level+'&grade=4&group='+__import__('urllib.parse',fromlist=['quote']).quote(group))
             assert js('Analytics.state.learning.group') == group
-            assert js("Analytics.models.get('reading').refs.every(r=>r.label.includes(Analytics.state.learning.group.split('::').at(-1)))")
+            assert js("Analytics.models.get('reading').refs.every(r=>r.label.includes(Dashboard.groupLabel(Analytics.state.learning.group)))")
             assert js("Analytics.models.get('reading').datasets.every(d=>d.meta.every(r=>{const source=Analytics.cache.get('learning').grades.find(a=>a.lea===r.lea&&a.building===r.building&&a.subject===({Reading:'Eng. Language Arts',Math:'Mathematics'})[d.label]&&a.grade==='4'&&Dashboard.matchesGroup(a,Analytics.state.learning.group));return (r.value??null)===(source?.school_pct??null)&&(r.state??null)===(source?.state_pct??null)}))")
     route_to('learning?grade=5&measure=math')
     change('#canvas-learning [name=school]', 'frontier')

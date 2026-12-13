@@ -71,6 +71,10 @@ window.Dashboard = (() => {
   function matchesGroup(r, key) {
     return groupKey(r) === (key ?? "Total");
   }
+  function groupLabel(key) {
+    const label = key.split("::").at(-1);
+    return ({"In District < 1 year": "School enrollment under 1 year", "In Building < 1 year": "School-building enrollment under 1 year"})[label] ?? (key === "Total" ? "Total (all students)" : label);
+  }
   function availableRows(topic, s, subject) {
     const source =
       Analytics.cache.get("learning")?.assessments ??
@@ -128,13 +132,13 @@ window.Dashboard = (() => {
       ];
     if (id === "group") {
       const rows = availableRows(topic, s),
-        allRows = availableRows(topic, { ...s, school: "all" }),
+        allRows = [...availableRows(topic, { ...s, school: "all" }), ...(topic === "learning" ? (Analytics.cache.get("learning")?.grades ?? []).filter(r => r.level === (s.level === "school-buildings" ? "Building" : "Charter")) : [])],
         keys = [...new Set(allRows.map(groupKey))].sort((a, b) =>
           a === "Total" ? -1 : b === "Total" ? 1 : a.localeCompare(b),
         );
       return keys.map((key) => ({
         value: key,
-        label: key === "Total" ? "Total (all students)" : key.split("::")[1],
+        label: groupLabel(key),
 
       }));
     }
@@ -534,7 +538,7 @@ window.Dashboard = (() => {
       selectField("school", "school", schoolOptions) +
       selectField("level", "level", levels);
     const subjects = [...new Set(packets.assessments.map((r) => r.subject))],
-      all = packets.assessments.filter(
+      all = [...packets.assessments, ...(report === "grades" ? packets.matched_map.grade_slices : [])].filter(
         (r) => r.level === (s.level === "Building" ? "Building" : "Charter"),
       );
     if (["map", "grades", "growth"].includes(report))
@@ -561,9 +565,9 @@ window.Dashboard = (() => {
         keys.map((k) =>
           entry(
             k,
-            k === "Total" ? "Total (all students)" : k.split("::")[1],
+            groupLabel(k),
             !scoped.some(
-              (r) => groupKey(r) === k && valid(r[s.measure ?? "PA_PCT"]),
+              (r) => groupKey(r) === k && (report === "grades" || valid(r[s.measure ?? "PA_PCT"])),
             ),
           ),
         ),
@@ -680,6 +684,7 @@ window.Dashboard = (() => {
     simple,
     coverage,
     groupKey,
+    groupLabel,
     matchesGroup,
     options,
     observeFrame,

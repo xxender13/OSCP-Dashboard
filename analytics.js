@@ -835,7 +835,7 @@ window.Analytics = (() => {
           ? [
               {
                 value: state.value,
-                label: `Missouri ${subjectNames[subject]} · ${s.grade !== "all" ? "grade " + s.grade + " · " + s.group.split("::").at(-1) : "all tested grades"}`,
+                label: `Missouri ${subjectNames[subject]} · ${s.grade !== "all" ? "grade " + s.grade + " · " + Dashboard.groupLabel(s.group) : "all tested grades"}`,
                 n: state.numerator,
                 N: state.denominator,
                 year: 2025,
@@ -1350,7 +1350,7 @@ window.Analytics = (() => {
       id: "grade-comparison",
       title: `${chosen.length === 2 ? "Reading and math" : subjectNames[chosen[0]]} by the same grade, 2025`,
       summary:
-        `Missouri matches 2025, subject, grade ${s.grade} and ${s.group.split("::").at(-1)} student group. Unpublished counts remain nonnumeric.`,
+        `Missouri matches 2025, subject, grade ${s.grade} and ${Dashboard.groupLabel(s.group)} student group. Unpublished counts remain nonnumeric.`,
       controls: "",
       labels: units.map((r) => r.name),
       datasets: bySubject.map(({ subject, rows }, i) =>
@@ -1646,7 +1646,7 @@ window.Analytics = (() => {
       cache.set(topic, {});
       return {};
     }
-    const response = await fetch(`canvas-${topic}.json?v=public-20261210-r3`);
+    const response = await fetch(`canvas-${topic}.json?v=review-20261213`);
     if (!response.ok) throw Error("Could not load this view");
     const value = await response.json();
     cache.set(topic, value);

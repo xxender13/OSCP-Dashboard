@@ -21,6 +21,26 @@ window.Support = (() => {
     size: "all",
     search: "",
   };
+  const participationColors = Object.freeze({
+    student_event: "#003da5",
+    estimated_event: "#007875",
+    general_attendees: "#52657d",
+    program_enrollment: "#6f477f",
+    planned: "#8a650e",
+  });
+  function wrapLabel(value, limit = 18) {
+    const lines = [];
+    let line = "";
+    for (const word of String(value).split(/\s+/)) {
+      if (line && (line + " " + word).length > limit) {
+        lines.push(line);
+        line = "";
+      }
+      line += (line ? " " : "") + word;
+    }
+    if (line) lines.push(line);
+    return lines;
+  }
   let selected = { ...defaults };
   const number = (v) =>
     v == null ? "Not available" : v.toLocaleString("en-US");
@@ -117,7 +137,7 @@ window.Support = (() => {
     };
   }
   const tile = (id, label, value, note, year) =>
-    `<article class="mini-kpi" id="${id}"><span>${esc(label)}</span><strong>${value}</strong><small>${esc(note)}</small>${meta(year)}</article>`;
+    `<article class="mini-kpi" id="${id}"><span>${esc(label)}</span><strong>${value}</strong><small>${esc(note.replace(/\.$/, ""))}</small>${meta(year)}</article>`;
   function table(headers, rows) {
     if (!rows.length)
       return '<p class="support-empty">No entries match these filters.</p>';
@@ -126,16 +146,20 @@ window.Support = (() => {
   function panel(id, title, content, summary, year = "2026", extra = "") {
     return `<article class="support-panel ${extra}" id="${id}" tabindex="-1"><div class="panel-title"><h3>${esc(title)}</h3>${meta(year)}<details class="panel-menu"><summary aria-label="Panel actions">&#8943;</summary><div><button data-support-png="${id}">Download PNG</button><button data-support-csv="${id}">Download CSV</button><button data-support-table="${id}">View as table</button></div></details></div><p class="chart-summary">${esc(summary)}</p>${content}<p class="panel-caption">${esc(year)} · Source: ${year === "2026" ? "OSCP staff-reported activity notes; provisional counts" : "OSCP sponsorship records; requests are not payments"}.</p></article>`;
   }
-  function graph(id, title, labels, values, summary, year, colors = null) {
+  function graph(id, title, labels, values, summary, year, activities = null) {
+    const rowHeight = Math.max(28, ...labels.map(label => wrapLabel(label).length * 15 + 12));
+    const visibleTypes = activities ? Object.keys(types).filter(type => activities.some(row => row.participation_type === type)) : [];
+    const legend = visibleTypes.length ? `<ul class="support-count-legend" data-count-legend aria-label="Participation count types currently shown">${visibleTypes.map(type => `<li data-count-type="${type}"><span aria-hidden="true" style="background:${participationColors[type]}"></span>${esc(types[type])}</li>`).join("")}</ul>` : "";
     const rows = labels.map((label, i) => [
       label,
       Array.isArray(values[i]) ? values[i].join("\u2013") : values[i],
     ]);
+    const printTable = `<div class="support-print-chart">${table(["Activity / organization", "Count / requested dollars", ...(activities ? ["Count type"] : [])], rows.map((row,i) => [...row, ...(activities ? [types[activities[i].participation_type]] : [])]))}</div>`;
     return panel(
       id,
       title,
       values.length
-        ? `<div class="support-plot analytic-plot" tabindex="0" aria-label="Scrollable chart; scroll vertically for all labels"><div class="support-chart-surface" style="height:${Math.max(150, labels.length * 24 + 50)}px"><canvas id="support-chart-${id}" role="img" aria-label="${esc(title)}"></canvas></div></div><details class="support-data-table"><summary>View as table</summary>${table(["Activity / organization", "Count / requested dollars"], rows)}</details>`
+        ? `${legend}<div class="support-plot analytic-plot" tabindex="0" aria-label="Scrollable chart; scroll vertically for all labels"><div class="support-chart-surface" style="height:${Math.max(150, labels.length * rowHeight + 60)}px"><canvas id="support-chart-${id}" role="img" aria-label="${esc(title)}"></canvas></div></div><details class="support-data-table"><summary>View as table</summary>${table(["Activity / organization", "Count / requested dollars"], rows)}</details>${printTable}`
         : '<p class="support-empty">No published results for this selection.</p>',
       summary,
       year,
@@ -338,6 +362,7 @@ window.Support = (() => {
         ),
         `Ranges retain both endpoints. Colors identify the count types currently shown: ${[...new Set(numericEvents.map((r) => r.participation_type))].map((t) => ({student_event:"Blue",estimated_event:"Teal",general_attendees:"Gray",program_enrollment:"Purple",planned:"Gold"})[t] + ": " + types[t]).join("; ")}. Program enrollment and plans stay separate from reported event participation. Use Activity size for smaller events.`,
         "2026",
+        numericEvents,
       )}${graph(
         "engagement-categories",
         "Activities by category",
@@ -522,13 +547,6 @@ window.Support = (() => {
         .querySelector("details.support-data-table").open = true;
       return;
     }
-    const colors = {
-      student_event: "#003da5",
-      estimated_event: "#007875",
-      general_attendees: "#52657d",
-      program_enrollment: "#6f477f",
-      planned: "#8a650e",
-    };
     const c = new Chart(canvas, {
       type: "bar",
       data: {
@@ -539,7 +557,7 @@ window.Support = (() => {
               id === "support-organizations" ? "Requested dollars" : "Count",
             data: values,
             backgroundColor: activities
-              ? activities.map((r) => colors[r.participation_type])
+              ? activities.map((r) => participationColors[r.participation_type])
               : "#003da5",
             maxBarThickness: 22,
             borderWidth: 1,
@@ -572,7 +590,7 @@ window.Support = (() => {
               font: { size: 12 },
               callback: function (v) {
                 const label = this.getLabelForValue(v);
-                return label.length > 28 ? label.slice(0, 26) + "..." : label;
+                return wrapLabel(label);
               },
             },
           },
@@ -697,7 +715,7 @@ window.Support = (() => {
   return {
     load: () =>
       loading ??
-      (loading = fetch("support-data.json?v=public-20261210-r3")
+      (loading = fetch("support-data.json?v=review-20261213")
         .then((r) => {
           if (!r.ok) throw Error("Could not load support data");
           return r.json();

@@ -634,12 +634,12 @@ function about() {
     card(
       "glossary",
       "What each measure means",
-      "<dl><dt>School</dt><dd>One of six sponsored charter schools</dd><dt>School building</dt><dd>One of 14 separately reported school buildings; street addresses can be shared.</dd><dt>Enrollment</dt><dd>K–12 means kindergarten through grade 12; preschool is shown separately.</dd><dt>MAP</dt><dd>Missouri Assessment Program; proficiency combines Proficient and Advanced results.</dd><dt>Lunch eligibility</dt><dd>Eligibility for free or reduced-price lunch, using January membership</dd><dt>English learners</dt><dd>Students identified as English learners in the reported population</dd><dt>IEP</dt><dd>Individualized Education Program; the percentage follows the source’s incidence definition.</dd><dt>DESE</dt><dd>Missouri Department of Elementary and Secondary Education</dd><dt>APR</dt><dd>Annual Performance Report</dd><dt>FRL</dt><dd>Free or reduced-price lunch eligibility</dd><dt>EL</dt><dd>English learners</dd><dt>PK</dt><dd>Preschool</dd><dt>Participation instances</dt><dd>Provisional reported activity participation; potentially counting the same person more than once; separate from enrollment</dd><dt>Unique students served</dt><dd>Unduplicated individuals; not available for community activities</dd><dt>Growth target</dt><dd>The Missouri designation for full growth points among eligible school buildings</dd></dl>",
+      "<dl><dt>School</dt><dd>One of six sponsored public charter school networks</dd><dt>School building</dt><dd>One of 14 separately reported school buildings within the sponsored networks; street addresses can be shared.</dd><dt>Enrollment</dt><dd>K–12 means kindergarten through grade 12; preschool is shown separately.</dd><dt>MAP</dt><dd>Missouri Assessment Program; proficiency combines Proficient and Advanced results.</dd><dt>Lunch eligibility</dt><dd>Eligibility for free or reduced-price lunch, using January membership</dd><dt>English learners</dt><dd>Students identified as English learners in the reported population</dd><dt>IEP</dt><dd>Individualized Education Program; the percentage follows the source’s incidence definition.</dd><dt>DESE</dt><dd>Missouri Department of Elementary and Secondary Education</dd><dt>APR</dt><dd>Annual Performance Report</dd><dt>FRL</dt><dd>Free or reduced-price lunch eligibility</dd><dt>EL</dt><dd>English learners</dd><dt>PK</dt><dd>Preschool</dd><dt>Participation instances</dt><dd>Provisional reported activity participation; potentially counting the same person more than once; separate from enrollment</dd><dt>Unique students served</dt><dd>Unduplicated individuals; not available for community activities</dd><dt>Growth target</dt><dd>The Missouri designation for full growth points among eligible school buildings</dd></dl>",
     ) +
       card(
         "years",
         "Data years",
-        "<p>Enrollment: 2025–26 preliminary. Student groups, MAP and growth: 2025. Missouri student-group context: 2024–25. Directory: June 30, 2026. Enrollment history: 2007–2025. Rolling 2026–27 enrollment submissions cover reporting schools only and remain separate from the 2025–26 baseline.</p>",
+        "<p>Enrollment: 2025–26 preliminary. Student groups, MAP and growth: 2025. Missouri student-group context: 2024–25. Directory: June 30, 2026. Enrollment history: 2007–2025. Rolling 2026–27 enrollment submissions cover reporting schools only and remain separate from the 2025–26 baseline</p>",
       ) +
       card(
         "sources",
@@ -661,7 +661,7 @@ function about() {
       card(
         "cite",
         "How to cite",
-        "<p>Saint Louis University, Office of School and Community Partnerships. School & Community Impact Portal. Missouri DESE data; include the measure, reporting level, source year and access date.</p>",
+        "<p>Saint Louis University, Office of School and Community Partnerships. School and Community Impact Portal. Missouri DESE data; include the measure, reporting level, source year and access date.</p>",
       ),
   );
 }
@@ -1112,7 +1112,7 @@ async function loadExplorer() {
   if (!packetPromise)
     packetPromise = Promise.all(
       ["core", "demographics", "map"].map(async (n) => {
-        const r = await fetch(`explorer-${n}.json?v=public-20261210-r3`);
+        const r = await fetch(`explorer-${n}.json?v=review-20261213`);
         if (!r.ok) throw Error("Could not load report");
         return r.json();
       }),
@@ -1640,8 +1640,8 @@ function showError(e) {
 async function boot() {
   try {
     const [r, c] = await Promise.all([
-      fetch("summary.json?v=public-20261210-r3"),
-      fetch("config/dashboards.json?v=public-20261210-r3"),
+      fetch("summary.json?v=review-20261213"),
+      fetch("config/dashboards.json?v=review-20261213"),
     ]);
     if (!r.ok) throw Error("Could not load dashboard");
     data = await r.json();

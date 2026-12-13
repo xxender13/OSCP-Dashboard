@@ -130,6 +130,8 @@ def run():
             check_remediation(js, route_to, change, click, viewport, screenshot, cdp, until)
             from candi_browser_checks import check_candi
             check_candi(js, route_to, click, viewport, screenshot, cdp)
+            from feedback_review_browser_checks import check_feedback_review
+            check_feedback_review(js, route_to, change, viewport, screenshot)
             route_to('home')
             for group,target in [('enrollment-schools','enrollment-updates'),('student-demographics','students'),('academic-outcomes','learning'),('community-impact','sponsorships')]:
                 route_to('home');click('#canvas-home [data-portal-dashboard='+group+']');assert js('active')==target
@@ -503,6 +505,9 @@ def run():
             cdp('Emulation.setEmulatedMedia',{'media':'print'})
             for topic in destinations:
                 js('document.body.dataset.printCanvas='+json.dumps(topic))
+                if topic=='sponsorships':
+                    from feedback_review_browser_checks import check_feedback_print
+                    check_feedback_print(js)
                 output=base64.b64decode(cdp('Page.printToPDF',{'landscape':True,'printBackground':True,'preferCSSPageSize':True})['data'])
                 (shots/(topic+'-print.pdf')).write_bytes(output);document=PdfReader(io.BytesIO(output));assert len(document.pages)==(4 if topic=='sponsorships' else 2 if topic=='home' else 1),(topic,len(document.pages))
                 printed=' '.join(p.extract_text() for p in document.pages)

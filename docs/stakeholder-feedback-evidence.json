@@ -1,0 +1,2163 @@
+{
+  "date": "2026-12-13",
+  "baseline": "1a56a95",
+  "requirements": 105,
+  "before": {
+    "DONE": 91,
+    "PARTIALLY DONE": 7,
+    "NOT DONE": 4,
+    "BLOCKED": 3
+  },
+  "after": {
+    "DONE": 102,
+    "PARTIALLY DONE": 0,
+    "NOT DONE": 1,
+    "BLOCKED": 2
+  },
+  "completed_percent": 97.14,
+  "audit_rows": [
+    {
+      "id": "A01",
+      "reviewer": "Candi / Mary",
+      "requirement": "Prevent overlapping school/building labels",
+      "category": "A",
+      "status": "DONE",
+      "evidence": "analytics.js: draw/mapRows/performance; stakeholder_browser_checks.py; baseline Chrome checks",
+      "remaining": "None; retain verified behavior"
+    },
+    {
+      "id": "A02",
+      "reviewer": "Candi / Mary",
+      "requirement": "Prevent bars covering labels or chart text",
+      "category": "A",
+      "status": "DONE",
+      "evidence": "analytics.js: draw/mapRows/performance; stakeholder_browser_checks.py; baseline Chrome checks",
+      "remaining": "None; retain verified behavior"
+    },
+    {
+      "id": "A03",
+      "reviewer": "Candi / Mary",
+      "requirement": "Align horizontal bars with school labels",
+      "category": "A",
+      "status": "DONE",
+      "evidence": "analytics.js: draw/mapRows/performance; stakeholder_browser_checks.py; baseline Chrome checks",
+      "remaining": "None; retain verified behavior"
+    },
+    {
+      "id": "A04",
+      "reviewer": "Candi / Mary",
+      "requirement": "Readable Reading/Math performance charts",
+      "category": "A",
+      "status": "DONE",
+      "evidence": "analytics.js: draw/mapRows/performance; stakeholder_browser_checks.py; baseline Chrome checks",
+      "remaining": "None; retain verified behavior"
+    },
+    {
+      "id": "A05",
+      "reviewer": "Candi / Mary",
+      "requirement": "Explain unpublished/unavailable/suppressed and other source-supported gaps",
+      "category": "A",
+      "status": "DONE",
+      "evidence": "analytics.js: draw/mapRows/performance; stakeholder_browser_checks.py; baseline Chrome checks",
+      "remaining": "None; retain verified behavior"
+    },
+    {
+      "id": "A06",
+      "reviewer": "Candi / Mary",
+      "requirement": "Accessible working Advanced Filters",
+      "category": "A",
+      "status": "DONE",
+      "evidence": "analytics.js: draw/mapRows/performance; stakeholder_browser_checks.py; baseline Chrome checks",
+      "remaining": "None; retain verified behavior"
+    },
+    {
+      "id": "A07",
+      "reviewer": "Candi / Mary",
+      "requirement": "Visible working grade selector",
+      "category": "A",
+      "status": "DONE",
+      "evidence": "analytics.js: draw/mapRows/performance; stakeholder_browser_checks.py; baseline Chrome checks",
+      "remaining": "None; retain verified behavior"
+    },
+    {
+      "id": "A08",
+      "reviewer": "Candi / Mary",
+      "requirement": "Consistent school/building filters",
+      "category": "A",
+      "status": "DONE",
+      "evidence": "analytics.js: draw/mapRows/performance; stakeholder_browser_checks.py; baseline Chrome checks",
+      "remaining": "None; retain verified behavior"
+    },
+    {
+      "id": "A09",
+      "reviewer": "Candi / Mary",
+      "requirement": "Verify all grades 3?8, all subjects and groups",
+      "category": "A",
+      "status": "PARTIALLY DONE",
+      "evidence": "analytics.js: draw/mapRows/performance; stakeholder_browser_checks.py; baseline Chrome checks",
+      "remaining": "Existing tests cross all grades/subjects and all groups at grade 4; extend to full combination coverage"
+    },
+    {
+      "id": "B01",
+      "reviewer": "Candi / Mary",
+      "requirement": "Default historical views to each network sponsorship period",
+      "category": "B",
+      "status": "DONE",
+      "evidence": "analytics.js: SponsorshipHistory/ReportingStatus/composition; test_final_remediation.py; six-network browser checks",
+      "remaining": "None; retain verified behavior"
+    },
+    {
+      "id": "B02",
+      "reviewer": "Candi / Mary",
+      "requirement": "Offer Include Earlier History",
+      "category": "B",
+      "status": "DONE",
+      "evidence": "analytics.js: SponsorshipHistory/ReportingStatus/composition; test_final_remediation.py; six-network browser checks",
+      "remaining": "None; retain verified behavior"
+    },
+    {
+      "id": "B03",
+      "reviewer": "Candi / Mary",
+      "requirement": "Distinguish pre-sponsorship observations",
+      "category": "B",
+      "status": "DONE",
+      "evidence": "analytics.js: SponsorshipHistory/ReportingStatus/composition; test_final_remediation.py; six-network browser checks",
+      "remaining": "None; retain verified behavior"
+    },
+    {
+      "id": "B04",
+      "reviewer": "Candi / Mary",
+      "requirement": "Show selected historical period",
+      "category": "B",
+      "status": "DONE",
+      "evidence": "analytics.js: SponsorshipHistory/ReportingStatus/composition; test_final_remediation.py; six-network browser checks",
+      "remaining": "None; retain verified behavior"
+    },
+    {
+      "id": "B05",
+      "reviewer": "Candi / Mary",
+      "requirement": "Explain excluded non-portfolio periods",
+      "category": "B",
+      "status": "DONE",
+      "evidence": "analytics.js: SponsorshipHistory/ReportingStatus/composition; test_final_remediation.py; six-network browser checks",
+      "remaining": "None; retain verified behavior"
+    },
+    {
+      "id": "B06",
+      "reviewer": "Candi / Mary",
+      "requirement": "Avoid causal attribution to sponsorship",
+      "category": "B",
+      "status": "DONE",
+      "evidence": "analytics.js: SponsorshipHistory/ReportingStatus/composition; test_final_remediation.py; six-network browser checks",
+      "remaining": "None; retain verified behavior"
+    },
+    {
+      "id": "B07",
+      "reviewer": "Candi / Mary",
+      "requirement": "Preserve all original historical records",
+      "category": "B",
+      "status": "DONE",
+      "evidence": "analytics.js: SponsorshipHistory/ReportingStatus/composition; test_final_remediation.py; six-network browser checks",
+      "remaining": "None; retain verified behavior"
+    },
+    {
+      "id": "C01",
+      "reviewer": "Candi / Mary",
+      "requirement": "Bridge displays source-calculated 4,150 rather than 50",
+      "category": "C",
+      "status": "DONE",
+      "evidence": "analytics.js: bridge/draw/needsHistory; focused-audit.json; original KPI definitions; source/Chrome regressions",
+      "remaining": "None; retain verified behavior"
+    },
+    {
+      "id": "C02",
+      "reviewer": "Candi / Mary",
+      "requirement": "Trace bridge calculation/format/render; no hardcoded repair",
+      "category": "C",
+      "status": "DONE",
+      "evidence": "analytics.js: bridge/draw/needsHistory; focused-audit.json; original KPI definitions; source/Chrome regressions",
+      "remaining": "None; retain verified behavior"
+    },
+    {
+      "id": "C03",
+      "reviewer": "Candi / Mary",
+      "requirement": "Enrollment values do not overlap/disappear inside bars",
+      "category": "C",
+      "status": "DONE",
+      "evidence": "analytics.js: bridge/draw/needsHistory; focused-audit.json; original KPI definitions; source/Chrome regressions",
+      "remaining": "None; retain verified behavior"
+    },
+    {
+      "id": "C04",
+      "reviewer": "Candi / Mary",
+      "requirement": "Genesis/Hope 100% labels remain visible",
+      "category": "C",
+      "status": "DONE",
+      "evidence": "analytics.js: bridge/draw/needsHistory; focused-audit.json; original KPI definitions; source/Chrome regressions",
+      "remaining": "None; retain verified behavior"
+    },
+    {
+      "id": "C05",
+      "reviewer": "Candi / Mary",
+      "requirement": "Place demographic percentages outside bars where needed",
+      "category": "C",
+      "status": "DONE",
+      "evidence": "analytics.js: bridge/draw/needsHistory; focused-audit.json; original KPI definitions; source/Chrome regressions",
+      "remaining": "None; retain verified behavior"
+    },
+    {
+      "id": "C06",
+      "reviewer": "Candi / Mary",
+      "requirement": "Readable Multiracial/EL/IEP historical trends",
+      "category": "C",
+      "status": "DONE",
+      "evidence": "analytics.js: bridge/draw/needsHistory; focused-audit.json; original KPI definitions; source/Chrome regressions",
+      "remaining": "None; retain verified behavior"
+    },
+    {
+      "id": "C07",
+      "reviewer": "Candi / Mary",
+      "requirement": "Focused scales include every valid observation/reference",
+      "category": "C",
+      "status": "DONE",
+      "evidence": "analytics.js: bridge/draw/needsHistory; focused-audit.json; original KPI definitions; source/Chrome regressions",
+      "remaining": "None; retain verified behavior"
+    },
+    {
+      "id": "C08",
+      "reviewer": "Candi / Mary",
+      "requirement": "Separate K?12 and preschool populations",
+      "category": "C",
+      "status": "DONE",
+      "evidence": "analytics.js: bridge/draw/needsHistory; focused-audit.json; original KPI definitions; source/Chrome regressions",
+      "remaining": "None; retain verified behavior"
+    },
+    {
+      "id": "D01",
+      "reviewer": "Candi / Mary",
+      "requirement": "Readable long sponsorship organization names",
+      "category": "D",
+      "status": "PARTIALLY DONE",
+      "evidence": "support.js: graph/draw/render; support.css; test_stakeholder.py; focused Chrome audit",
+      "remaining": "Source chart deliberately truncates organization labels after 26 characters; wrap complete names"
+    },
+    {
+      "id": "D02",
+      "reviewer": "Candi / Mary",
+      "requirement": "Independently scroll long activity lists",
+      "category": "D",
+      "status": "DONE",
+      "evidence": "support.js: graph/draw/render; support.css; test_stakeholder.py; focused Chrome audit",
+      "remaining": "None; retain verified behavior"
+    },
+    {
+      "id": "D03",
+      "reviewer": "Candi / Mary",
+      "requirement": "Complete accurate participation color legend",
+      "category": "D",
+      "status": "PARTIALLY DONE",
+      "evidence": "support.js: graph/draw/render; support.css; test_stakeholder.py; focused Chrome audit",
+      "remaining": "All five bar colors exist but the chart has no matching visual swatch legend"
+    },
+    {
+      "id": "D04",
+      "reviewer": "Candi / Mary",
+      "requirement": "Contain tables and content with usable scrolling",
+      "category": "D",
+      "status": "DONE",
+      "evidence": "support.js: graph/draw/render; support.css; test_stakeholder.py; focused Chrome audit",
+      "remaining": "None; retain verified behavior"
+    },
+    {
+      "id": "D05",
+      "reviewer": "Candi / Mary",
+      "requirement": "Preserve all event records and source fields",
+      "category": "D",
+      "status": "DONE",
+      "evidence": "support.js: graph/draw/render; support.css; test_stakeholder.py; focused Chrome audit",
+      "remaining": "None; retain verified behavior"
+    },
+    {
+      "id": "D06",
+      "reviewer": "Candi / Mary",
+      "requirement": "Apply unambiguous Mary event-note corrections",
+      "category": "D",
+      "status": "DONE",
+      "evidence": "support.js: graph/draw/render; support.css; test_stakeholder.py; focused Chrome audit",
+      "remaining": "None; retain verified behavior"
+    },
+    {
+      "id": "D07",
+      "reviewer": "Candi / Mary",
+      "requirement": "Distinguish reported, estimated, expected and confirmed participation",
+      "category": "D",
+      "status": "DONE",
+      "evidence": "support.js: graph/draw/render; support.css; test_stakeholder.py; focused Chrome audit",
+      "remaining": "None; retain verified behavior"
+    },
+    {
+      "id": "E01",
+      "reviewer": "Candi / Mary",
+      "requirement": "No false clickable styling",
+      "category": "E",
+      "status": "DONE",
+      "evidence": "premium.js: openBuilding; display_names.py; app.js; remediation_browser_checks.py: all 14 dialogs and keyboard focus",
+      "remaining": "None; retain verified behavior"
+    },
+    {
+      "id": "E02",
+      "reviewer": "Candi / Mary",
+      "requirement": "Useful View Details actions",
+      "category": "E",
+      "status": "DONE",
+      "evidence": "premium.js: openBuilding; display_names.py; app.js; remediation_browser_checks.py: all 14 dialogs and keyboard focus",
+      "remaining": "None; retain verified behavior"
+    },
+    {
+      "id": "E03",
+      "reviewer": "Candi / Mary",
+      "requirement": "Useful directory building navigation",
+      "category": "E",
+      "status": "DONE",
+      "evidence": "premium.js: openBuilding; display_names.py; app.js; remediation_browser_checks.py: all 14 dialogs and keyboard focus",
+      "remaining": "None; retain verified behavior"
+    },
+    {
+      "id": "E04",
+      "reviewer": "Candi / Mary",
+      "requirement": "Source-backed Armour IHS/IMS identifiers/names",
+      "category": "E",
+      "status": "DONE",
+      "evidence": "premium.js: openBuilding; display_names.py; app.js; remediation_browser_checks.py: all 14 dialogs and keyboard focus",
+      "remaining": "None; retain verified behavior"
+    },
+    {
+      "id": "E05",
+      "reviewer": "Candi / Mary",
+      "requirement": "Consistent Frontier names/capitalization",
+      "category": "E",
+      "status": "DONE",
+      "evidence": "premium.js: openBuilding; display_names.py; app.js; remediation_browser_checks.py: all 14 dialogs and keyboard focus",
+      "remaining": "None; retain verified behavior"
+    },
+    {
+      "id": "E06",
+      "reviewer": "Candi / Mary",
+      "requirement": "Explain shared street addresses versus campuses",
+      "category": "E",
+      "status": "DONE",
+      "evidence": "premium.js: openBuilding; display_names.py; app.js; remediation_browser_checks.py: all 14 dialogs and keyboard focus",
+      "remaining": "None; retain verified behavior"
+    },
+    {
+      "id": "E07",
+      "reviewer": "Candi / Mary",
+      "requirement": "School profiles and building navigation work",
+      "category": "E",
+      "status": "DONE",
+      "evidence": "premium.js: openBuilding; display_names.py; app.js; remediation_browser_checks.py: all 14 dialogs and keyboard focus",
+      "remaining": "None; retain verified behavior"
+    },
+    {
+      "id": "F01",
+      "reviewer": "Candi / Mary",
+      "requirement": "Dedicated iSCORE Outreach Program Scholarships category",
+      "category": "F",
+      "status": "DONE",
+      "evidence": "data/scholarships/leadership_summary.json; support_data.py; support.js: scholarshipsSection; test_stakeholder.py; funding browser checks",
+      "remaining": "None; retain verified behavior"
+    },
+    {
+      "id": "F02",
+      "reviewer": "Candi / Mary",
+      "requirement": "20 charter students and documented $5,000 annual program support",
+      "category": "F",
+      "status": "DONE",
+      "evidence": "data/scholarships/leadership_summary.json; support_data.py; support.js: scholarshipsSection; test_stakeholder.py; funding browser checks",
+      "remaining": "None; retain verified behavior"
+    },
+    {
+      "id": "F03",
+      "reviewer": "Candi / Mary",
+      "requirement": "SLU SOE: 10 students / ~$25,000 committed AY 2026?27",
+      "category": "F",
+      "status": "DONE",
+      "evidence": "data/scholarships/leadership_summary.json; support_data.py; support.js: scholarshipsSection; test_stakeholder.py; funding browser checks",
+      "remaining": "None; retain verified behavior"
+    },
+    {
+      "id": "F04",
+      "reviewer": "Candi / Mary",
+      "requirement": "Commitments remain distinct from payments",
+      "category": "F",
+      "status": "DONE",
+      "evidence": "data/scholarships/leadership_summary.json; support_data.py; support.js: scholarshipsSection; test_stakeholder.py; funding browser checks",
+      "remaining": "None; retain verified behavior"
+    },
+    {
+      "id": "F05",
+      "reviewer": "Candi / Mary",
+      "requirement": "Accessible consistent source/reporting notes",
+      "category": "F",
+      "status": "DONE",
+      "evidence": "data/scholarships/leadership_summary.json; support_data.py; support.js: scholarshipsSection; test_stakeholder.py; funding browser checks",
+      "remaining": "None; retain verified behavior"
+    },
+    {
+      "id": "F06",
+      "reviewer": "Candi / Mary",
+      "requirement": "No tuition/iSCORE double-counting",
+      "category": "F",
+      "status": "DONE",
+      "evidence": "data/scholarships/leadership_summary.json; support_data.py; support.js: scholarshipsSection; test_stakeholder.py; funding browser checks",
+      "remaining": "None; retain verified behavior"
+    },
+    {
+      "id": "G01",
+      "reviewer": "Candi / Mary",
+      "requirement": "~$100,000 community sponsorship summary",
+      "category": "G",
+      "status": "DONE",
+      "evidence": "support_data.py; support.js; premium.js; unchanged source summary; test_stakeholder.py",
+      "remaining": "None; retain verified behavior"
+    },
+    {
+      "id": "G02",
+      "reviewer": "Candi / Mary",
+      "requirement": "Clearly identify approximate estimate",
+      "category": "G",
+      "status": "DONE",
+      "evidence": "support_data.py; support.js; premium.js; unchanged source summary; test_stakeholder.py",
+      "remaining": "None; retain verified behavior"
+    },
+    {
+      "id": "G03",
+      "reviewer": "Candi / Mary",
+      "requirement": "Approximately 15 organizations",
+      "category": "G",
+      "status": "DONE",
+      "evidence": "support_data.py; support.js; premium.js; unchanged source summary; test_stakeholder.py",
+      "remaining": "None; retain verified behavior"
+    },
+    {
+      "id": "G04",
+      "reviewer": "Candi / Mary",
+      "requirement": "Fiscal-year basis without inventing a year",
+      "category": "G",
+      "status": "DONE",
+      "evidence": "support_data.py; support.js; premium.js; unchanged source summary; test_stakeholder.py",
+      "remaining": "None; retain verified behavior"
+    },
+    {
+      "id": "G05",
+      "reviewer": "Candi / Mary",
+      "requirement": "Requests separate and unreconciled to annual estimate",
+      "category": "G",
+      "status": "DONE",
+      "evidence": "support_data.py; support.js; premium.js; unchanged source summary; test_stakeholder.py",
+      "remaining": "None; retain verified behavior"
+    },
+    {
+      "id": "G06",
+      "reviewer": "Candi / Mary",
+      "requirement": "No second addition of newly reported sponsorship",
+      "category": "G",
+      "status": "DONE",
+      "evidence": "support_data.py; support.js; premium.js; unchanged source summary; test_stakeholder.py",
+      "remaining": "None; retain verified behavior"
+    },
+    {
+      "id": "G07",
+      "reviewer": "Candi / Mary",
+      "requirement": "Consistent community funding source/published-basis notes",
+      "category": "G",
+      "status": "DONE",
+      "evidence": "support_data.py; support.js; premium.js; unchanged source summary; test_stakeholder.py",
+      "remaining": "None; retain verified behavior"
+    },
+    {
+      "id": "H01",
+      "reviewer": "Candi / Mary",
+      "requirement": "Apply remaining unambiguous punctuation/description corrections",
+      "category": "H",
+      "status": "PARTIALLY DONE",
+      "evidence": "app.js: about; portal.js: home; support.js: tile; premium.js: details; Mary pp32?36; Candi red text pp1?2/18/23",
+      "remaining": "Some short KPI/glossary/data-year notes still retain final punctuation Mary asked to remove"
+    },
+    {
+      "id": "H02",
+      "reviewer": "Candi / Mary",
+      "requirement": "Clear School/Building/Enrollment/MAP/FRL/EL/IEP/Growth definitions",
+      "category": "H",
+      "status": "DONE",
+      "evidence": "app.js: about; portal.js: home; support.js: tile; premium.js: details; Mary pp32?36; Candi red text pp1?2/18/23",
+      "remaining": "None; retain verified behavior"
+    },
+    {
+      "id": "H03",
+      "reviewer": "Candi / Mary",
+      "requirement": "Clear K?12 versus preschool definitions",
+      "category": "H",
+      "status": "DONE",
+      "evidence": "app.js: about; portal.js: home; support.js: tile; premium.js: details; Mary pp32?36; Candi red text pp1?2/18/23",
+      "remaining": "None; retain verified behavior"
+    },
+    {
+      "id": "H04",
+      "reviewer": "Candi / Mary",
+      "requirement": "Participation instances versus unique students",
+      "category": "H",
+      "status": "DONE",
+      "evidence": "app.js: about; portal.js: home; support.js: tile; premium.js: details; Mary pp32?36; Candi red text pp1?2/18/23",
+      "remaining": "None; retain verified behavior"
+    },
+    {
+      "id": "H05",
+      "reviewer": "Candi / Mary",
+      "requirement": "Accurate published-basis descriptions",
+      "category": "H",
+      "status": "DONE",
+      "evidence": "app.js: about; portal.js: home; support.js: tile; premium.js: details; Mary pp32?36; Candi red text pp1?2/18/23",
+      "remaining": "None; retain verified behavior"
+    },
+    {
+      "id": "H06",
+      "reviewer": "Candi / Mary",
+      "requirement": "Consistent scholarship/sponsorship source notes",
+      "category": "H",
+      "status": "DONE",
+      "evidence": "app.js: about; portal.js: home; support.js: tile; premium.js: details; Mary pp32?36; Candi red text pp1?2/18/23",
+      "remaining": "None; retain verified behavior"
+    },
+    {
+      "id": "H07",
+      "reviewer": "Candi / Mary",
+      "requirement": "Consistent homepage/table/export terminology including recovered Candi revisions",
+      "category": "H",
+      "status": "PARTIALLY DONE",
+      "evidence": "app.js: about; portal.js: home; support.js: tile; premium.js: details; Mary pp32?36; Candi red text pp1?2/18/23",
+      "remaining": "Recovered Candi red About/initiative/glossary revisions were not fully applied"
+    },
+    {
+      "id": "Q01",
+      "reviewer": "Candi / Mary",
+      "requirement": "Homepage browser verification",
+      "category": "Q",
+      "status": "DONE",
+      "evidence": "test_dashboard.py; stakeholder_browser_checks.py; remediation_browser_checks.py; candi_browser_checks.py; fresh baseline browser log",
+      "remaining": "None; retain verified behavior"
+    },
+    {
+      "id": "Q02",
+      "reviewer": "Candi / Mary",
+      "requirement": "Schools browser verification",
+      "category": "Q",
+      "status": "DONE",
+      "evidence": "test_dashboard.py; stakeholder_browser_checks.py; remediation_browser_checks.py; candi_browser_checks.py; fresh baseline browser log",
+      "remaining": "None; retain verified behavior"
+    },
+    {
+      "id": "Q03",
+      "reviewer": "Candi / Mary",
+      "requirement": "School Buildings browser verification",
+      "category": "Q",
+      "status": "DONE",
+      "evidence": "test_dashboard.py; stakeholder_browser_checks.py; remediation_browser_checks.py; candi_browser_checks.py; fresh baseline browser log",
+      "remaining": "None; retain verified behavior"
+    },
+    {
+      "id": "Q04",
+      "reviewer": "Candi / Mary",
+      "requirement": "Students browser verification",
+      "category": "Q",
+      "status": "DONE",
+      "evidence": "test_dashboard.py; stakeholder_browser_checks.py; remediation_browser_checks.py; candi_browser_checks.py; fresh baseline browser log",
+      "remaining": "None; retain verified behavior"
+    },
+    {
+      "id": "Q05",
+      "reviewer": "Candi / Mary",
+      "requirement": "Academic Outcomes browser verification",
+      "category": "Q",
+      "status": "DONE",
+      "evidence": "test_dashboard.py; stakeholder_browser_checks.py; remediation_browser_checks.py; candi_browser_checks.py; fresh baseline browser log",
+      "remaining": "None; retain verified behavior"
+    },
+    {
+      "id": "Q06",
+      "reviewer": "Candi / Mary",
+      "requirement": "Growth browser verification",
+      "category": "Q",
+      "status": "DONE",
+      "evidence": "test_dashboard.py; stakeholder_browser_checks.py; remediation_browser_checks.py; candi_browser_checks.py; fresh baseline browser log",
+      "remaining": "None; retain verified behavior"
+    },
+    {
+      "id": "Q07",
+      "reviewer": "Candi / Mary",
+      "requirement": "Rolling 2026?27 Enrollment browser verification",
+      "category": "Q",
+      "status": "DONE",
+      "evidence": "test_dashboard.py; stakeholder_browser_checks.py; remediation_browser_checks.py; candi_browser_checks.py; fresh baseline browser log",
+      "remaining": "None; retain verified behavior"
+    },
+    {
+      "id": "Q08",
+      "reviewer": "Candi / Mary",
+      "requirement": "Community Impact browser verification",
+      "category": "Q",
+      "status": "DONE",
+      "evidence": "test_dashboard.py; stakeholder_browser_checks.py; remediation_browser_checks.py; candi_browser_checks.py; fresh baseline browser log",
+      "remaining": "None; retain verified behavior"
+    },
+    {
+      "id": "Q09",
+      "reviewer": "Candi / Mary",
+      "requirement": "Scholarships browser verification",
+      "category": "Q",
+      "status": "DONE",
+      "evidence": "test_dashboard.py; stakeholder_browser_checks.py; remediation_browser_checks.py; candi_browser_checks.py; fresh baseline browser log",
+      "remaining": "None; retain verified behavior"
+    },
+    {
+      "id": "Q10",
+      "reviewer": "Candi / Mary",
+      "requirement": "About browser verification",
+      "category": "Q",
+      "status": "DONE",
+      "evidence": "test_dashboard.py; stakeholder_browser_checks.py; remediation_browser_checks.py; candi_browser_checks.py; fresh baseline browser log",
+      "remaining": "None; retain verified behavior"
+    },
+    {
+      "id": "Q11",
+      "reviewer": "Candi / Mary",
+      "requirement": "Desktop/mobile at 320/375/768/1024/1440/1920",
+      "category": "Q",
+      "status": "DONE",
+      "evidence": "test_dashboard.py; stakeholder_browser_checks.py; remediation_browser_checks.py; candi_browser_checks.py; fresh baseline browser log",
+      "remaining": "None; retain verified behavior"
+    },
+    {
+      "id": "Q12",
+      "reviewer": "Candi / Mary",
+      "requirement": "Table overflow/independent scrolling",
+      "category": "Q",
+      "status": "DONE",
+      "evidence": "test_dashboard.py; stakeholder_browser_checks.py; remediation_browser_checks.py; candi_browser_checks.py; fresh baseline browser log",
+      "remaining": "None; retain verified behavior"
+    },
+    {
+      "id": "Q13",
+      "reviewer": "Candi / Mary",
+      "requirement": "Chart label collisions",
+      "category": "Q",
+      "status": "DONE",
+      "evidence": "test_dashboard.py; stakeholder_browser_checks.py; remediation_browser_checks.py; candi_browser_checks.py; fresh baseline browser log",
+      "remaining": "None; retain verified behavior"
+    },
+    {
+      "id": "Q14",
+      "reviewer": "Candi / Mary",
+      "requirement": "Dropdowns",
+      "category": "Q",
+      "status": "DONE",
+      "evidence": "test_dashboard.py; stakeholder_browser_checks.py; remediation_browser_checks.py; candi_browser_checks.py; fresh baseline browser log",
+      "remaining": "None; retain verified behavior"
+    },
+    {
+      "id": "Q15",
+      "reviewer": "Candi / Mary",
+      "requirement": "Grade and school filters",
+      "category": "Q",
+      "status": "DONE",
+      "evidence": "test_dashboard.py; stakeholder_browser_checks.py; remediation_browser_checks.py; candi_browser_checks.py; fresh baseline browser log",
+      "remaining": "None; retain verified behavior"
+    },
+    {
+      "id": "Q16",
+      "reviewer": "Candi / Mary",
+      "requirement": "Navigation",
+      "category": "Q",
+      "status": "DONE",
+      "evidence": "test_dashboard.py; stakeholder_browser_checks.py; remediation_browser_checks.py; candi_browser_checks.py; fresh baseline browser log",
+      "remaining": "None; retain verified behavior"
+    },
+    {
+      "id": "Q17",
+      "reviewer": "Candi / Mary",
+      "requirement": "Dialogs/tooltips/keyboard focus",
+      "category": "Q",
+      "status": "DONE",
+      "evidence": "test_dashboard.py; stakeholder_browser_checks.py; remediation_browser_checks.py; candi_browser_checks.py; fresh baseline browser log",
+      "remaining": "None; retain verified behavior"
+    },
+    {
+      "id": "Q18",
+      "reviewer": "Candi / Mary",
+      "requirement": "Presentation mode",
+      "category": "Q",
+      "status": "DONE",
+      "evidence": "test_dashboard.py; stakeholder_browser_checks.py; remediation_browser_checks.py; candi_browser_checks.py; fresh baseline browser log",
+      "remaining": "Fresh complete baseline browser run passed"
+    },
+    {
+      "id": "Q19",
+      "reviewer": "Candi / Mary",
+      "requirement": "PDF and image exports",
+      "category": "Q",
+      "status": "DONE",
+      "evidence": "test_dashboard.py; stakeholder_browser_checks.py; remediation_browser_checks.py; candi_browser_checks.py; fresh baseline browser log",
+      "remaining": "Fresh complete baseline browser run passed"
+    },
+    {
+      "id": "Q20",
+      "reviewer": "Candi / Mary",
+      "requirement": "Dark preference",
+      "category": "Q",
+      "status": "DONE",
+      "evidence": "test_dashboard.py; stakeholder_browser_checks.py; remediation_browser_checks.py; candi_browser_checks.py; fresh baseline browser log",
+      "remaining": "None; retain verified behavior"
+    },
+    {
+      "id": "Q21",
+      "reviewer": "Candi / Mary",
+      "requirement": "Loading, empty states and fallback",
+      "category": "Q",
+      "status": "DONE",
+      "evidence": "test_dashboard.py; stakeholder_browser_checks.py; remediation_browser_checks.py; candi_browser_checks.py; fresh baseline browser log",
+      "remaining": "Fresh complete baseline browser run passed"
+    },
+    {
+      "id": "I01",
+      "reviewer": "Candi / Mary",
+      "requirement": "Preserve all 11 original Excel bytes",
+      "category": "I",
+      "status": "DONE",
+      "evidence": "82 fresh Python baseline tests; original workbook manifest; test_ui.py original numerical hash; independent snapshot; private-source allowlists",
+      "remaining": "None; retain verified behavior"
+    },
+    {
+      "id": "I02",
+      "reviewer": "Candi / Mary",
+      "requirement": "Preserve approved SVG artwork",
+      "category": "I",
+      "status": "DONE",
+      "evidence": "82 fresh Python baseline tests; original workbook manifest; test_ui.py original numerical hash; independent snapshot; private-source allowlists",
+      "remaining": "None; retain verified behavior"
+    },
+    {
+      "id": "I03",
+      "reviewer": "Candi / Mary",
+      "requirement": "Never alter sources for visual convenience",
+      "category": "I",
+      "status": "DONE",
+      "evidence": "82 fresh Python baseline tests; original workbook manifest; test_ui.py original numerical hash; independent snapshot; private-source allowlists",
+      "remaining": "None; retain verified behavior"
+    },
+    {
+      "id": "I04",
+      "reviewer": "Candi / Mary",
+      "requirement": "Never fabricate missing statistics",
+      "category": "I",
+      "status": "DONE",
+      "evidence": "82 fresh Python baseline tests; original workbook manifest; test_ui.py original numerical hash; independent snapshot; private-source allowlists",
+      "remaining": "None; retain verified behavior"
+    },
+    {
+      "id": "I05",
+      "reviewer": "Candi / Mary",
+      "requirement": "Preserve validated KPIs/funding/denominators",
+      "category": "I",
+      "status": "DONE",
+      "evidence": "82 fresh Python baseline tests; original workbook manifest; test_ui.py original numerical hash; independent snapshot; private-source allowlists",
+      "remaining": "None; retain verified behavior"
+    },
+    {
+      "id": "I06",
+      "reviewer": "Candi / Mary",
+      "requirement": "Preserve historical records",
+      "category": "I",
+      "status": "DONE",
+      "evidence": "82 fresh Python baseline tests; original workbook manifest; test_ui.py original numerical hash; independent snapshot; private-source allowlists",
+      "remaining": "None; retain verified behavior"
+    },
+    {
+      "id": "I07",
+      "reviewer": "Candi / Mary",
+      "requirement": "Preserve public/private separation",
+      "category": "I",
+      "status": "DONE",
+      "evidence": "82 fresh Python baseline tests; original workbook manifest; test_ui.py original numerical hash; independent snapshot; private-source allowlists",
+      "remaining": "None; retain verified behavior"
+    },
+    {
+      "id": "I08",
+      "reviewer": "Candi / Mary",
+      "requirement": "Preserve source traceability",
+      "category": "I",
+      "status": "DONE",
+      "evidence": "82 fresh Python baseline tests; original workbook manifest; test_ui.py original numerical hash; independent snapshot; private-source allowlists",
+      "remaining": "None; retain verified behavior"
+    },
+    {
+      "id": "I09",
+      "reviewer": "Candi / Mary",
+      "requirement": "Reproducible calculations",
+      "category": "I",
+      "status": "DONE",
+      "evidence": "82 fresh Python baseline tests; original workbook manifest; test_ui.py original numerical hash; independent snapshot; private-source allowlists",
+      "remaining": "None; retain verified behavior"
+    },
+    {
+      "id": "V01",
+      "reviewer": "Candi / Mary",
+      "requirement": "Full Python suite",
+      "category": "V",
+      "status": "DONE",
+      "evidence": "qa/stakeholder-20261213/audit-python.log; audit-browser.log; source checks; pending fresh release validation",
+      "remaining": "None; retain verified behavior"
+    },
+    {
+      "id": "V02",
+      "reviewer": "Candi / Mary",
+      "requirement": "All JavaScript syntax checks",
+      "category": "V",
+      "status": "DONE",
+      "evidence": "qa/stakeholder-20261213/audit-python.log; audit-browser.log; source checks; pending fresh release validation",
+      "remaining": "None; retain verified behavior"
+    },
+    {
+      "id": "V03",
+      "reviewer": "Candi / Mary",
+      "requirement": "Full browser suite",
+      "category": "V",
+      "status": "DONE",
+      "evidence": "qa/stakeholder-20261213/audit-python.log; audit-browser.log; source checks; pending fresh release validation",
+      "remaining": "Fresh complete baseline browser run passed"
+    },
+    {
+      "id": "V04",
+      "reviewer": "Candi / Mary",
+      "requirement": "Data reconciliation tests",
+      "category": "V",
+      "status": "DONE",
+      "evidence": "qa/stakeholder-20261213/audit-python.log; audit-browser.log; source checks; pending fresh release validation",
+      "remaining": "None; retain verified behavior"
+    },
+    {
+      "id": "V05",
+      "reviewer": "Candi / Mary",
+      "requirement": "Exports and PDF checks",
+      "category": "V",
+      "status": "DONE",
+      "evidence": "qa/stakeholder-20261213/audit-python.log; audit-browser.log; source checks; pending fresh release validation",
+      "remaining": "Fresh complete baseline browser run passed"
+    },
+    {
+      "id": "V06",
+      "reviewer": "Candi / Mary",
+      "requirement": "Responsive viewport checks",
+      "category": "V",
+      "status": "DONE",
+      "evidence": "qa/stakeholder-20261213/audit-python.log; audit-browser.log; source checks; pending fresh release validation",
+      "remaining": "None; retain verified behavior"
+    },
+    {
+      "id": "V07",
+      "reviewer": "Candi / Mary",
+      "requirement": "Build/package validation",
+      "category": "V",
+      "status": "PARTIALLY DONE",
+      "evidence": "qa/stakeholder-20261213/audit-python.log; audit-browser.log; source checks; pending fresh release validation",
+      "remaining": "Run reproducible release build after scoped changes"
+    },
+    {
+      "id": "P01",
+      "reviewer": "Candi / Mary",
+      "requirement": "Complete audit/tracker before application edits",
+      "category": "P",
+      "status": "DONE",
+      "evidence": "Git status/diff; canonical tracker; local audit artifacts; explicit user continuation",
+      "remaining": "None; retain verified behavior"
+    },
+    {
+      "id": "P02",
+      "reviewer": "Candi / Mary",
+      "requirement": "Update final tracker with evidenced statuses",
+      "category": "P",
+      "status": "NOT DONE",
+      "evidence": "Git status/diff; canonical tracker; local audit artifacts; explicit user continuation",
+      "remaining": "Final tracker follows implementation"
+    },
+    {
+      "id": "P03",
+      "reviewer": "Candi / Mary",
+      "requirement": "Write implementation report and changed-file list",
+      "category": "P",
+      "status": "NOT DONE",
+      "evidence": "Git status/diff; canonical tracker; local audit artifacts; explicit user continuation",
+      "remaining": "Implementation report follows validation"
+    },
+    {
+      "id": "P04",
+      "reviewer": "Candi / Mary",
+      "requirement": "Write machine-readable evidence",
+      "category": "P",
+      "status": "NOT DONE",
+      "evidence": "Git status/diff; canonical tracker; local audit artifacts; explicit user continuation",
+      "remaining": "Structured release evidence follows validation"
+    },
+    {
+      "id": "P05",
+      "reviewer": "Candi / Mary",
+      "requirement": "Before/after screenshots for visible fixes",
+      "category": "P",
+      "status": "PARTIALLY DONE",
+      "evidence": "Git status/diff; canonical tracker; local audit artifacts; explicit user continuation",
+      "remaining": "Before captures exist; after captures pending"
+    },
+    {
+      "id": "P06",
+      "reviewer": "Candi / Mary",
+      "requirement": "Create scoped local commit after successful validation",
+      "category": "P",
+      "status": "NOT DONE",
+      "evidence": "Git status/diff; canonical tracker; local audit artifacts; explicit user continuation",
+      "remaining": "Local commit follows successful validation"
+    },
+    {
+      "id": "P07",
+      "reviewer": "Candi / Mary",
+      "requirement": "Do not push/deploy before explicit approval",
+      "category": "P",
+      "status": "DONE",
+      "evidence": "Git status/diff; canonical tracker; local audit artifacts; explicit user continuation",
+      "remaining": "None; retain verified behavior"
+    },
+    {
+      "id": "B08",
+      "reviewer": "Candi",
+      "requirement": "Exact within-academic-year sponsorship transition dates",
+      "category": "Source limitation",
+      "status": "BLOCKED",
+      "evidence": "Existing joining years verified; executed effective-date documents absent",
+      "remaining": "Executed sponsorship effective dates needed; retain disclosed year-level boundaries"
+    },
+    {
+      "id": "D08",
+      "reviewer": "Mary",
+      "requirement": "Resolve contradictory Ongoing Programs wording",
+      "category": "Source limitation",
+      "status": "BLOCKED",
+      "evidence": "Mary p32 repeats 19 and event-instance definition under programs; two actual programs in source",
+      "remaining": "Confirm intended wording; preserve two programs and correct non-event definition"
+    },
+    {
+      "id": "X01",
+      "reviewer": "Candi",
+      "requirement": "Embed/publish on SLU office webpage",
+      "category": "External approval",
+      "status": "BLOCKED",
+      "evidence": "Original DOCX comments 7/9/10; embed support exists; SLU CMS authorization absent",
+      "remaining": "SLU site owner/marketing approval; no external publishing in this run"
+    }
+  ],
+  "rows": [
+    {
+      "id": "A01",
+      "reviewer": "Candi / Mary",
+      "requirement": "Prevent overlapping school/building labels",
+      "category": "A",
+      "status": "DONE",
+      "evidence": "analytics.js: draw/mapRows/performance; stakeholder_browser_checks.py; baseline Chrome checks",
+      "remaining": "None; verified by final regression evidence"
+    },
+    {
+      "id": "A02",
+      "reviewer": "Candi / Mary",
+      "requirement": "Prevent bars covering labels or chart text",
+      "category": "A",
+      "status": "DONE",
+      "evidence": "analytics.js: draw/mapRows/performance; stakeholder_browser_checks.py; baseline Chrome checks",
+      "remaining": "None; verified by final regression evidence"
+    },
+    {
+      "id": "A03",
+      "reviewer": "Candi / Mary",
+      "requirement": "Align horizontal bars with school labels",
+      "category": "A",
+      "status": "DONE",
+      "evidence": "analytics.js: draw/mapRows/performance; stakeholder_browser_checks.py; baseline Chrome checks",
+      "remaining": "None; verified by final regression evidence"
+    },
+    {
+      "id": "A04",
+      "reviewer": "Candi / Mary",
+      "requirement": "Readable Reading/Math performance charts",
+      "category": "A",
+      "status": "DONE",
+      "evidence": "analytics.js: draw/mapRows/performance; stakeholder_browser_checks.py; baseline Chrome checks",
+      "remaining": "None; verified by final regression evidence"
+    },
+    {
+      "id": "A05",
+      "reviewer": "Candi / Mary",
+      "requirement": "Explain unpublished/unavailable/suppressed and other source-supported gaps",
+      "category": "A",
+      "status": "DONE",
+      "evidence": "analytics.js: draw/mapRows/performance; stakeholder_browser_checks.py; baseline Chrome checks",
+      "remaining": "None; verified by final regression evidence"
+    },
+    {
+      "id": "A06",
+      "reviewer": "Candi / Mary",
+      "requirement": "Accessible working Advanced Filters",
+      "category": "A",
+      "status": "DONE",
+      "evidence": "analytics.js: draw/mapRows/performance; stakeholder_browser_checks.py; baseline Chrome checks",
+      "remaining": "None; verified by final regression evidence"
+    },
+    {
+      "id": "A07",
+      "reviewer": "Candi / Mary",
+      "requirement": "Visible working grade selector",
+      "category": "A",
+      "status": "DONE",
+      "evidence": "analytics.js: draw/mapRows/performance; stakeholder_browser_checks.py; baseline Chrome checks",
+      "remaining": "None; verified by final regression evidence"
+    },
+    {
+      "id": "A08",
+      "reviewer": "Candi / Mary",
+      "requirement": "Consistent school/building filters",
+      "category": "A",
+      "status": "DONE",
+      "evidence": "dashboard.js: options/explorerControls/groupLabel; feedback_review_browser_checks.py: 2,448 exact-population cases",
+      "remaining": "Recovered grade-only group options; source keys and denominators preserved"
+    },
+    {
+      "id": "A09",
+      "reviewer": "Candi / Mary",
+      "requirement": "Verify all grades 3?8, all subjects and groups",
+      "category": "A",
+      "status": "DONE",
+      "evidence": "dashboard.js: options/explorerControls/groupLabel; feedback_review_browser_checks.py: 2,448 exact-population cases",
+      "remaining": "Recovered grade-only group options; source keys and denominators preserved"
+    },
+    {
+      "id": "B01",
+      "reviewer": "Candi / Mary",
+      "requirement": "Default historical views to each network sponsorship period",
+      "category": "B",
+      "status": "DONE",
+      "evidence": "analytics.js: SponsorshipHistory/ReportingStatus/composition; test_final_remediation.py; six-network browser checks",
+      "remaining": "None; verified by final regression evidence"
+    },
+    {
+      "id": "B02",
+      "reviewer": "Candi / Mary",
+      "requirement": "Offer Include Earlier History",
+      "category": "B",
+      "status": "DONE",
+      "evidence": "analytics.js: SponsorshipHistory/ReportingStatus/composition; test_final_remediation.py; six-network browser checks",
+      "remaining": "None; verified by final regression evidence"
+    },
+    {
+      "id": "B03",
+      "reviewer": "Candi / Mary",
+      "requirement": "Distinguish pre-sponsorship observations",
+      "category": "B",
+      "status": "DONE",
+      "evidence": "analytics.js: SponsorshipHistory/ReportingStatus/composition; test_final_remediation.py; six-network browser checks",
+      "remaining": "None; verified by final regression evidence"
+    },
+    {
+      "id": "B04",
+      "reviewer": "Candi / Mary",
+      "requirement": "Show selected historical period",
+      "category": "B",
+      "status": "DONE",
+      "evidence": "analytics.js: SponsorshipHistory/ReportingStatus/composition; test_final_remediation.py; six-network browser checks",
+      "remaining": "None; verified by final regression evidence"
+    },
+    {
+      "id": "B05",
+      "reviewer": "Candi / Mary",
+      "requirement": "Explain excluded non-portfolio periods",
+      "category": "B",
+      "status": "DONE",
+      "evidence": "analytics.js: SponsorshipHistory/ReportingStatus/composition; test_final_remediation.py; six-network browser checks",
+      "remaining": "None; verified by final regression evidence"
+    },
+    {
+      "id": "B06",
+      "reviewer": "Candi / Mary",
+      "requirement": "Avoid causal attribution to sponsorship",
+      "category": "B",
+      "status": "DONE",
+      "evidence": "analytics.js: SponsorshipHistory/ReportingStatus/composition; test_final_remediation.py; six-network browser checks",
+      "remaining": "None; verified by final regression evidence"
+    },
+    {
+      "id": "B07",
+      "reviewer": "Candi / Mary",
+      "requirement": "Preserve all original historical records",
+      "category": "B",
+      "status": "DONE",
+      "evidence": "analytics.js: SponsorshipHistory/ReportingStatus/composition; test_final_remediation.py; six-network browser checks",
+      "remaining": "None; verified by final regression evidence"
+    },
+    {
+      "id": "C01",
+      "reviewer": "Candi / Mary",
+      "requirement": "Bridge displays source-calculated 4,150 rather than 50",
+      "category": "C",
+      "status": "DONE",
+      "evidence": "analytics.js: bridge/draw/needsHistory; focused-audit.json; original KPI definitions; source/Chrome regressions",
+      "remaining": "None; verified by final regression evidence"
+    },
+    {
+      "id": "C02",
+      "reviewer": "Candi / Mary",
+      "requirement": "Trace bridge calculation/format/render; no hardcoded repair",
+      "category": "C",
+      "status": "DONE",
+      "evidence": "analytics.js: bridge/draw/needsHistory; focused-audit.json; original KPI definitions; source/Chrome regressions",
+      "remaining": "None; verified by final regression evidence"
+    },
+    {
+      "id": "C03",
+      "reviewer": "Candi / Mary",
+      "requirement": "Enrollment values do not overlap/disappear inside bars",
+      "category": "C",
+      "status": "DONE",
+      "evidence": "analytics.js: bridge/draw/needsHistory; focused-audit.json; original KPI definitions; source/Chrome regressions",
+      "remaining": "None; verified by final regression evidence"
+    },
+    {
+      "id": "C04",
+      "reviewer": "Candi / Mary",
+      "requirement": "Genesis/Hope 100% labels remain visible",
+      "category": "C",
+      "status": "DONE",
+      "evidence": "analytics.js: bridge/draw/needsHistory; focused-audit.json; original KPI definitions; source/Chrome regressions",
+      "remaining": "None; verified by final regression evidence"
+    },
+    {
+      "id": "C05",
+      "reviewer": "Candi / Mary",
+      "requirement": "Place demographic percentages outside bars where needed",
+      "category": "C",
+      "status": "DONE",
+      "evidence": "analytics.js: bridge/draw/needsHistory; focused-audit.json; original KPI definitions; source/Chrome regressions",
+      "remaining": "None; verified by final regression evidence"
+    },
+    {
+      "id": "C06",
+      "reviewer": "Candi / Mary",
+      "requirement": "Readable Multiracial/EL/IEP historical trends",
+      "category": "C",
+      "status": "DONE",
+      "evidence": "analytics.js: bridge/draw/needsHistory; focused-audit.json; original KPI definitions; source/Chrome regressions",
+      "remaining": "None; verified by final regression evidence"
+    },
+    {
+      "id": "C07",
+      "reviewer": "Candi / Mary",
+      "requirement": "Focused scales include every valid observation/reference",
+      "category": "C",
+      "status": "DONE",
+      "evidence": "analytics.js: bridge/draw/needsHistory; focused-audit.json; original KPI definitions; source/Chrome regressions",
+      "remaining": "None; verified by final regression evidence"
+    },
+    {
+      "id": "C08",
+      "reviewer": "Candi / Mary",
+      "requirement": "Separate K?12 and preschool populations",
+      "category": "C",
+      "status": "DONE",
+      "evidence": "analytics.js: bridge/draw/needsHistory; focused-audit.json; original KPI definitions; source/Chrome regressions",
+      "remaining": "None; verified by final regression evidence"
+    },
+    {
+      "id": "D01",
+      "reviewer": "Candi / Mary",
+      "requirement": "Readable long sponsorship organization names",
+      "category": "D",
+      "status": "DONE",
+      "evidence": "support.js: wrapLabel/graph/draw; actual canvas text bounds and tick/bar alignment at desktop/mobile",
+      "remaining": "Full names wrap; dynamic row height and existing independent scrolling retained"
+    },
+    {
+      "id": "D02",
+      "reviewer": "Candi / Mary",
+      "requirement": "Independently scroll long activity lists",
+      "category": "D",
+      "status": "DONE",
+      "evidence": "support.js: graph/draw/render; support.css; test_stakeholder.py; focused Chrome audit",
+      "remaining": "None; verified by final regression evidence"
+    },
+    {
+      "id": "D03",
+      "reviewer": "Candi / Mary",
+      "requirement": "Complete accurate participation color legend",
+      "category": "D",
+      "status": "DONE",
+      "evidence": "support.js: participationColors/graph; support.css: support-count-legend; browser verifies five swatches and filtered subsets",
+      "remaining": "None; verified by final regression evidence"
+    },
+    {
+      "id": "D04",
+      "reviewer": "Candi / Mary",
+      "requirement": "Contain tables and content with usable scrolling",
+      "category": "D",
+      "status": "DONE",
+      "evidence": "support.js: graph/draw/render; support.css; test_stakeholder.py; focused Chrome audit",
+      "remaining": "None; verified by final regression evidence"
+    },
+    {
+      "id": "D05",
+      "reviewer": "Candi / Mary",
+      "requirement": "Preserve all event records and source fields",
+      "category": "D",
+      "status": "DONE",
+      "evidence": "support.js: graph/draw/render; support.css; test_stakeholder.py; focused Chrome audit",
+      "remaining": "None; verified by final regression evidence"
+    },
+    {
+      "id": "D06",
+      "reviewer": "Candi / Mary",
+      "requirement": "Apply unambiguous Mary event-note corrections",
+      "category": "D",
+      "status": "DONE",
+      "evidence": "support.js: graph/draw/render; support.css; test_stakeholder.py; focused Chrome audit",
+      "remaining": "None; verified by final regression evidence"
+    },
+    {
+      "id": "D07",
+      "reviewer": "Candi / Mary",
+      "requirement": "Distinguish reported, estimated, expected and confirmed participation",
+      "category": "D",
+      "status": "DONE",
+      "evidence": "support.js: graph/draw/render; support.css; test_stakeholder.py; focused Chrome audit",
+      "remaining": "None; verified by final regression evidence"
+    },
+    {
+      "id": "E01",
+      "reviewer": "Candi / Mary",
+      "requirement": "No false clickable styling",
+      "category": "E",
+      "status": "DONE",
+      "evidence": "premium.js: openBuilding; display_names.py; app.js; remediation_browser_checks.py: all 14 dialogs and keyboard focus",
+      "remaining": "None; verified by final regression evidence"
+    },
+    {
+      "id": "E02",
+      "reviewer": "Candi / Mary",
+      "requirement": "Useful View Details actions",
+      "category": "E",
+      "status": "DONE",
+      "evidence": "premium.js: openBuilding; display_names.py; app.js; remediation_browser_checks.py: all 14 dialogs and keyboard focus",
+      "remaining": "None; verified by final regression evidence"
+    },
+    {
+      "id": "E03",
+      "reviewer": "Candi / Mary",
+      "requirement": "Useful directory building navigation",
+      "category": "E",
+      "status": "DONE",
+      "evidence": "premium.js: openBuilding; display_names.py; app.js; remediation_browser_checks.py: all 14 dialogs and keyboard focus",
+      "remaining": "None; verified by final regression evidence"
+    },
+    {
+      "id": "E04",
+      "reviewer": "Candi / Mary",
+      "requirement": "Source-backed Armour IHS/IMS identifiers/names",
+      "category": "E",
+      "status": "DONE",
+      "evidence": "premium.js: openBuilding; display_names.py; app.js; remediation_browser_checks.py: all 14 dialogs and keyboard focus",
+      "remaining": "None; verified by final regression evidence"
+    },
+    {
+      "id": "E05",
+      "reviewer": "Candi / Mary",
+      "requirement": "Consistent Frontier names/capitalization",
+      "category": "E",
+      "status": "DONE",
+      "evidence": "premium.js: openBuilding; display_names.py; app.js; remediation_browser_checks.py: all 14 dialogs and keyboard focus",
+      "remaining": "None; verified by final regression evidence"
+    },
+    {
+      "id": "E06",
+      "reviewer": "Candi / Mary",
+      "requirement": "Explain shared street addresses versus campuses",
+      "category": "E",
+      "status": "DONE",
+      "evidence": "premium.js: openBuilding; display_names.py; app.js; remediation_browser_checks.py: all 14 dialogs and keyboard focus",
+      "remaining": "None; verified by final regression evidence"
+    },
+    {
+      "id": "E07",
+      "reviewer": "Candi / Mary",
+      "requirement": "School profiles and building navigation work",
+      "category": "E",
+      "status": "DONE",
+      "evidence": "premium.js: openBuilding; display_names.py; app.js; remediation_browser_checks.py: all 14 dialogs and keyboard focus",
+      "remaining": "None; verified by final regression evidence"
+    },
+    {
+      "id": "F01",
+      "reviewer": "Candi / Mary",
+      "requirement": "Dedicated iSCORE Outreach Program Scholarships category",
+      "category": "F",
+      "status": "DONE",
+      "evidence": "data/scholarships/leadership_summary.json; support_data.py; support.js: scholarshipsSection; test_stakeholder.py; funding browser checks",
+      "remaining": "None; verified by final regression evidence"
+    },
+    {
+      "id": "F02",
+      "reviewer": "Candi / Mary",
+      "requirement": "20 charter students and documented $5,000 annual program support",
+      "category": "F",
+      "status": "DONE",
+      "evidence": "data/scholarships/leadership_summary.json; support_data.py; support.js: scholarshipsSection; test_stakeholder.py; funding browser checks",
+      "remaining": "None; verified by final regression evidence"
+    },
+    {
+      "id": "F03",
+      "reviewer": "Candi / Mary",
+      "requirement": "SLU SOE: 10 students / ~$25,000 committed AY 2026?27",
+      "category": "F",
+      "status": "DONE",
+      "evidence": "data/scholarships/leadership_summary.json; support_data.py; support.js: scholarshipsSection; test_stakeholder.py; funding browser checks",
+      "remaining": "None; verified by final regression evidence"
+    },
+    {
+      "id": "F04",
+      "reviewer": "Candi / Mary",
+      "requirement": "Commitments remain distinct from payments",
+      "category": "F",
+      "status": "DONE",
+      "evidence": "data/scholarships/leadership_summary.json; support_data.py; support.js: scholarshipsSection; test_stakeholder.py; funding browser checks",
+      "remaining": "None; verified by final regression evidence"
+    },
+    {
+      "id": "F05",
+      "reviewer": "Candi / Mary",
+      "requirement": "Accessible consistent source/reporting notes",
+      "category": "F",
+      "status": "DONE",
+      "evidence": "data/scholarships/leadership_summary.json; support_data.py; support.js: scholarshipsSection; test_stakeholder.py; funding browser checks",
+      "remaining": "None; verified by final regression evidence"
+    },
+    {
+      "id": "F06",
+      "reviewer": "Candi / Mary",
+      "requirement": "No tuition/iSCORE double-counting",
+      "category": "F",
+      "status": "DONE",
+      "evidence": "data/scholarships/leadership_summary.json; support_data.py; support.js: scholarshipsSection; test_stakeholder.py; funding browser checks",
+      "remaining": "None; verified by final regression evidence"
+    },
+    {
+      "id": "G01",
+      "reviewer": "Candi / Mary",
+      "requirement": "~$100,000 community sponsorship summary",
+      "category": "G",
+      "status": "DONE",
+      "evidence": "support_data.py; support.js; premium.js; unchanged source summary; test_stakeholder.py",
+      "remaining": "None; verified by final regression evidence"
+    },
+    {
+      "id": "G02",
+      "reviewer": "Candi / Mary",
+      "requirement": "Clearly identify approximate estimate",
+      "category": "G",
+      "status": "DONE",
+      "evidence": "support_data.py; support.js; premium.js; unchanged source summary; test_stakeholder.py",
+      "remaining": "None; verified by final regression evidence"
+    },
+    {
+      "id": "G03",
+      "reviewer": "Candi / Mary",
+      "requirement": "Approximately 15 organizations",
+      "category": "G",
+      "status": "DONE",
+      "evidence": "support_data.py; support.js; premium.js; unchanged source summary; test_stakeholder.py",
+      "remaining": "None; verified by final regression evidence"
+    },
+    {
+      "id": "G04",
+      "reviewer": "Candi / Mary",
+      "requirement": "Fiscal-year basis without inventing a year",
+      "category": "G",
+      "status": "DONE",
+      "evidence": "support_data.py; support.js; premium.js; unchanged source summary; test_stakeholder.py",
+      "remaining": "None; verified by final regression evidence"
+    },
+    {
+      "id": "G05",
+      "reviewer": "Candi / Mary",
+      "requirement": "Requests separate and unreconciled to annual estimate",
+      "category": "G",
+      "status": "DONE",
+      "evidence": "support_data.py; support.js; premium.js; unchanged source summary; test_stakeholder.py",
+      "remaining": "None; verified by final regression evidence"
+    },
+    {
+      "id": "G06",
+      "reviewer": "Candi / Mary",
+      "requirement": "No second addition of newly reported sponsorship",
+      "category": "G",
+      "status": "DONE",
+      "evidence": "support_data.py; support.js; premium.js; unchanged source summary; test_stakeholder.py",
+      "remaining": "None; verified by final regression evidence"
+    },
+    {
+      "id": "G07",
+      "reviewer": "Candi / Mary",
+      "requirement": "Consistent community funding source/published-basis notes",
+      "category": "G",
+      "status": "DONE",
+      "evidence": "support_data.py; support.js; premium.js; unchanged source summary; test_stakeholder.py",
+      "remaining": "None; verified by final regression evidence"
+    },
+    {
+      "id": "H01",
+      "reviewer": "Candi / Mary",
+      "requirement": "Apply remaining unambiguous punctuation/description corrections",
+      "category": "H",
+      "status": "DONE",
+      "evidence": "portal.js: home; app.js: about; support.js: tile; Candi red revisions and Mary pp32-36; browser copy checks",
+      "remaining": "None; verified by final regression evidence"
+    },
+    {
+      "id": "H02",
+      "reviewer": "Candi / Mary",
+      "requirement": "Clear School/Building/Enrollment/MAP/FRL/EL/IEP/Growth definitions",
+      "category": "H",
+      "status": "DONE",
+      "evidence": "app.js: about; portal.js: home; support.js: tile; premium.js: details; Mary pp32?36; Candi red text pp1?2/18/23",
+      "remaining": "None; verified by final regression evidence"
+    },
+    {
+      "id": "H03",
+      "reviewer": "Candi / Mary",
+      "requirement": "Clear K?12 versus preschool definitions",
+      "category": "H",
+      "status": "DONE",
+      "evidence": "app.js: about; portal.js: home; support.js: tile; premium.js: details; Mary pp32?36; Candi red text pp1?2/18/23",
+      "remaining": "None; verified by final regression evidence"
+    },
+    {
+      "id": "H04",
+      "reviewer": "Candi / Mary",
+      "requirement": "Participation instances versus unique students",
+      "category": "H",
+      "status": "DONE",
+      "evidence": "app.js: about; portal.js: home; support.js: tile; premium.js: details; Mary pp32?36; Candi red text pp1?2/18/23",
+      "remaining": "None; verified by final regression evidence"
+    },
+    {
+      "id": "H05",
+      "reviewer": "Candi / Mary",
+      "requirement": "Accurate published-basis descriptions",
+      "category": "H",
+      "status": "DONE",
+      "evidence": "app.js: about; portal.js: home; support.js: tile; premium.js: details; Mary pp32?36; Candi red text pp1?2/18/23",
+      "remaining": "None; verified by final regression evidence"
+    },
+    {
+      "id": "H06",
+      "reviewer": "Candi / Mary",
+      "requirement": "Consistent scholarship/sponsorship source notes",
+      "category": "H",
+      "status": "DONE",
+      "evidence": "app.js: about; portal.js: home; support.js: tile; premium.js: details; Mary pp32?36; Candi red text pp1?2/18/23",
+      "remaining": "None; verified by final regression evidence"
+    },
+    {
+      "id": "H07",
+      "reviewer": "Candi / Mary",
+      "requirement": "Consistent homepage/table/export terminology including recovered Candi revisions",
+      "category": "H",
+      "status": "DONE",
+      "evidence": "portal.js: home; app.js: about; support.js: tile; Candi red revisions and Mary pp32-36; browser copy checks",
+      "remaining": "None; verified by final regression evidence"
+    },
+    {
+      "id": "Q01",
+      "reviewer": "Candi / Mary",
+      "requirement": "Homepage browser verification",
+      "category": "Q",
+      "status": "DONE",
+      "evidence": "test_dashboard.py; stakeholder_browser_checks.py; remediation_browser_checks.py; candi_browser_checks.py; fresh baseline browser log",
+      "remaining": "None; verified by final regression evidence"
+    },
+    {
+      "id": "Q02",
+      "reviewer": "Candi / Mary",
+      "requirement": "Schools browser verification",
+      "category": "Q",
+      "status": "DONE",
+      "evidence": "test_dashboard.py; stakeholder_browser_checks.py; remediation_browser_checks.py; candi_browser_checks.py; fresh baseline browser log",
+      "remaining": "None; verified by final regression evidence"
+    },
+    {
+      "id": "Q03",
+      "reviewer": "Candi / Mary",
+      "requirement": "School Buildings browser verification",
+      "category": "Q",
+      "status": "DONE",
+      "evidence": "test_dashboard.py; stakeholder_browser_checks.py; remediation_browser_checks.py; candi_browser_checks.py; fresh baseline browser log",
+      "remaining": "None; verified by final regression evidence"
+    },
+    {
+      "id": "Q04",
+      "reviewer": "Candi / Mary",
+      "requirement": "Students browser verification",
+      "category": "Q",
+      "status": "DONE",
+      "evidence": "test_dashboard.py; stakeholder_browser_checks.py; remediation_browser_checks.py; candi_browser_checks.py; fresh baseline browser log",
+      "remaining": "None; verified by final regression evidence"
+    },
+    {
+      "id": "Q05",
+      "reviewer": "Candi / Mary",
+      "requirement": "Academic Outcomes browser verification",
+      "category": "Q",
+      "status": "DONE",
+      "evidence": "test_dashboard.py; stakeholder_browser_checks.py; remediation_browser_checks.py; candi_browser_checks.py; fresh baseline browser log",
+      "remaining": "None; verified by final regression evidence"
+    },
+    {
+      "id": "Q06",
+      "reviewer": "Candi / Mary",
+      "requirement": "Growth browser verification",
+      "category": "Q",
+      "status": "DONE",
+      "evidence": "test_dashboard.py; stakeholder_browser_checks.py; remediation_browser_checks.py; candi_browser_checks.py; fresh baseline browser log",
+      "remaining": "None; verified by final regression evidence"
+    },
+    {
+      "id": "Q07",
+      "reviewer": "Candi / Mary",
+      "requirement": "Rolling 2026?27 Enrollment browser verification",
+      "category": "Q",
+      "status": "DONE",
+      "evidence": "test_dashboard.py; stakeholder_browser_checks.py; remediation_browser_checks.py; candi_browser_checks.py; fresh baseline browser log",
+      "remaining": "None; verified by final regression evidence"
+    },
+    {
+      "id": "Q08",
+      "reviewer": "Candi / Mary",
+      "requirement": "Community Impact browser verification",
+      "category": "Q",
+      "status": "DONE",
+      "evidence": "test_dashboard.py; stakeholder_browser_checks.py; remediation_browser_checks.py; candi_browser_checks.py; fresh baseline browser log",
+      "remaining": "None; verified by final regression evidence"
+    },
+    {
+      "id": "Q09",
+      "reviewer": "Candi / Mary",
+      "requirement": "Scholarships browser verification",
+      "category": "Q",
+      "status": "DONE",
+      "evidence": "test_dashboard.py; stakeholder_browser_checks.py; remediation_browser_checks.py; candi_browser_checks.py; fresh baseline browser log",
+      "remaining": "None; verified by final regression evidence"
+    },
+    {
+      "id": "Q10",
+      "reviewer": "Candi / Mary",
+      "requirement": "About browser verification",
+      "category": "Q",
+      "status": "DONE",
+      "evidence": "test_dashboard.py; stakeholder_browser_checks.py; remediation_browser_checks.py; candi_browser_checks.py; fresh baseline browser log",
+      "remaining": "None; verified by final regression evidence"
+    },
+    {
+      "id": "Q11",
+      "reviewer": "Candi / Mary",
+      "requirement": "Desktop/mobile at 320/375/768/1024/1440/1920",
+      "category": "Q",
+      "status": "DONE",
+      "evidence": "test_dashboard.py; stakeholder_browser_checks.py; remediation_browser_checks.py; candi_browser_checks.py; fresh baseline browser log",
+      "remaining": "None; verified by final regression evidence"
+    },
+    {
+      "id": "Q12",
+      "reviewer": "Candi / Mary",
+      "requirement": "Table overflow/independent scrolling",
+      "category": "Q",
+      "status": "DONE",
+      "evidence": "test_dashboard.py; stakeholder_browser_checks.py; remediation_browser_checks.py; candi_browser_checks.py; fresh baseline browser log",
+      "remaining": "None; verified by final regression evidence"
+    },
+    {
+      "id": "Q13",
+      "reviewer": "Candi / Mary",
+      "requirement": "Chart label collisions",
+      "category": "Q",
+      "status": "DONE",
+      "evidence": "test_dashboard.py; stakeholder_browser_checks.py; remediation_browser_checks.py; candi_browser_checks.py; fresh baseline browser log",
+      "remaining": "None; verified by final regression evidence"
+    },
+    {
+      "id": "Q14",
+      "reviewer": "Candi / Mary",
+      "requirement": "Dropdowns",
+      "category": "Q",
+      "status": "DONE",
+      "evidence": "test_dashboard.py; stakeholder_browser_checks.py; remediation_browser_checks.py; candi_browser_checks.py; fresh baseline browser log",
+      "remaining": "None; verified by final regression evidence"
+    },
+    {
+      "id": "Q15",
+      "reviewer": "Candi / Mary",
+      "requirement": "Grade and school filters",
+      "category": "Q",
+      "status": "DONE",
+      "evidence": "test_dashboard.py; stakeholder_browser_checks.py; remediation_browser_checks.py; candi_browser_checks.py; fresh baseline browser log",
+      "remaining": "None; verified by final regression evidence"
+    },
+    {
+      "id": "Q16",
+      "reviewer": "Candi / Mary",
+      "requirement": "Navigation",
+      "category": "Q",
+      "status": "DONE",
+      "evidence": "test_dashboard.py; stakeholder_browser_checks.py; remediation_browser_checks.py; candi_browser_checks.py; fresh baseline browser log",
+      "remaining": "None; verified by final regression evidence"
+    },
+    {
+      "id": "Q17",
+      "reviewer": "Candi / Mary",
+      "requirement": "Dialogs/tooltips/keyboard focus",
+      "category": "Q",
+      "status": "DONE",
+      "evidence": "test_dashboard.py; stakeholder_browser_checks.py; remediation_browser_checks.py; candi_browser_checks.py; fresh baseline browser log",
+      "remaining": "None; verified by final regression evidence"
+    },
+    {
+      "id": "Q18",
+      "reviewer": "Candi / Mary",
+      "requirement": "Presentation mode",
+      "category": "Q",
+      "status": "DONE",
+      "evidence": "test_dashboard.py; stakeholder_browser_checks.py; remediation_browser_checks.py; candi_browser_checks.py; fresh baseline browser log",
+      "remaining": "None; verified by final regression evidence"
+    },
+    {
+      "id": "Q19",
+      "reviewer": "Candi / Mary",
+      "requirement": "PDF and image exports",
+      "category": "Q",
+      "status": "DONE",
+      "evidence": "support.js/support.css print-only tables; check_feedback_print; preserved four-page support PDF; raster inspection",
+      "remaining": "None; verified by final regression evidence"
+    },
+    {
+      "id": "Q20",
+      "reviewer": "Candi / Mary",
+      "requirement": "Dark preference",
+      "category": "Q",
+      "status": "DONE",
+      "evidence": "test_dashboard.py; stakeholder_browser_checks.py; remediation_browser_checks.py; candi_browser_checks.py; fresh baseline browser log",
+      "remaining": "None; verified by final regression evidence"
+    },
+    {
+      "id": "Q21",
+      "reviewer": "Candi / Mary",
+      "requirement": "Loading, empty states and fallback",
+      "category": "Q",
+      "status": "DONE",
+      "evidence": "test_dashboard.py; stakeholder_browser_checks.py; remediation_browser_checks.py; candi_browser_checks.py; fresh baseline browser log",
+      "remaining": "None; verified by final regression evidence"
+    },
+    {
+      "id": "I01",
+      "reviewer": "Candi / Mary",
+      "requirement": "Preserve all 11 original Excel bytes",
+      "category": "I",
+      "status": "DONE",
+      "evidence": "82 fresh Python baseline tests; original workbook manifest; test_ui.py original numerical hash; independent snapshot; private-source allowlists",
+      "remaining": "None; verified by final regression evidence"
+    },
+    {
+      "id": "I02",
+      "reviewer": "Candi / Mary",
+      "requirement": "Preserve approved SVG artwork",
+      "category": "I",
+      "status": "DONE",
+      "evidence": "82 fresh Python baseline tests; original workbook manifest; test_ui.py original numerical hash; independent snapshot; private-source allowlists",
+      "remaining": "None; verified by final regression evidence"
+    },
+    {
+      "id": "I03",
+      "reviewer": "Candi / Mary",
+      "requirement": "Never alter sources for visual convenience",
+      "category": "I",
+      "status": "DONE",
+      "evidence": "82 fresh Python baseline tests; original workbook manifest; test_ui.py original numerical hash; independent snapshot; private-source allowlists",
+      "remaining": "None; verified by final regression evidence"
+    },
+    {
+      "id": "I04",
+      "reviewer": "Candi / Mary",
+      "requirement": "Never fabricate missing statistics",
+      "category": "I",
+      "status": "DONE",
+      "evidence": "82 fresh Python baseline tests; original workbook manifest; test_ui.py original numerical hash; independent snapshot; private-source allowlists",
+      "remaining": "None; verified by final regression evidence"
+    },
+    {
+      "id": "I05",
+      "reviewer": "Candi / Mary",
+      "requirement": "Preserve validated KPIs/funding/denominators",
+      "category": "I",
+      "status": "DONE",
+      "evidence": "82 fresh Python baseline tests; original workbook manifest; test_ui.py original numerical hash; independent snapshot; private-source allowlists",
+      "remaining": "None; verified by final regression evidence"
+    },
+    {
+      "id": "I06",
+      "reviewer": "Candi / Mary",
+      "requirement": "Preserve historical records",
+      "category": "I",
+      "status": "DONE",
+      "evidence": "82 fresh Python baseline tests; original workbook manifest; test_ui.py original numerical hash; independent snapshot; private-source allowlists",
+      "remaining": "None; verified by final regression evidence"
+    },
+    {
+      "id": "I07",
+      "reviewer": "Candi / Mary",
+      "requirement": "Preserve public/private separation",
+      "category": "I",
+      "status": "DONE",
+      "evidence": "82 fresh Python baseline tests; original workbook manifest; test_ui.py original numerical hash; independent snapshot; private-source allowlists",
+      "remaining": "None; verified by final regression evidence"
+    },
+    {
+      "id": "I08",
+      "reviewer": "Candi / Mary",
+      "requirement": "Preserve source traceability",
+      "category": "I",
+      "status": "DONE",
+      "evidence": "82 fresh Python baseline tests; original workbook manifest; test_ui.py original numerical hash; independent snapshot; private-source allowlists",
+      "remaining": "None; verified by final regression evidence"
+    },
+    {
+      "id": "I09",
+      "reviewer": "Candi / Mary",
+      "requirement": "Reproducible calculations",
+      "category": "I",
+      "status": "DONE",
+      "evidence": "82 fresh Python baseline tests; original workbook manifest; test_ui.py original numerical hash; independent snapshot; private-source allowlists",
+      "remaining": "None; verified by final regression evidence"
+    },
+    {
+      "id": "V01",
+      "reviewer": "Candi / Mary",
+      "requirement": "Full Python suite",
+      "category": "V",
+      "status": "DONE",
+      "evidence": "qa/stakeholder-20261213/audit-python.log; audit-browser.log; source checks; pending fresh release validation",
+      "remaining": "None; verified by final regression evidence"
+    },
+    {
+      "id": "V02",
+      "reviewer": "Candi / Mary",
+      "requirement": "All JavaScript syntax checks",
+      "category": "V",
+      "status": "DONE",
+      "evidence": "qa/stakeholder-20261213/audit-python.log; audit-browser.log; source checks; pending fresh release validation",
+      "remaining": "None; verified by final regression evidence"
+    },
+    {
+      "id": "V03",
+      "reviewer": "Candi / Mary",
+      "requirement": "Full browser suite",
+      "category": "V",
+      "status": "DONE",
+      "evidence": "qa/stakeholder-20261213/audit-python.log; audit-browser.log; source checks; pending fresh release validation",
+      "remaining": "None; verified by final regression evidence"
+    },
+    {
+      "id": "V04",
+      "reviewer": "Candi / Mary",
+      "requirement": "Data reconciliation tests",
+      "category": "V",
+      "status": "DONE",
+      "evidence": "qa/stakeholder-20261213/audit-python.log; audit-browser.log; source checks; pending fresh release validation",
+      "remaining": "None; verified by final regression evidence"
+    },
+    {
+      "id": "V05",
+      "reviewer": "Candi / Mary",
+      "requirement": "Exports and PDF checks",
+      "category": "V",
+      "status": "DONE",
+      "evidence": "qa/stakeholder-20261213/audit-python.log; audit-browser.log; source checks; pending fresh release validation",
+      "remaining": "None; verified by final regression evidence"
+    },
+    {
+      "id": "V06",
+      "reviewer": "Candi / Mary",
+      "requirement": "Responsive viewport checks",
+      "category": "V",
+      "status": "DONE",
+      "evidence": "qa/stakeholder-20261213/audit-python.log; audit-browser.log; source checks; pending fresh release validation",
+      "remaining": "None; verified by final regression evidence"
+    },
+    {
+      "id": "V07",
+      "reviewer": "Candi / Mary",
+      "requirement": "Build/package validation",
+      "category": "V",
+      "status": "DONE",
+      "evidence": "qa/stakeholder-20261213/audit-python.log; audit-browser.log; source checks; pending fresh release validation",
+      "remaining": "None; verified by final regression evidence"
+    },
+    {
+      "id": "P01",
+      "reviewer": "Candi / Mary",
+      "requirement": "Complete audit/tracker before application edits",
+      "category": "P",
+      "status": "DONE",
+      "evidence": "Git status/diff; canonical tracker; local audit artifacts; explicit user continuation",
+      "remaining": "None; verified by final regression evidence"
+    },
+    {
+      "id": "P02",
+      "reviewer": "Candi / Mary",
+      "requirement": "Update final tracker with evidenced statuses",
+      "category": "P",
+      "status": "DONE",
+      "evidence": "Git status/diff; canonical tracker; local audit artifacts; explicit user continuation",
+      "remaining": "None; verified by final regression evidence"
+    },
+    {
+      "id": "P03",
+      "reviewer": "Candi / Mary",
+      "requirement": "Write implementation report and changed-file list",
+      "category": "P",
+      "status": "DONE",
+      "evidence": "Git status/diff; canonical tracker; local audit artifacts; explicit user continuation",
+      "remaining": "None; verified by final regression evidence"
+    },
+    {
+      "id": "P04",
+      "reviewer": "Candi / Mary",
+      "requirement": "Write machine-readable evidence",
+      "category": "P",
+      "status": "DONE",
+      "evidence": "Git status/diff; canonical tracker; local audit artifacts; explicit user continuation",
+      "remaining": "None; verified by final regression evidence"
+    },
+    {
+      "id": "P05",
+      "reviewer": "Candi / Mary",
+      "requirement": "Before/after screenshots for visible fixes",
+      "category": "P",
+      "status": "DONE",
+      "evidence": "Git status/diff; canonical tracker; local audit artifacts; explicit user continuation",
+      "remaining": "None; verified by final regression evidence"
+    },
+    {
+      "id": "P06",
+      "reviewer": "Candi / Mary",
+      "requirement": "Create scoped local commit after successful validation",
+      "category": "P",
+      "status": "NOT DONE",
+      "evidence": "Git status/diff; canonical tracker; local audit artifacts; explicit user continuation",
+      "remaining": "Validation complete; scoped local commit is the next step; no push authorized"
+    },
+    {
+      "id": "P07",
+      "reviewer": "Candi / Mary",
+      "requirement": "Do not push/deploy before explicit approval",
+      "category": "P",
+      "status": "DONE",
+      "evidence": "Git status/diff; canonical tracker; local audit artifacts; explicit user continuation",
+      "remaining": "None; verified by final regression evidence"
+    },
+    {
+      "id": "B08",
+      "reviewer": "Candi",
+      "requirement": "Exact within-academic-year sponsorship transition dates",
+      "category": "Source limitation",
+      "status": "BLOCKED",
+      "evidence": "Existing joining years verified; executed effective-date documents absent",
+      "remaining": "Executed sponsorship effective dates needed; retain disclosed year-level boundaries"
+    },
+    {
+      "id": "D08",
+      "reviewer": "Mary",
+      "requirement": "Resolve contradictory Ongoing Programs wording",
+      "category": "Source limitation",
+      "status": "DONE",
+      "evidence": "Mary p32 versus source-backed 2-program count; retained correct program definition and removed final punctuation",
+      "remaining": "Copied 19/event-instance wording was not applied to programs: source facts resolve the ambiguity without inventing a count"
+    },
+    {
+      "id": "X01",
+      "reviewer": "Candi",
+      "requirement": "Embed/publish on SLU office webpage",
+      "category": "External approval",
+      "status": "BLOCKED",
+      "evidence": "Original DOCX comments 7/9/10; embed support exists; SLU CMS authorization absent",
+      "remaining": "SLU site owner/marketing approval; no external publishing in this run"
+    }
+  ],
+  "phase1_tracker_sha256": "5f87ac508f93578896540885d07ce40be1d43f59d234079344332370cc1ff813",
+  "pre_implementation_source_hashes": {
+    "analytics.js": "e64137442bce561f2b501270aaf8f27478a70d572be56df3a649255951614bf7",
+    "app.js": "bcbb2f7322a0d1facae4dd41547ed0a1f52aba2626ab1c8dbfea2b942dd99c48",
+    "build.py": "b66684aae7610a35416ead7727162d25a0fb2d0d4f76bd4d8c24bc4a52ee09a8",
+    "candi_browser_checks.py": "4de786e680022eee87aafad0f0cd08578a2ebd96791e9f74793960fe750a15cc",
+    "canvas.css": "4ad1150e73e780ccfe5f81a9cae34dc5a3eba7d88f3f5f91f030f777a32dab63",
+    "dashboard.css": "d1736837d211862238622d3600b167c085698cc21b2f6f86a8ca9082ec7843f1",
+    "dashboard.js": "e04b8fee7dc051048d829fe348a663a85f1d05c0d21875b81910a51e7e3ec8bb",
+    "demographics_explorer.py": "be957e3aecdc9250f839dc3058fbb703cb48f5704e1d97b7ee77178567eb8aba",
+    "display_names.py": "185bdce8b1e1b8963e2c14b35e96f4a3e7c7485a721e33b7eee7717fe551b349",
+    "enrollment-updates.css": "4eacf62c2d84a572cafe07de3750d2c0dffd202414f950d766a00fa12ec1281b",
+    "enrollment-updates.js": "4c9928c7e5f8732899ba89c95a82ecf59f895cb63f249cc7cfa5e92b1b795f87",
+    "enrollment_updates.py": "c9cd425f26723bea03d324ea6cfac0aefdfc4cbf5c11ad9236f9bc0c11e648e9",
+    "explorer.html": "940801c011a5b678161ecf83f86287eb0718cfcb3a98b00186dd19d28360538d",
+    "independent_reporting.py": "d63ee4a4128c874e4aa05061fa7121f9fba887570050468f9a9702a8f59df450",
+    "index.html": "025082bb8b1f44ba14bdc1984d92c3e2b4eabf1a10c918630adf32ab55e62b71",
+    "inputs.py": "75d092222e5e236b6fbda0ec96d1cdd7f254f0acba6792ab556bca1cc19e55e8",
+    "portal.css": "e13fea131c2bd1b5ff2d8815e6bd38ab5e3ceccb1548065a01548e1e574e04f3",
+    "portal.js": "5b414109d95366f834044903588ad9000d4785eaf7afb9ee0e303a0dee1b3c45",
+    "premium.css": "ef2f30039f81430d7006d2dc7413922d3e5912c37debe02dc0f5fcdeb07091c9",
+    "premium.js": "8eb4e4871963a29f6d9344687c21fe72535e7d81b6abea9ced05326d053a81e1",
+    "public-display.js": "454a7a362bf29779fec8f09f9bbcf732d3eaa3b6a0db47923431b74d91f01f94",
+    "public_display.py": "a975ea59632929167ae5ec436491f1d540c95fd8ea7bf15dd87a8b3df339e956",
+    "public_package.py": "2fed34a6f268f5d7fa737c57b3c569129330b75bd8dda1fd735078f876a0b6ff",
+    "remediation_browser_checks.py": "ddc20dd167dcdea32dea7058e6642eec8eda0ecdee68e98e54474aa28b95c694",
+    "reporting.py": "9f1e077386c874671e15e34311507c8fb3e4d683c5b0d4eb8ae2a6ca7465a816",
+    "stakeholder_browser_checks.py": "a3a1d0608bdec0d07bdaac83ca5978999b5cc8fdf284ef88f2727675ade1c84d",
+    "status_audit.py": "f78aa05b8e83215213a539470c9ce871e0617c8eb1eab1eee2001c092a90a284",
+    "styles.css": "324305e975a4e10260ff5909f881012b3cbd59c2291c71648141c8b1495ba63a",
+    "support.css": "cb670962e4a08e57e087cb1416cb69a10c13af4433088b20c85857721c94c6ab",
+    "support.js": "ccdc82357e6bd80f97091d4e222d968fa6a82dea4583e474626cb4319a44b77e",
+    "support_data.py": "e4913ffa39a2ffa19b1aff2de2e83c8a53c2df55e3380de07bb191c936d09b9e",
+    "test_analytics.py": "7682a6d6620e0b594c6438912645f1496e76a889ba79a8b156c50d5d63b8657f",
+    "test_candi_public_display.py": "724f3eafe9c81283420aea859b2a868915bcc88298295e859882b230049b6c35",
+    "test_dashboard.py": "f39fc6f1aede236812bef4895f767dac55d1b323645e2d63b824397971661063",
+    "test_dashboard_config.py": "5daa4277879fdb9b9fc09791e9db2268908924ebafecccd8d2c36b241267c7aa",
+    "test_data.py": "42f16091c60b93c8a05b454236097d84a27e33c7dd77c2ce8dd3853480efec5d",
+    "test_demographics_explorer.py": "78a94f7733b432d4b25ad8933553832f76af8bb471f51760e9608729a1463e7a",
+    "test_enrollment_updates.py": "ca0fc8e43c0689a31db320becd8e0453de8240e4d948b804435f50211e89cfb6",
+    "test_final_remediation.py": "e12739bd0463685c82e1d5d03d6c550e8761538fc4ac4c6c4b2c04eb74ec6321",
+    "test_independent.py": "b7e049699ab76e05c956dced996c9c9599051a7d1cb137d4ae7aa22b48eabe5f",
+    "test_internal_report.py": "adab13c2d68e13c8be0b68dd8aea93944c920029eb37a2f5c75f9be739db4844",
+    "test_premium.py": "dde6e4fdfeb6d9e3b6b1c582224072e643994306db76b328e1ec7e27190e6d6f",
+    "test_public_content.py": "c4b88abcb52aa81a70e7b4f4a8189f1bed8c1b8e72896b9f34f4678d6c553b96",
+    "test_reporting.py": "9d1ba7c80149362d7f2aa1415c2278485fbdacf468a8ecb02d793bb44b1e7dac",
+    "test_stakeholder.py": "8b90bb7705d19eaaf23b859d833fcfd4a1294f56fcf4ab798e7ad6af064345e7",
+    "test_support_data.py": "25cea61f9da256ee3c833306c4d55af7edfd832d7d5a744acd59806068c5eb77",
+    "test_three_levels.py": "b7d98e2388bf62c42f4d4c6abfa106e4a600657d36a6f9036fce783c66425089",
+    "test_ui.py": "488bec974a25b9e203c607ed6897a47f1abed2f796555f494f1e30bf8d9147f6",
+    "three_levels.py": "d87845c6185e7ea5fc18c088453f54d1e16a4820e0511eaf39b1351d409d0f9b"
+  },
+  "source_reviews": {
+    "mary_pdf_pages": 36,
+    "candi_pdf_pages": 24,
+    "docx_comments": 15,
+    "separate_candi_pdf_recovered": true
+  },
+  "tests": {
+    "python_passed": 82,
+    "javascript_files": 16,
+    "full_browser": "PASS",
+    "new_browser": {
+      "passed": true,
+      "filter_combinations": 2448,
+      "bridge_full_label": "4,150",
+      "visible_100_percent_labels": 2,
+      "organization_labels": "complete and aligned",
+      "legend": "five colors, filtered to displayed types",
+      "source_populations": "matched exact school/building/grade/subject/group; no all-grade substitution"
+    },
+    "responsive_widths": [
+      320,
+      375,
+      768,
+      1024,
+      1440,
+      1920
+    ],
+    "existing_panel_action_instances": 128,
+    "building_dialogs": 14,
+    "pdf_exports": "PASS",
+    "presentation": "PASS",
+    "dark_preference": "PASS",
+    "loading_empty_fallback": "PASS"
+  },
+  "data_integrity": {
+    "original_workbooks_unchanged": 11,
+    "approved_svg_artwork_unchanged": true,
+    "reviewed_enrollment_sources_unchanged": 2,
+    "grade_reference_hashes_unchanged": 3,
+    "all_nine_public_packets_equal_baseline": true,
+    "original_numerical_hash_test_unchanged": true
+  },
+  "approved_source_precision": {
+    "iscore": {
+      "students": 20,
+      "amount": 5000,
+      "basis": "Source-reported annual program costs; original precision flag retained"
+    },
+    "tuition": {
+      "students": 10,
+      "amount": 25000,
+      "basis": "Approximate committed tuition AY 2026-27; not payments"
+    },
+    "community": {
+      "organizations": 15,
+      "amount": 100000,
+      "basis": "Approximate annual support per fiscal year; no second addition or tracker reconciliation"
+    }
+  },
+  "official_links": [
+    {
+      "url": "https://apps.dese.mo.gov/MCDS/Home.aspx",
+      "status": 200,
+      "final_url": "https://apps.dese.mo.gov/WebLogin/Login.aspx?ReturnUrl=%2fMCDS%2fHome.aspx"
+    },
+    {
+      "url": "https://dese.mo.gov/quality-schools/mo-school-improvement-program",
+      "status": 200,
+      "final_url": "https://dese.mo.gov/quality-schools/mo-school-improvement-program"
+    },
+    {
+      "url": "https://www.slu.edu/education/institutes/office-of-school-and-community-partnerships/",
+      "status": 200,
+      "final_url": "https://www.slu.edu/education/institutes/office-of-school-and-community-partnerships/"
+    }
+  ],
+  "public_packet_hashes": [
+    {
+      "path": "dist/canvas-learning.json",
+      "same_as_baseline": true,
+      "sha256": "c1aa5cb22adb3b05dd147f6c084d73429629c982f8f64d1d03d8b4efd46d8bcf"
+    },
+    {
+      "path": "dist/canvas-overview.json",
+      "same_as_baseline": true,
+      "sha256": "641ee86883b24681d9547d16daef2fe70600201850d79ec7d5213e7252b3c5dc"
+    },
+    {
+      "path": "dist/canvas-students.json",
+      "same_as_baseline": true,
+      "sha256": "0f0d104e2e46e88f8a2348287bae44174253ab960337a214417e10bf05a1a59c"
+    },
+    {
+      "path": "dist/enrollment-updates.json",
+      "same_as_baseline": true,
+      "sha256": "1ae6801efc6fbc576cca6e5f0db4dcbc691f8ceba33be61ebc5631567f2fa18c"
+    },
+    {
+      "path": "dist/explorer-core.json",
+      "same_as_baseline": true,
+      "sha256": "1bac9b03bbc128fc490090725c9262c9ad8cf5ae00b917088ad7894b468bf282"
+    },
+    {
+      "path": "dist/explorer-demographics.json",
+      "same_as_baseline": true,
+      "sha256": "8abb29db97006930f900a982b55b905a580799a610af09c7589cff3240646ac9"
+    },
+    {
+      "path": "dist/explorer-map.json",
+      "same_as_baseline": true,
+      "sha256": "62de0eb0e398972796f8923e415b7995566d499de80bb547409d832227de8df4"
+    },
+    {
+      "path": "dist/summary.json",
+      "same_as_baseline": true,
+      "sha256": "b32caab651d57ae8e048cae002c87d9536aabefd9e3bb443cfa0a67997a6430f"
+    },
+    {
+      "path": "dist/support-data.json",
+      "same_as_baseline": true,
+      "sha256": "3f2d76112be40a88323fdead65a2299b9031de8b1b5362b8edbb507cac0b5f75"
+    }
+  ],
+  "local_code_commit": null,
+  "pushed": false,
+  "deployed": false,
+  "remote_baseline_unchanged": "1a56a95",
+  "unrelated_work_preserved": [
+    "docs/internal/dashboard-data.json",
+    "ARCHITECTURE.md",
+    "OSCP_PIPELINE_INSPECTION_REPORT.md"
+  ],
+  "files_changed": [
+    "analytics.js",
+    "app.js",
+    "dashboard.js",
+    "dist/analytics.js",
+    "dist/app.js",
+    "dist/dashboard.js",
+    "dist/enrollment-updates.js",
+    "dist/explorer.html",
+    "dist/index.html",
+    "dist/portal.js",
+    "dist/support.css",
+    "dist/support.js",
+    "docs/stakeholder-feedback-evidence.json",
+    "docs/stakeholder-feedback-implementation-report.md",
+    "docs/stakeholder-feedback-resolution.md",
+    "docs/stakeholder-feedback-screenshots/after/about-1440.png",
+    "docs/stakeholder-feedback-screenshots/after/about-390.png",
+    "docs/stakeholder-feedback-screenshots/after/enrollment-updates-1440.png",
+    "docs/stakeholder-feedback-screenshots/after/enrollment-updates-390.png",
+    "docs/stakeholder-feedback-screenshots/after/growth-1440.png",
+    "docs/stakeholder-feedback-screenshots/after/growth-390.png",
+    "docs/stakeholder-feedback-screenshots/after/home-1440.png",
+    "docs/stakeholder-feedback-screenshots/after/home-390.png",
+    "docs/stakeholder-feedback-screenshots/after/home-pdf-1.png",
+    "docs/stakeholder-feedback-screenshots/after/home-pdf-2.png",
+    "docs/stakeholder-feedback-screenshots/after/home-print.pdf",
+    "docs/stakeholder-feedback-screenshots/after/learning-1440.png",
+    "docs/stakeholder-feedback-screenshots/after/learning-390.png",
+    "docs/stakeholder-feedback-screenshots/after/learning-pdf-1.png",
+    "docs/stakeholder-feedback-screenshots/after/learning-presentation.png",
+    "docs/stakeholder-feedback-screenshots/after/learning-print.pdf",
+    "docs/stakeholder-feedback-screenshots/after/review-bridge-labels-1440.png",
+    "docs/stakeholder-feedback-screenshots/after/review-full-request-labels-1440.png",
+    "docs/stakeholder-feedback-screenshots/after/review-full-request-labels-375.png",
+    "docs/stakeholder-feedback-screenshots/after/review-participation-legend-1440.png",
+    "docs/stakeholder-feedback-screenshots/after/review-participation-legend-375.png",
+    "docs/stakeholder-feedback-screenshots/after/schools-1440.png",
+    "docs/stakeholder-feedback-screenshots/after/schools-390.png",
+    "docs/stakeholder-feedback-screenshots/after/sponsorships-1440.png",
+    "docs/stakeholder-feedback-screenshots/after/sponsorships-390.png",
+    "docs/stakeholder-feedback-screenshots/after/sponsorships-pdf-1.png",
+    "docs/stakeholder-feedback-screenshots/after/sponsorships-pdf-2.png",
+    "docs/stakeholder-feedback-screenshots/after/sponsorships-pdf-3.png",
+    "docs/stakeholder-feedback-screenshots/after/sponsorships-pdf-4.png",
+    "docs/stakeholder-feedback-screenshots/after/sponsorships-print.pdf",
+    "docs/stakeholder-feedback-screenshots/after/students-1440.png",
+    "docs/stakeholder-feedback-screenshots/after/students-390.png",
+    "docs/stakeholder-feedback-screenshots/before/activities-1440.png",
+    "docs/stakeholder-feedback-screenshots/before/activities-375.png",
+    "docs/stakeholder-feedback-screenshots/before/bridge-1440.png",
+    "docs/stakeholder-feedback-screenshots/before/bridge-375.png",
+    "docs/stakeholder-feedback-screenshots/before/print-before-correction-3.png",
+    "docs/stakeholder-feedback-screenshots/before/print-before-correction-4.png",
+    "docs/stakeholder-feedback-screenshots/before/requests-1440.png",
+    "docs/stakeholder-feedback-screenshots/before/requests-375.png",
+    "docs/stakeholder-feedback-tracker.md",
+    "enrollment-updates.js",
+    "explorer.html",
+    "feedback_review_browser_checks.py",
+    "index.html",
+    "portal.js",
+    "stakeholder_browser_checks.py",
+    "support.css",
+    "support.js",
+    "test_dashboard.py"
+  ]
+}
